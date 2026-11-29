@@ -1442,6 +1442,27 @@ body.hy-full .hy-legacy{display:none}
 .dg-r .b{flex:1;height:8px;border-radius:999px;background:#F1EDE4;overflow:hidden}
 .dg-r .b i{display:block;height:100%;border-radius:999px;background:#3D7A55}.dg-r .b i.neg{background:#C8503C}.dg-r .b i.uns{opacity:.4}
 .dg-r .v{width:2.8rem;text-align:right;font-size:.74rem;font-variant-numeric:tabular-nums}.dg-r .v.neg{color:#C8503C}
+
+.dg-top{display:flex;align-items:center;gap:.5rem;margin:0 0 .5rem}
+.dg-flt{display:flex;background:#EDE8DE;border-radius:999px;padding:3px;gap:2px}
+.dg-flt button{border:none;background:none;border-radius:999px;padding:.15rem .7rem;font:inherit;font-size:.76rem;color:var(--sub);cursor:pointer;white-space:nowrap}
+.dg-flt button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.dg-cnt{font-size:.74rem;color:#9A9184}
+.dg2{position:relative;width:100%;aspect-ratio:640/520;background:#fff;border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.dg2>svg{position:absolute;inset:0;width:100%;height:100%}
+.dge{stroke:#7A9A84;opacity:.85;stroke-linecap:round}.dge.neg{stroke:#B3283C;stroke-dasharray:5 4}.dge.uns{opacity:.3;stroke-dasharray:2 3}.dge.dim{opacity:.08}
+.dgw{font-size:12px;font-weight:700;fill:#6E665C}.dgw.dim{opacity:.2}
+.dgn{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border:none;background:none;padding:0;cursor:pointer;line-height:0}
+.dgn .mmark{width:100%;height:100%;border-radius:24%;box-shadow:0 0 0 2px #fff}
+.dgn .mmark svg{width:64%;height:64%}
+.dgn.sel .mmark{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.dgn.dim{opacity:.18}
+.dg-side{margin:.6rem 0 0}
+.dg-note{margin:0;font-size:.78rem;color:var(--sub);line-height:1.7}
+.dg-selh{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem}.dg-selh b{flex:1;font-size:1rem}
+.dep2s{display:flex;flex-wrap:wrap;gap:.3rem}
+.dep2{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:.1rem .55rem .1rem .2rem;font-size:.8rem}
+.dep2 b{font-variant-numeric:tabular-nums}.dep2.neg{border-color:#E3B4A8;color:var(--shu)}.dep2.uns{opacity:.55;border-style:dashed}
 </style>
 </head>
 <body>
@@ -1493,7 +1514,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-11-29 r162";
+const APP_VERSION = "2026-11-29 r163";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -2669,34 +2690,34 @@ const weightOf = tag => { const p = powerOf(tag); return p && p.weight != null ?
 function depGraphHtml(){
   const ms = liveMinistries(); if (!ms.length) return '<div class="empty">省がまだありません。</div>';
   const auto = state.depsAuto; if (!auto) return '<div class="empty">記録から見つけた依存は、毎朝の計算が一度動くと出ます。</div>';
-  const sel = ms.some(m => m.tag === state.graphSel) ? state.graphSel : null, nm = t => (ms.find(x => x.tag === t) || { name: t }).name;
-  const all = (auto.pairs || []).filter(p => Math.abs(p.value) >= 0.03 && ms.some(m => m.tag === p.from) && ms.some(m => m.tag === p.to));
-  const strip = '<div class="dg-strip"><button type="button" class="dg-all" data-gnode=""' + (sel ? "" : ' aria-pressed="true"') + ">全体</button>" +
-    ms.map(m => '<button type="button" data-gnode="' + esc(m.tag) + '" aria-pressed="' + (sel === m.tag) + '">' + minMark(m.tag, "xs") + "</button>").join("") + "</div>";
-  const fv = v => (v > 0 ? "+" : "") + Number(v).toFixed(2);
-  const leg = '<div class="tv-leg"><span><i style="background:#7A9A84"></i>支える</span><span><i style="background:#C8503C"></i>逆に働く</span><span><i class="dash"></i>まだ偶然かも</span></div>';
-  const help = state.depHelp ? '<p class="panel-e tv-help">記録から見つけた依存です(直近' + auto.window + "日・" + esc(auto.generated) + "計算)。「A → B」は、Aの評価が良い日の翌日にBも良い(BがAに支えられている)こと。赤は逆の関係、点線はまだ偶然の範囲。重要度はこの依存と時勢から毎朝計算されます。</p>" : "";
-  const head = (t, sub) => '<div class="dg-h"><b>' + t + "</b><small>" + sub + '</small><button type="button" class="qi" data-dephelp aria-label="説明">?</button></div>';
-  if (sel) {
-    const inn = all.filter(p => p.to === sel).sort((a, b) => Math.abs(b.value) - Math.abs(a.value)), out = all.filter(p => p.from === sel).sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
-    const row = (t, p) => '<button type="button" class="dg-r" data-gnode="' + esc(t) + '">' + minMark(t, "xs") + '<span class="n">' + esc(nm(t)) + '</span><span class="b"><i class="' + (p.value < 0 ? "neg" : "") + (p.sure ? "" : " uns") + '" style="width:' + Math.min(100, Math.abs(p.value) / 0.3 * 100).toFixed(0) + '%"></i></span><span class="v' + (p.value < 0 ? " neg" : "") + '">' + fv(p.value) + "</span></button>";
-    const w = weightOf(sel);
-    return strip + '<div class="tv-card dg">' + '<div class="dg-ego">' + minMark(sel) + "<div><b>" + esc(nm(sel)) + "</b><small>" + (w != null ? "重要度 " + w.toFixed(2) : "") + '</small></div><button type="button" class="qi" data-dephelp aria-label="説明">?</button></div>' + help +
-      '<div class="dg-sub">← 支えてくれる省</div>' + (inn.length ? inn.slice(0, 8).map(p => row(p.from, p)).join("") : '<div class="panel-e">ありません</div>') +
-      '<div class="dg-sub">→ 支えている省</div>' + (out.length ? out.slice(0, 8).map(p => row(p.to, p)).join("") : '<div class="panel-e">ありません</div>') + leg +
-      '<button type="button" class="linkbtn" data-open="' + esc(sel) + '" style="margin-top:.4rem">' + esc(nm(sel)) + "を開く ›</button></div>";
-  }
-  // 全体:記号の輪。省ごとに強い2本(はっきりしたものを先に)
-  const W = 360, H = 330, cx = W / 2, cy = H / 2, R = 135, pos = {};
-  ms.forEach((m, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / ms.length; pos[m.tag] = { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) }; });
-  const rank = {}; ms.forEach(m => { rank[m.tag] = all.filter(p => p.from === m.tag || p.to === m.tag).sort((a, b) => (b.sure - a.sure) || Math.abs(b.value) - Math.abs(a.value)).slice(0, 2); });
-  const keep = all.filter(p => rank[p.from].includes(p) || rank[p.to].includes(p));
-  const lines = keep.map(p => { const a = pos[p.from], b = pos[p.to], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
-    return '<line x1="' + (a.x + ux * 14).toFixed(1) + '" y1="' + (a.y + uy * 14).toFixed(1) + '" x2="' + (b.x - ux * 19).toFixed(1) + '" y2="' + (b.y - uy * 19).toFixed(1) + '" stroke="' + (p.value < 0 ? "#C8503C" : "#7A9A84") + '" stroke-width="' + (1 + 3 * Math.min(1, Math.abs(p.value) / 0.3)).toFixed(1) + '" stroke-linecap="round" marker-end="url(#dg' + (p.value < 0 ? "n" : "p") + ')"' + (p.sure ? "" : ' stroke-dasharray="3 3" opacity=".55"') + "></line>"; }).join("");
-  return strip + '<div class="tv-card dg">' + head("全体", "省ごとに強い2本") + help +
-    '<div class="dg-ring"><svg viewBox="0 0 ' + W + " " + H + '"><defs><marker id="dgp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A9A84"></path></marker><marker id="dgn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C8503C"></path></marker></defs>' + lines + ms.map((m, i) => { const w = weightOf(m.tag); if (w == null) return ""; const a = -Math.PI / 2 + i * 2 * Math.PI / ms.length;
-      return '<text x="' + (cx + (R + 25) * Math.cos(a)).toFixed(1) + '" y="' + (cy + (R + 25) * Math.sin(a) + 3).toFixed(1) + '" text-anchor="middle" font-size="9" fill="#9A9184">' + w.toFixed(1) + "</text>"; }).join("") + "</svg>" +
-      ms.map(m => { const p = pos[m.tag], w = weightOf(m.tag); return '<button type="button" class="dg-n" data-gnode="' + esc(m.tag) + '" style="left:' + (p.x / W * 100).toFixed(2) + "%;top:" + (p.y / H * 100).toFixed(2) + '%">' + minMark(m.tag, "xs") + "</button>"; }).join("") + "</div>" + leg + "</div>";
+  const W = 640, H = 520, cx = W / 2, cy = H / 2 + 6, R = Math.min(W, H) / 2 - 70;
+  const wmax = Math.max(1, ...ms.map(m => weightOf(m.tag) || 0));
+  const pos = {}; ms.forEach((m, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / ms.length; pos[m.tag] = { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a), r: 14 + 12 * ((weightOf(m.tag) || 0) / wmax) }; });
+  const sel = ms.some(m => m.tag === state.graphSel) ? state.graphSel : null;
+  const edges = (auto.pairs || []).filter(p => pos[p.from] && pos[p.to] && Math.abs(p.value) >= 0.03).map(p => ({ from: p.from, to: p.to, v: p.value, sure: p.sure }));
+  // 絞り込み:省ごとに強い上位3本・はっきりだけ・すべて
+  const flt = state.depFilter || "上位3本ずつ", allN = edges.length;
+  let shown = edges;
+  if (flt === "はっきりだけ") shown = edges.filter(e => e.sure);
+  else if (flt === "上位3本ずつ") { const rank = {}; ms.forEach(m => { rank[m.tag] = edges.filter(e => e.from === m.tag || e.to === m.tag).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 3); });
+    shown = edges.filter(e => rank[e.from].includes(e) || rank[e.to].includes(e)); }
+  const lines = shown.map(e => { const a = pos[e.from], b = pos[e.to], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, on = !sel || sel === e.from || sel === e.to;
+    return '<line x1="' + (a.x + ux * (a.r + 2)).toFixed(1) + '" y1="' + (a.y + uy * (a.r + 2)).toFixed(1) + '" x2="' + (b.x - ux * (b.r + 5)).toFixed(1) + '" y2="' + (b.y - uy * (b.r + 5)).toFixed(1) + '" class="dge' + (e.v < 0 ? " neg" : "") + (e.sure ? "" : " uns") + (on ? "" : " dim") +
+      '" stroke-width="' + (1.2 + 4 * Math.min(1, Math.abs(e.v) / 0.3)).toFixed(1) + '" marker-end="url(#dga' + (e.v < 0 ? "n" : "p") + ')"><title>' + esc((ms.find(m => m.tag === e.from) || {}).name + " → " + (ms.find(m => m.tag === e.to) || {}).name + " " + (e.v > 0 ? "+" : "") + Number(e.v).toFixed(2) + (e.sure ? "" : "(まだ偶然の範囲)")) + "</title></line>"; }).join("");
+  const near = t => !sel || sel === t || shown.some(e => (e.from === sel && e.to === t) || (e.to === sel && e.from === t));
+  const nums = ms.map((m, i) => { const p = pos[m.tag], w = weightOf(m.tag), an = -Math.PI / 2 + i * 2 * Math.PI / ms.length, d = R + p.r + 22; return w == null ? "" : '<text x="' + (cx + d * Math.cos(an)).toFixed(1) + '" y="' + (cy + d * Math.sin(an) + 4).toFixed(1) + '" text-anchor="middle" class="dgw' + (near(m.tag) ? "" : " dim") + '">' + w.toFixed(1) + "</text>"; }).join("");
+  const nodes = ms.map(m => { const p = pos[m.tag];
+    return '<button type="button" class="dgn' + (sel === m.tag ? " sel" : "") + (near(m.tag) ? "" : " dim") + '" data-gnode="' + esc(m.tag) + '" title="' + esc(m.name) + '" style="left:' + (p.x / W * 100).toFixed(2) + "%;top:" + (p.y / H * 100).toFixed(2) + "%;width:" + (p.r * 2 / W * 100).toFixed(2) + '%">' + minMark(m.tag) + "</button>"; }).join("");
+  let side = '<p class="dg-note">矢印「A → B」は、Aの評価が良い日の翌日にBも良い(BがAに支えられている)こと。太さが強さ、赤は逆の関係、薄い点線はまだ偶然の範囲。記号の大きさと数字は重要度。記号を押すと詳しく出ます。(直近' + auto.window + "日・" + esc(auto.generated) + "計算)</p>";
+  if (sel) { const m = ms.find(x => x.tag === sel), out = shown.filter(e => e.from === sel), inn = shown.filter(e => e.to === sel);
+    const chip = (t, e) => '<span class="dep2' + (e.v < 0 ? " neg" : "") + (e.sure ? "" : " uns") + '" title="' + (e.sure ? "" : "まだ偶然の範囲") + '">' + minMark(t, "xs") + esc((ms.find(x => x.tag === t) || { name: t }).name) + " <b>" + (e.v > 0 ? "+" : "") + Number(e.v).toFixed(2) + "</b></span>";
+    side = '<div class="dg-selh">' + minMark(sel) + "<b>" + esc(m.name) + '</b><button type="button" class="linkbtn" data-gsel="">選ぶのをやめる</button></div>' +
+      '<div class="frow"><span class="fl">支えている(→)</span><div class="dep2s">' + (out.length ? out.sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).map(e => chip(e.to, e)).join("") : '<span class="panel-e">ありません</span>') + "</div></div>" +
+      '<div class="frow"><span class="fl">支えられている(←)</span><div class="dep2s">' + (inn.length ? inn.sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).map(e => chip(e.from, e)).join("") : '<span class="panel-e">ありません</span>') + "</div></div>" +
+      '<div class="row-btns"><button type="button" class="btn ghost sm" data-open="' + esc(sel) + '">この省を開く</button></div>'; }
+  return '<div class="dg-top"><div class="dg-flt">' + ["上位3本ずつ", "はっきりだけ", "すべて"].map(k => '<button type="button" data-depfilter="' + k + '" aria-pressed="' + (k === flt) + '">' + k + "</button>").join("") + '</div><span class="dg-cnt">' + shown.length + " / " + allN + "本</span></div>" +
+    '<div class="dg2"><svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true"><defs><marker id="dgap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A7266"></path></marker><marker id="dgan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B3283C"></path></marker></defs>' + lines + nums + "</svg>" + nodes + "</div>" +
+    '<div class="panel dg-side"><div class="panel-b">' + side + "</div></div>";
 }
 function weightChartHtml(){
   const ms = liveMinistries(); if (!ms.length) return '<div class="empty">省がまだありません。</div>';
@@ -5102,7 +5123,6 @@ function bindViews(){
   document.querySelector(".lvsw").addEventListener("click", e => { const b = e.target.closest("[data-lv]"); if (!b) return; state.listView = b.dataset.lv; try { localStorage.setItem("sho-listview", state.listView); } catch (err) {} renderList(); });
   document.getElementById("list").addEventListener("click", e => {
     const g = e.target.closest("[data-gnode]"); if (g) { state.graphSel = g.dataset.gnode && state.graphSel !== g.dataset.gnode ? g.dataset.gnode : null; renderList(); return; }
-    if (e.target.closest("[data-dephelp]")) { state.depHelp = !state.depHelp; renderList(); return; }
     const c = e.target.closest("[data-gsel]"); if (c) { state.graphSel = null; renderList(); return; }
     const df = e.target.closest("[data-depfilter]"); if (df) { state.depFilter = df.dataset.depfilter; try { localStorage.setItem("sho-depfilter", state.depFilter); } catch (err) {} renderList(); }
   });
