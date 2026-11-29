@@ -10,13 +10,13 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://nisenonamae.github.io/roadmap/engine.js"></script>
 <style>
 :root{--paper:#F6F3EC;--sheet:#FBF9F4;--ink:#26221E;--sub:#6E665C;--rule:#DCD5C7;--shu:#B5432F;--stage:#A33A2E;--wave:#2F4F8A;--ok:#3D7A55}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:15px;line-height:1.65;
+body{background:var(--paper);color:var(--ink);font-family:"M PLUS Rounded 1c","Hiragino Sans",sans-serif;font-size:15px;line-height:1.65;
   padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--wave);outline-offset:2px}
@@ -281,7 +281,7 @@ svg.spark.amb-sp{width:100%;max-width:100%;height:28px;display:block;overflow:hi
 .panel-h{display:flex;justify-content:space-between;align-items:center;padding:.4rem .75rem;border-bottom:1px solid var(--rule);background:#FAF8F3;font-weight:700;font-size:.86rem;letter-spacing:.04em}
 .ph-r{display:flex;gap:.6rem;align-items:center;font-weight:400}.ph-n{font-size:.78rem;color:var(--sub)}
 .panel-b{padding:.55rem .75rem}.panel-e{color:var(--sub);font-size:.84rem}
-.frow{display:grid;grid-template-columns:6rem 1fr;gap:.5rem;padding:.25rem 0}.frow+.frow{border-top:1px dashed var(--rule)}
+.frow{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.5rem;padding:.25rem 0}.frow+.frow{border-top:1px dashed var(--rule)}
 .frow .fl{font-size:.78rem;color:var(--sub);padding-top:.15rem}.frow p{margin:0;white-space:pre-wrap}
 .gate-note{font-size:.8rem;color:#8A5A00;background:#FCEFD9;border-radius:3px;padding:.3rem .5rem;margin-bottom:.4rem}
 .danger-zone{margin-top:1.4rem;padding-top:.8rem;border-top:1px solid var(--rule);display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--sub)}
@@ -416,6 +416,40 @@ a.pk-STAGE b{color:var(--stage)}a.pk-WAVE b{color:var(--wave)}
 .tk span:last-child{color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
 .tk.done{opacity:.7}
 .tk.fall span:first-child{color:var(--shu)}
+/* タスクの欄(数の札の形) */
+.tr2-list{gap:0;background:var(--sheet);border-radius:12px;padding:.15rem .4rem}
+.tr2+.tr2,.tr2-list .tgrp+.tr2,.tr2+.tgrp{border-top:1px solid var(--rule)}
+.tr2-r{display:flex;align-items:center;gap:.4rem;min-height:2.35rem;padding:.12rem 0 .12rem .3rem}
+.tr2-nm{flex:1;min-width:0;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr2.waiting .tr2-nm{color:#9A9184}
+.tr2-wt{font-size:.62rem;border:1px dashed #9A9184;color:#9A9184;border-radius:4px;padding:0 .25rem;margin-right:.3rem;vertical-align:.1rem}
+.tr2-bd{flex:0 0 auto;min-width:2.6rem;text-align:center;border-radius:999px;font-size:.72rem;padding:.05rem .45rem;font-variant-numeric:tabular-nums;background:#F6F3ED;color:var(--sub);border:1px solid #E6E0D4;white-space:nowrap}
+.k-fall .tr2-bd{background:#FBEEE9;color:var(--shu);border-color:#F0D3C9}
+.k-run .tr2-bd{background:#ECF4EE;color:var(--ok);border-color:#CFE3D5}
+.tr2-tot{flex:0 0 auto;min-width:2.4rem;text-align:right;font-size:.7rem;color:#9A9184;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr2-more{flex:0 0 auto;border:none;background:none;width:2rem;height:1.8rem;color:#9A9184;border-radius:8px;display:grid;place-items:center;cursor:pointer;padding:0}
+.tr2-more svg{width:16px;height:16px}.tr2-more[aria-expanded="true"]{background:var(--ink);color:#fff}
+.tr2-acts{padding:.1rem .1rem .55rem}
+.tr2-st{margin:0 0 .35rem .2rem;font-size:.7rem;color:var(--sub)}
+.tr2-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+.tr2-act{display:flex;flex-direction:column;align-items:center;gap:.15rem;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:.4rem .2rem .3rem;font:inherit;font-size:.68rem;color:var(--ink);line-height:1.2;white-space:nowrap;cursor:pointer}
+.tr2-act svg{width:18px;height:18px;color:var(--sub)}
+.tr2-act.pri{border-color:#B9C8E4;background:#F1F5FC;color:#2F5DA8}.tr2-act.pri svg{color:#2F5DA8}
+.tr2-act.del{color:var(--shu)}.tr2-act.del svg{color:var(--shu)}
+.tr2-parts{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.72rem;color:var(--sub)}
+.tr2-rb{display:flex;align-items:center;gap:.35rem;background:#FBEEE9;border-radius:10px;padding:.35rem .45rem .35rem .65rem;margin:.2rem 0 .55rem}
+.tr2-rb .t{flex:1;white-space:nowrap;font-size:.82rem;color:var(--shu);font-weight:700}.tr2-rb .mt{font-size:.68rem;color:var(--sub);white-space:nowrap}
+.tr2-pill{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;padding:.15rem .6rem;font:inherit;font-size:.74rem;border:1px solid transparent;white-space:nowrap;cursor:pointer}
+.tr2-pill svg{width:13px;height:13px}.tr2-pill.blue{background:#2F5DA8;color:#fff}.tr2-pill.line{background:#fff;border-color:#E3B4A8;color:var(--shu)}
+.tr2-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem;margin-top:.7rem}
+.tr2-foot .linksel{margin:0}.tr2-foot .linkbox{flex-basis:100%}
+.tr2-foot .linksel .btn{border:1px solid var(--rule);background:#fff;color:var(--sub);border-radius:999px;padding:.2rem .8rem;font-size:.76rem}
+.frow:has(> div > .tr2-list){display:block}.frow:has(> div > .tr2-list) .fl{display:block;margin-bottom:.2rem}
+.tr2-arb{margin-left:auto;border:none;background:none;font:inherit;font-size:.78rem;color:#9A9184;display:inline-flex;align-items:center;gap:.25rem;cursor:pointer;padding:.2rem 0}
+.tr2-arb svg{width:14px;height:14px}.tr2-arb[aria-expanded="true"]{color:var(--ink)}
+.tr2-arl{margin-top:.4rem;background:var(--sheet);border-radius:12px;padding:.2rem .7rem .4rem}
+.tr2-ar{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.35rem 0;border-bottom:1px solid var(--rule);font-size:.84rem;color:var(--sub)}
+.tr2-arl .panel-e{margin:.4rem 0 0;font-size:.72rem}
 /* 内省 */
 .periods{display:flex;gap:.3rem;margin:.2rem 0 .6rem}
 .periods button{border:1px solid var(--rule);background:#fff;border-radius:3px;padding:.25rem .7rem;cursor:pointer;font-size:.86rem}
@@ -1152,7 +1186,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-11-23 r155";
+const APP_VERSION = "2026-11-29 r156";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -1334,9 +1368,9 @@ function computeTasks(){
 }
 // 省アプリでは、やめたタスク(アーカイブ)は出さない(記録は残っている)
 const HIDDEN_ST = new Set(["アーカイブ"]);
-function tasksFor(tag, label, pid){
+function tasksFor(tag, label, pid, arch){
   const L = String(label || "").toUpperCase();
-  return state.tasks.filter(t => !HIDDEN_ST.has(t.status) && (t.def.waves || []).some(w => {
+  return state.tasks.filter(t => (arch ? t.status === "アーカイブ" : !HIDDEN_ST.has(t.status)) && (t.def.waves || []).some(w => {
     const m = /#page=([\w-]+)/.exec((w && w.url) || "");
     if (m) return pid ? m[1] === pid : false;                     // リンク付きの結びつきは、そのページにだけ
     return (t.def.ministries || []).includes(tag) && String((w && w.label) || w || "").replace(/\s+/g, "").toUpperCase() === L;
@@ -1913,13 +1947,13 @@ document.addEventListener("click", async e => {
     const n = await bulkStatus(ids, kind);
     if (k) { pg.ulOpen = pg.ulOpen || {}; pg.ulOpen[k] = true; } else { const fd = b.closest("[data-ul-fold]"); if (fd) { pg.ulOpen = pg.ulOpen || {}; pg.ulOpen[fd.dataset.ulFold] = true; } }
     computeTasks(); rer();
-    if (n) renderNotice(n + "件を" + (kind === "archive" ? "アーカイブにしました。「アーカイブ」の絞り込みから戻せます。" : kind === "rebuild" ? "立て直しました(新規に戻り、累計・連続は0から)。" : "新規として戻しました。"));
+    if (n) renderNotice(n + "件を" + (kind === "archive" ? "アーカイブにしました。「アーカイブ」から元に戻せます。" : kind === "rebuild" ? "立て直しました(新規に戻り、累計・連続は0から)。" : "新規として戻しました。"));
     return;
   }
   if ((b = q("[data-ul-many]"))) {
     const v = b.dataset.ulMany, cut = v.indexOf(":"), kind = v.slice(0, cut), ids = v.slice(cut + 1).split(",").filter(Boolean);
-    if (!ids.length || !confirm(ids.length + "件の要再設定のタスクを、まとめて立て直しますか(新規に戻り、累計・連続は0から)。")) return;
-    const n = await bulkStatus(ids, kind); computeTasks(); rer(); if (n) renderNotice(n + "件を立て直しました(新規に戻り、累計・連続は0から)。"); return;
+    if (!ids.length || !confirm(ids.length + (kind === "archive" ? "件の要再設定のタスクを、まとめてアーカイブにしますか(行軍表に出なくなります。記録は残り、元に戻せます)。" : "件の要再設定のタスクを、まとめて立て直しますか(新規に戻り、累計・連続は0から)。"))) return;
+    const n = await bulkStatus(ids, kind); computeTasks(); rer(); if (n) renderNotice(n + (kind === "archive" ? "件をアーカイブにしました。タスクの欄の下の「アーカイブ」から元に戻せます。" : "件を立て直しました(新規に戻り、累計・連続は0から)。")); return;
   }
   if ((b = q("[data-ul-del]"))) {
     const k = b.dataset.ulDel, bx = boxOf(k), ids = bx ? Array.from(bx.querySelectorAll("[data-ul-id]:checked")).map(x => x.dataset.ulId) : [];
@@ -2130,6 +2164,11 @@ async function mergeTentai(group){
   computeTasks();
   return "";
 }
+
+/* タスクの欄の絵 */
+const TK_IC = { rebuild: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>', archive: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9"/><path d="M10 13h4"/>', rename: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>', hold: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>', play: '<path d="M7 5l12 7-12 7z"/>', unlink: '<path d="M10 14a4 4 0 0 0 5.7 0l1-1"/><path d="M14 10a4 4 0 0 0-5.7 0l-1 1"/><path d="M3 3l18 18"/>', split: '<circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/>', del: '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>', dots: '<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>', box: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9"/>' };
+const tkIc = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TK_IC[k] + "</svg>";
+const tkAct = (attr, ic, label, cls) => '<button type="button" class="tr2-act' + (cls ? " " + cls : "") + '" ' + attr + ">" + tkIc(ic) + "<span>" + label + "</span></button>";
 
 /* 天体のまとまり:ページのタスクの一覧では、同じタスクから分けた天体を見出し1行にたたみ、▸で開く */
 function tgRowsSho(ts, row){
@@ -4371,17 +4410,25 @@ function renderPage(box, p){
       const condRows = (cs, pid) => (cs.length ? cs.map(c => '<div class="cond' + (condMet(c) ? " met" : "") + '">' + (c.type === "manual" ? '<input type="checkbox" data-cond-check="' + c.id + '"' + (c.done ? " checked" : "") + ">" : (condMet(c) ? "✓" : "○")) +
           '<span>' + esc(condText(c)) + ' <small>' + esc(condNow(c)) + '</small></span><button type="button" class="del" data-cond-del="' + c.id + '">外す</button></div>').join("") : (pg.condForm === pid ? "" : empty("まだありません。何ができたらクリアか、を決めます。"))) +
         (pg.condForm === pid ? condFormHtml(p) : "");
-      const taskRow = t => '<div class="tk' + (t.waiting ? " waiting" : t.status === "要再設定" ? " fall" : "") + '"><span>' +
-          (pg.renaming === t.def.id ? '<span class="tren"><input id="tren-in" value="' + esc(t.def.name) + '"><button type="button" class="btn sm" data-tren-save="' + esc(t.def.id) + '">保存</button><button type="button" class="linkbtn" data-tren-x>やめる</button></span>'
-            : tentaiNameHtml(t.def.name) + ' <button type="button" class="linkbtn tren-b" data-tren="' + esc(t.def.id) + '" title="名前を変える">✎</button>') +
-          "</span><span>" + (t.waiting ? '<span class="wtag">待機中</span>' + esc(t.status) + "のまま" : esc(t.status)) + " 連続" + t.streak + " 累計" + (Math.round((t.total || 0) * 100) / 100) + "</span>" +
-          (t.status === "要再設定" ? '<button type="button" class="btn sm trb" data-ul-one="rebuild:' + esc(t.def.id) + '" title="新規に立て直す(累計・連続は0から)">立て直す</button>' : "") +
-          holdHtml(p, t) +
-          '<button type="button" class="linkbtn tunl" data-tunlink="' + esc(t.def.id) + '" title="このページとの結びつきを外す(ほかに結びつきが無ければ待機中になる)">外す</button>' +
-          (t.def.celestial ? ""
-            : '<button type="button" class="linkbtn tsplit-b" data-tsplit="' + esc(t.def.id) + '" title="水金地火木土天海の、別々のタスクに分ける">天体に分ける</button>') +
-          '<button type="button" class="del" data-tdel="' + esc(t.def.id) + '">削除</button>' +
-          (multi ? '<span class="tparts" title="入れる区分(いくつでも)">' + parts.map((pp, i) => '<button type="button" class="tpart-b" data-tpart="' + esc(t.def.id) + ":" + pp.id + '" title="' + esc(pp.name || "") + '" aria-pressed="' + ((pp.taskIds || []).includes(t.def.id)) + '">' + (i + 1) + "</button>").join("") + "</span>" : "") + "</div>" + (pg.splitting === t.def.id ? tentaiFormHtml(t) : "") + (pg.holdForm === t.def.id ? holdFormHtml(p, t, ts) : "");
+      const taskRow = t => { const id = esc(t.def.id), k = t.status === "要再設定" ? "fall" : t.status === "新規" ? "new" : "run", hd = activeHold(p, t.def.id, taskDay()), wait = t.waiting || !!hd;
+        const busy = pg.renaming === t.def.id || pg.splitting === t.def.id || pg.holdForm === t.def.id, open = pg.tmore === t.def.id && !busy, tot = Math.round((t.total || 0) * 100) / 100;
+        const hu = hd && hd.until && hd.until.task ? state.tasks.find(x => x.def.id === hd.until.task) : null;
+        const holdTxt = hd ? "このページで待機中" + (hd.reason ? "(" + hd.reason + ")" : "") + (hd.to ? "・" + mdS(hd.to) + "まで" : hu ? "・「" + hu.def.name + "」が" + hd.until.status + "になったら" : "") : "";
+        const acts = '<div class="tr2-acts"><p class="tr2-st">' + esc(t.status) + (t.waiting ? "のまま待機中" : "") + "・連続" + t.streak + "・累計" + tot + (hd ? "・" + esc(holdTxt) : "") + '</p><div class="tr2-grid">' +
+          (k === "fall" ? tkAct('data-ul-one="rebuild:' + id + '" title="新規に立て直す(累計・連続は0から)"', "rebuild", "立て直す", "pri") + tkAct('data-ul-one="archive:' + id + '" title="行軍表に出なくなる。記録は残り、元に戻せる"', "archive", "アーカイブ", "pri") : "") +
+          tkAct('data-tren="' + id + '"', "rename", "名前") +
+          (hd ? tkAct('data-hold-off="' + id + '"', "play", "待機を解く") : tkAct('data-hold="' + id + '" title="このページの中で、このタスクだけを止める"', "hold", "待機")) +
+          tkAct('data-tunlink="' + id + '" title="このページとの結びつきを外す(ほかに結びつきが無ければ待機中になる)"', "unlink", "外す") +
+          (t.def.celestial ? "" : tkAct('data-tsplit="' + id + '" title="水金地火木土天海の、別々のタスクに分ける"', "split", "天体に分ける")) +
+          (k === "fall" ? "" : tkAct('data-ul-one="archive:' + id + '" title="行軍表に出なくなる。記録は残り、元に戻せる"', "archive", "アーカイブ")) +
+          tkAct('data-tdel="' + id + '"', "del", "削除", "del") + "</div>" +
+          (multi ? '<div class="tr2-parts"><span>入れる区分</span><span class="tparts">' + parts.map((pp, i) => '<button type="button" class="tpart-b" data-tpart="' + id + ":" + pp.id + '" title="' + esc(pp.name || "") + '" aria-pressed="' + ((pp.taskIds || []).includes(t.def.id)) + '">' + (i + 1) + "</button>").join("") + "</span></div>" : "") + "</div>";
+        return '<div class="tr2 k-' + k + (wait ? " waiting" : "") + '"><div class="tr2-r">' +
+          (pg.renaming === t.def.id ? '<span class="tren"><input id="tren-in" value="' + esc(t.def.name) + '"><button type="button" class="btn sm" data-tren-save="' + id + '">保存</button><button type="button" class="linkbtn" data-tren-x>やめる</button></span>'
+            : '<span class="tr2-nm">' + (wait ? '<span class="tr2-wt">待機中</span>' : "") + tentaiNameHtml(t.def.name) + "</span>" +
+              '<span class="tr2-bd">' + (k === "fall" ? "要再設定" : t.streak + "日") + '</span><span class="tr2-tot">計' + tot + "</span>" +
+              '<button type="button" class="tr2-more" data-tmore="' + id + '" aria-expanded="' + open + '" aria-label="操作">' + tkIc("dots") + "</button>") + "</div>" +
+          (open ? acts : "") + "</div>" + (pg.splitting === t.def.id ? tentaiFormHtml(t) : "") + (pg.holdForm === t.def.id ? holdFormHtml(p, t, ts) : ""); };
       const linkSel = (() => { const have = new Set(ts.map(t => t.def.id)), tg = rootTag(p);
         if (!state.tasks.some(t => !have.has(t.def.id) && !["アーカイブ", "達成済み"].includes(t.status))) return "";
         pg._link = { have, tg };
@@ -4390,6 +4437,11 @@ function renderPage(box, p){
           '<input id="tl-q" type="search" autocomplete="off" placeholder="名前で探す(空白で区切ると、両方を含むもの)" value="' + esc(pg.linkQ || "") + '">' +
           '<div class="lb-scope">' + [["mine", "この省"], ["free", "結びつきなし"], ["all", "すべて"]].map(([k, l]) => '<button type="button" data-tlink-scope="' + k + '" aria-pressed="' + ((pg.linkScope || "mine") === k) + '">' + l + "</button>").join("") + "</div>" +
           '<div id="tl-list">' + linkListHtml() + "</div></div>"; })();
+      const arch = tasksFor(tag, p.label, p.id, true);
+      const tFoot = (linkSel || arch.length) ? '<div class="tr2-foot">' + linkSel + (arch.length ? '<button type="button" class="tr2-arb" data-tarch aria-expanded="' + !!pg.tarchOpen + '">' + tkIc("box") + "アーカイブ " + arch.length + "件</button>" : "") + "</div>" +
+        (arch.length && pg.tarchOpen ? '<div class="tr2-arl">' + arch.map(t => '<div class="tr2-ar"><span>' + tentaiNameHtml(t.def.name) + '</span><button type="button" class="linkbtn" data-ul-one="revive:' + esc(t.def.id) + '">元に戻す</button></div>').join("") + '<p class="panel-e">アーカイブにしたタスクは行軍表に出ません。記録は残っています。元に戻すと新規から始まります。</p></div>' : "") : "";
+      const fallIds = ts.filter(t => t.status === "要再設定").map(t => esc(t.def.id)).join(",");
+      const fallBar = fallIds ? '<div class="tr2-rb"><span class="t">要再設定 ' + fallIds.split(",").length + '件</span><span class="mt">まとめて</span><button type="button" class="tr2-pill blue" data-ul-many="rebuild:' + fallIds + '">' + tkIc("rebuild") + '立て直す</button><button type="button" class="tr2-pill line" data-ul-many="archive:' + fallIds + '">アーカイブ</button></div>' : "";
       const gateNote = st === "進行中" ? "" : '<div class="gate-note">' + (st === "作成中" ? "作成中のあいだ、この" + p.kind + "のタスクは行軍表に出ません。「進行中」にすると、その日から行軍表に出ます。" : "「" + st + "」なので、この" + p.kind + "のタスクは行軍表から外れています。") + "</div>";
       if (!multi) {
         const pp = parts[0], cs = pp.clear || [], met = cs.filter(condMet).length;
@@ -4400,8 +4452,8 @@ function renderPage(box, p){
           (cs.length && met === cs.length && st !== "クリア" ? '<div style="margin-top:.5rem"><button type="button" class="btn" data-page-clear>クリアにする</button></div>' : "") +
           '<p class="panel-e" style="margin:.4rem 0 0;font-size:.74rem">クリアすると、結びついたタスクの世代が上がります(行軍表の世代はここだけで上がります)。' + (p.kind === "STAGE" ? "クリアしたSTAGEは、その省の土地(領土)として残ります。進行中のあいだも、クリア条件を満たした割合だけ領土になります。省の支配の深さ(タスクの定着度)が0になると土地は失われ、その省へのRAIDを引き渡すと取り戻せます。" : "") + '</p>');
         h += panel("タスク", (ts.length ? '<span class="ph-n">' + ts.length + "つ</span>" : "") + (pg.taskForm ? "" : '<button type="button" class="linkbtn" data-task-new>+ 作る</button>'),
-          gateNote + (ts.filter(t => t.status === "要再設定").length ? '<div class="rb-bar"><span>要再設定 <b>' + ts.filter(t => t.status === "要再設定").length + '</b>件</span><button type="button" class="btn sm" data-ul-many="rebuild:' + esc(ts.filter(t => t.status === "要再設定").map(t => t.def.id).join(",")) + '">まとめて立て直す</button></div>' : "") +
-          (ts.length ? '<div class="tasks">' + tgRowsSho(ts, taskRow) + "</div>" : (pg.taskForm ? "" : empty("まだありません。"))) + (pg.taskForm ? taskFormHtml(p) : linkSel));
+          gateNote + fallBar +
+          (ts.length ? '<div class="tasks tr2-list">' + tgRowsSho(ts, taskRow) + "</div>" : (pg.taskForm ? "" : empty("まだありません。"))) + (pg.taskForm ? taskFormHtml(p) : tFoot));
       } else {
         h += gateNote;
         parts.forEach((pp, i) => {
@@ -4414,13 +4466,14 @@ function renderPage(box, p){
                 '</textarea></div><div class="f"><label>タスク内容</label><textarea id="pe-content" style="min-height:3rem">' + esc(pp.content || "") + '</textarea></div><div class="row-btns"><button type="button" class="btn sm" data-part-save="' + pp.id + '">保存</button><button type="button" class="btn ghost sm" data-part-cancel>やめる</button></div></div>'
               : '<div class="part-b"><div class="frow"><span class="fl">主題</span>' + (pp.theme ? "<p>" + esc(pp.theme) + "</p>" : empty("未記入")) + '</div><div class="frow"><span class="fl">タスク内容</span>' + (pp.content ? "<p>" + esc(pp.content) + "</p>" : empty("未記入")) + "</div>" +
                 '<div class="frow"><span class="fl">クリア条件</span><div>' + condRows(cs, pp.id) + (pg.condForm === pp.id ? "" : '<button type="button" class="linkbtn" data-cond-new="' + pp.id + '">+ 条件を足す</button>') + "</div></div>" +
-                '<div class="frow"><span class="fl">タスク</span><div>' + (mine.length ? '<div class="tasks">' + tgRowsSho(mine, taskRow) + "</div>" : empty("まだありません。")) +
+                '<div class="frow"><span class="fl">タスク</span><div>' + (mine.length ? '<div class="tasks tr2-list">' + tgRowsSho(mine, taskRow) + "</div>" : empty("まだありません。")) +
                 (pg.taskForm === pp.id ? taskFormHtml(p) : '<button type="button" class="linkbtn" data-task-new="' + pp.id + '">+ この区分のタスクを作る</button>') + "</div></div></div>") + "</section>";
         });
         const loose = ts.filter(t => !parts.some(pp => (pp.taskIds || []).includes(t.def.id)));
         h += '<div class="row-btns"><button type="button" class="btn ghost sm" data-part-add>+ 区分を足す</button></div>';
-        if (loose.length) h += panel("区分に入っていないタスク", "", '<div class="tasks">' + tgRowsSho(loose, taskRow) + "</div>");
-        if (linkSel) h += linkSel;
+        if (loose.length) h += panel("区分に入っていないタスク", "", '<div class="tasks tr2-list">' + tgRowsSho(loose, taskRow) + "</div>");
+        if (fallBar) h += fallBar;
+        h += tFoot;
         const all = parts.flatMap(pp => pp.clear || []);
         if (all.length && all.every(condMet) && st !== "クリア") h += '<div style="margin:.5rem 0"><button type="button" class="btn" data-page-clear>クリアにする</button></div>';
       }
@@ -4591,7 +4644,9 @@ function bindPages(){
   box.addEventListener("click", async e => {
     const q = sx => e.target.closest(sx); let b;
     if ((b = q("[data-goto-page]"))) { e.preventDefault(); openPage(b.dataset.gotoPage); return; }
-    if ((b = q("[data-tren]"))) { pg.renaming = b.dataset.tren; renderDetail(); const inp = document.getElementById("tren-in"); if (inp) inp.focus(); return; }
+    if ((b = q("[data-tmore]"))) { pg.tmore = pg.tmore === b.dataset.tmore ? null : b.dataset.tmore; renderDetail(); return; }
+    if (q("[data-tarch]")) { pg.tarchOpen = !pg.tarchOpen; renderDetail(); return; }
+    if ((b = q("[data-tren]"))) { pg.tmore = null; pg.renaming = b.dataset.tren; renderDetail(); const inp = document.getElementById("tren-in"); if (inp) inp.focus(); return; }
     if (q("[data-tren-x]")) { pg.renaming = null; renderDetail(); return; }
     if ((b = q("[data-tren-save]"))) { const err = await renameTask(b.dataset.trenSave, (document.getElementById("tren-in") || {}).value);
       if (err) { msg(err); return; } pg.renaming = null; computeTasks(); renderDetail(); msg("名前を変えました。前の名前は別名として残ります。"); return; }
@@ -4606,7 +4661,7 @@ function bindPages(){
     if ((b = q("[data-tlink-scope]"))) { pg.linkScope = b.dataset.tlinkScope; document.querySelectorAll("[data-tlink-scope]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); refreshLinkList(); return; }
     if ((b = q("[data-tlink-add]"))) { const pp0 = pg.open ? pageById(pg.open) : null; if (!pp0) return; b.disabled = true;
       await linkTask(b.dataset.tlinkAdd, pp0, true); computeTasks(); renderDetail(); const qi = document.getElementById("tl-q"); if (qi) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); } return; }
-    if ((b = q("[data-hold]"))) { pg.holdForm = b.dataset.hold; renderDetail(); return; }
+    if ((b = q("[data-hold]"))) { pg.tmore = null; pg.holdForm = b.dataset.hold; renderDetail(); return; }
     if (q("[data-hold-x]")) { pg.holdForm = null; renderDetail(); return; }
     if ((b = q("[data-hold-save]"))) {
       const gv = id => ((document.getElementById(id) || {}).value || ""), tid = b.dataset.holdSave, pid = pg.open, today = taskDay(), kind = gv("hold-kind"), why = gv("hold-why").trim(), date = gv("hold-date"), ut = gv("hold-task"), us = gv("hold-st");
@@ -4620,7 +4675,7 @@ function bindPages(){
         arr.forEach(h => { if (h.from && (!h.to || h.to > today)) { if (h.from === today) { h.to = today; } else h.to = today; ch = true; } }); return ch ? undefined : false; });
       computeTasks(); renderDetail(); msg("待機を解きました。今日から動きます。"); return; }
     if ((b = q("[data-tgtog]"))) { const k = b.dataset.tgtog; pg.tgOpen = pg.tgOpen || new Set(); pg.tgOpen.has(k) ? pg.tgOpen.delete(k) : pg.tgOpen.add(k); renderDetail(); return; }
-    if ((b = q("[data-tsplit]"))) { pg.splitting = b.dataset.tsplit; pg.splitN = 4; pg.splitNotes = []; renderDetail(); return; }
+    if ((b = q("[data-tsplit]"))) { pg.tmore = null; pg.splitting = b.dataset.tsplit; pg.splitN = 4; pg.splitNotes = []; renderDetail(); return; }
     if (q("[data-tsplit-x]")) { pg.splitting = null; renderDetail(); return; }
     const readNotes = () => { const n0 = pg.splitN || 4, out = (pg.splitNotes || []).slice(); for (let i = 0; i < n0; i++) { const el = document.getElementById("ts-note-" + i); if (el) out[i] = el.value; } return out; };
     if ((b = q("[data-tsplit-n]"))) { pg.splitNotes = readNotes(); pg.splitN = +b.dataset.tsplitN; renderDetail(); return; }
