@@ -1432,9 +1432,9 @@ body.hy-full .hy-legacy{display:none}
 .qi{flex:0 0 auto;width:1.3rem;height:1.3rem;border-radius:50%;border:1px solid var(--rule);background:#fff;color:#9A9184;font:inherit;font-size:.7rem;line-height:1;cursor:pointer;padding:0}
 .dg-ring{position:relative;width:100%;max-width:360px;aspect-ratio:360/330;margin:0 auto}
 .dg-ring svg{position:absolute;inset:0;width:100%;height:100%}
-.dg-n{position:absolute;transform:translate(-50%,-50%);border:none;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1}
+.dg-n{position:absolute;transform:translate(-50%,-50%);border:none;background:none;padding:0;cursor:pointer;display:block;line-height:0;width:1.45rem;height:1.45rem}.dg-n .mmark{box-shadow:0 0 0 2px #fff}
 .dg-n .mmark{width:1.45rem;height:1.45rem;border-radius:5px}
-.dg-n small{font-size:.56rem;color:#9A9184;margin-top:1px}
+.dg-n small{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:.56rem;color:#9A9184;margin-top:1px;white-space:nowrap}
 .dg-sub{font-size:.7rem;font-weight:700;color:var(--sub);margin:.55rem 0 .1rem}
 .dg-r{display:flex;align-items:center;gap:.45rem;width:100%;border:none;background:none;padding:.28rem 0;font:inherit;font-size:.8rem;cursor:pointer;text-align:left;color:inherit}
 .dg-r+.dg-r{border-top:1px solid var(--rule)}
@@ -1493,7 +1493,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-11-29 r160";
+const APP_VERSION = "2026-11-29 r161";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -2692,10 +2692,11 @@ function depGraphHtml(){
   const rank = {}; ms.forEach(m => { rank[m.tag] = all.filter(p => p.from === m.tag || p.to === m.tag).sort((a, b) => (b.sure - a.sure) || Math.abs(b.value) - Math.abs(a.value)).slice(0, 2); });
   const keep = all.filter(p => rank[p.from].includes(p) || rank[p.to].includes(p));
   const lines = keep.map(p => { const a = pos[p.from], b = pos[p.to], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
-    return '<line x1="' + (a.x + ux * 14).toFixed(1) + '" y1="' + (a.y + uy * 14).toFixed(1) + '" x2="' + (b.x - ux * 17).toFixed(1) + '" y2="' + (b.y - uy * 17).toFixed(1) + '" stroke="' + (p.value < 0 ? "#C8503C" : "#7A9A84") + '" stroke-width="' + (1 + 3 * Math.min(1, Math.abs(p.value) / 0.3)).toFixed(1) + '" stroke-linecap="round" marker-end="url(#dg' + (p.value < 0 ? "n" : "p") + ')"' + (p.sure ? "" : ' stroke-dasharray="3 3" opacity=".55"') + "></line>"; }).join("");
+    return '<line x1="' + (a.x + ux * 14).toFixed(1) + '" y1="' + (a.y + uy * 14).toFixed(1) + '" x2="' + (b.x - ux * 19).toFixed(1) + '" y2="' + (b.y - uy * 19).toFixed(1) + '" stroke="' + (p.value < 0 ? "#C8503C" : "#7A9A84") + '" stroke-width="' + (1 + 3 * Math.min(1, Math.abs(p.value) / 0.3)).toFixed(1) + '" stroke-linecap="round" marker-end="url(#dg' + (p.value < 0 ? "n" : "p") + ')"' + (p.sure ? "" : ' stroke-dasharray="3 3" opacity=".55"') + "></line>"; }).join("");
   return strip + '<div class="tv-card dg">' + head("全体", "省ごとに強い2本") + help +
-    '<div class="dg-ring"><svg viewBox="0 0 ' + W + " " + H + '"><defs><marker id="dgp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A9A84"></path></marker><marker id="dgn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C8503C"></path></marker></defs>' + lines + "</svg>" +
-      ms.map(m => { const p = pos[m.tag], w = weightOf(m.tag); return '<button type="button" class="dg-n" data-gnode="' + esc(m.tag) + '" style="left:' + (p.x / W * 100).toFixed(2) + "%;top:" + (p.y / H * 100).toFixed(2) + '%">' + minMark(m.tag, "xs") + (w != null ? "<small>" + w.toFixed(1) + "</small>" : "") + "</button>"; }).join("") + "</div>" + leg + "</div>";
+    '<div class="dg-ring"><svg viewBox="0 0 ' + W + " " + H + '"><defs><marker id="dgp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A9A84"></path></marker><marker id="dgn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C8503C"></path></marker></defs>' + lines + ms.map((m, i) => { const w = weightOf(m.tag); if (w == null) return ""; const a = -Math.PI / 2 + i * 2 * Math.PI / ms.length;
+      return '<text x="' + (cx + (R + 25) * Math.cos(a)).toFixed(1) + '" y="' + (cy + (R + 25) * Math.sin(a) + 3).toFixed(1) + '" text-anchor="middle" font-size="9" fill="#9A9184">' + w.toFixed(1) + "</text>"; }).join("") + "</svg>" +
+      ms.map(m => { const p = pos[m.tag], w = weightOf(m.tag); return '<button type="button" class="dg-n" data-gnode="' + esc(m.tag) + '" style="left:' + (p.x / W * 100).toFixed(2) + "%;top:" + (p.y / H * 100).toFixed(2) + '%">' + minMark(m.tag, "xs") + "</button>"; }).join("") + "</div>" + leg + "</div>";
 }
 function weightChartHtml(){
   const ms = liveMinistries(); if (!ms.length) return '<div class="empty">省がまだありません。</div>';
