@@ -1336,6 +1336,16 @@ body.hy-full .hy-legacy{display:none}
 .rv-he .oc{flex:0 0 auto;font-size:.64rem;color:var(--ok)}
 .rv-hc{white-space:pre-wrap;font-size:.8rem;line-height:1.6;margin:.4rem 0}
 .rv-ho{display:flex;gap:.4rem;font-size:.8rem;padding:.15rem 0}.rv-ho.dn{color:#9A9184}.rv-ho small{display:block;font-size:.72rem;color:var(--sub)}
+
+.pw2-r{display:grid;grid-template-columns:auto 1fr;gap:.15rem .6rem;align-items:center}
+.pw2-l{font-size:.72rem;color:var(--sub);font-weight:700}
+.pw2-v{display:flex;align-items:baseline;gap:.3rem}.pw2-v b{font-size:1.3rem;font-variant-numeric:tabular-nums}.pw2-v small{font-size:.72rem;color:#9A9184}
+.pw2-r .dbar.big{grid-column:1/-1;height:10px}.pw2-r .dbar.big i{height:10px;border-radius:3px}
+.pw2-n{grid-column:1/-1;font-size:.68rem;color:#9A9184}
+.pw2-g{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.6rem}
+.pw2-g>div{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:.35rem .5rem;display:flex;flex-direction:column;gap:.15rem}
+.pw2-g b{font-size:1rem;font-variant-numeric:tabular-nums}
+.pw2-f{margin:.5rem 0 0;font-size:.68rem;color:#9A9184}
 </style>
 </head>
 <body>
@@ -1387,7 +1397,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-11-29 r158";
+const APP_VERSION = "2026-11-29 r159";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -2743,7 +2753,18 @@ function renderDetail(){
       (tNow.安心 ? '<i class="t-r" style="width:' + (Math.abs(tNow.安心) / (Math.abs(tNow.焦燥) + Math.abs(tNow.純粋) + Math.abs(tNow.安心)) * 100) + '%"></i>' : "") + "</span>" : "") +
     (tRecent.length ? tRecent.map(e => tideRowHtml(e, nmT, m.tag)).join("") : emptyHtml("まだ時勢の記録はありません。")) +
     '<div class="row-btns" style="margin-top:.4rem"><button type="button" class="linkbtn" data-goto-tide>時勢を記録する・最近の動きを見る</button></div>';
-  const about = panelHtml("目的", state.editPurpose ? "" : '<button type="button" class="linkbtn" data-pp-edit>' + (ptext ? "直す" : "+ 書く") + "</button>", purposeBody, "purpose-box") +
+  // 国力の数字:支配(0〜100、20ずつの段)・領土・重要度・国力。毎朝の計算の値
+  const pw = powerOf(m.tag), num = (v, d) => v == null || v === "" ? "—" : (Number(v) || 0).toFixed(d);
+  const dv = pw ? Math.max(0, Math.min(100, Number(pw.dominance) || 0)) : 0, dstep = Math.min(5, Math.floor(dv / 20) + 1);
+  const powBody = pw ? '<div class="pw2">' +
+      '<div class="pw2-r"><span class="pw2-l">支配</span><div class="pw2-v"><b>' + num(pw.dominance, 3) + '</b><small>/ 100</small></div>' + domBarHtml(dv).replace('class="dbar dseg"', 'class="dbar dseg big"') +
+        '<small class="pw2-n">' + (dv >= 100 ? "5段目まで満タン" : dstep + "段目(" + ((dstep - 1) * 20) + "〜" + (dstep * 20) + ")。1段は世代1つ分の上限") + "</small></div>" +
+      '<div class="pw2-g"><div><span class="pw2-l">領土</span><b>' + num(pw.territory, 3) + "</b>" + plotsHtml(pw.territory || 0, true) + "</div>" +
+        '<div><span class="pw2-l">重要度</span><b>' + num(pw.weight, 3) + "</b></div>" +
+        '<div><span class="pw2-l">国力</span><b>' + num(pw.power, 3) + "</b></div></div>" +
+      '<p class="pw2-f">国力 = 領土 × 支配 × 重要度 ÷ 100' + (pw.date ? "(" + esc(String(pw.date).slice(5).replace("-", "/")) + "の毎朝の計算)" : "") + "</p></div>"
+    : emptyHtml("国力の記録は、毎朝の計算(App daily)が動くと出ます。");
+  const about = panelHtml("国力", "", powBody) + panelHtml("目的", state.editPurpose ? "" : '<button type="button" class="linkbtn" data-pp-edit>' + (ptext ? "直す" : "+ 書く") + "</button>", purposeBody, "purpose-box") +
     panelHtml("依存度", mins.edit === m.tag ? "" : '<button type="button" class="linkbtn" data-min-edit="' + esc(m.tag) + '">' + "名前を直す" + "</button>", depBody) +
     panelHtml("時勢", "", tideBody);
   const delMin = '<div class="danger-zone"><button type="button" class="btn ghost sm" data-min-del="' + esc(m.tag) + '">この省を消す</button>' +
