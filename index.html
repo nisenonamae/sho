@@ -209,9 +209,9 @@ svg.spark.amb-sp{width:100%;max-width:100%;height:28px;display:block;overflow:hi
 .tchips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .achips{display:inline-flex;flex-wrap:wrap;gap:.25rem}.achips button{border:1px solid var(--rule);background:#fff;border-radius:12px;padding:.05rem .55rem;font:inherit;font-size:.8rem;cursor:pointer}.achips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .tmix{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}.tmix input{flex:1;min-width:8rem}.tmix b{font-size:.8rem}
-.lvsw{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-left:auto}
-.lvsw button{border:none;background:#fff;padding:.25rem .65rem;font:inherit;font-size:.82rem;cursor:pointer;color:var(--sub)}
-.lvsw button+button{border-left:1px solid var(--rule)}.lvsw button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lvsw{display:inline-flex;gap:2px;background:#EDE8DE;border-radius:999px;padding:3px;margin-left:auto}
+.lvsw button{border:none;background:none;border-radius:999px;padding:.2rem .6rem;font:inherit;font-size:.78rem;cursor:pointer;color:var(--sub)}
+.lvsw button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .graph-wrap{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:.8rem;align-items:start}
 @media (max-width:720px){.graph-wrap{grid-template-columns:1fr}}
 .depgraph{width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:6px}
@@ -325,9 +325,10 @@ svg.spark.amb-sp{width:100%;max-width:100%;height:28px;display:block;overflow:hi
 .docs{margin-top:1rem}.docs h4{margin:0 0 .3rem;font-size:.85rem;color:var(--sub)}
 .doc,.boxitem{display:block;padding:.3rem 0;border-bottom:1px dashed var(--rule);text-decoration:none;color:var(--ink)}
 .movebox{margin-top:1rem}
-.stchips{display:flex;gap:.3rem;margin:-.2rem 0 .6rem}
-.stchips button{border:1px solid var(--rule);background:#fff;border-radius:12px;padding:.1rem .6rem;font:inherit;font-size:.78rem;cursor:pointer;color:var(--sub)}
-.stchips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.stchips{display:flex;gap:2px;align-items:center;flex-wrap:wrap;background:#EDE8DE;border-radius:999px;padding:3px;margin:-.1rem 0 .7rem}
+.stchips button{flex:1;border:none;background:none;border-radius:999px;padding:.18rem .4rem;font:inherit;font-size:.78rem;cursor:pointer;color:var(--sub);white-space:nowrap}
+.stchips button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.stchips .st-gauge{flex:0 0 100%;padding:.2rem .5rem 0}
 .crumb{font-size:.8rem;color:var(--sub);margin:.2rem 0 .6rem}
 .crumb a{color:var(--sub)}
 .pg-head{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.3rem 0 .6rem}
@@ -341,6 +342,9 @@ a.pk-STAGE b{color:var(--stage)}a.pk-WAVE b{color:var(--wave)}
 .cbar{height:8px;background:var(--rule);border-radius:4px;overflow:hidden;margin:.3rem 0 .5rem}.cbar i{display:block;height:100%;background:#3D8A5A}
 .cond{display:flex;gap:.5rem;align-items:center;padding:.3rem 0;border-bottom:1px dashed var(--rule)}
 .cond span{flex:1}.cond.met span{color:#3D8A5A}.cond small{color:var(--sub)}
+.cond .cd-t{flex:1;min-width:0}.cond .cd-b{flex:0 0 auto;border-radius:999px;font-size:.68rem;padding:.02rem .5rem;background:#F6F3ED;color:var(--sub);border:1px solid #E6E0D4;white-space:nowrap}
+.cond .cd-b.fall{background:#FBEEE9;color:var(--shu);border-color:#F0D3C9}.cond .cd-b.run{background:#ECF4EE;color:var(--ok);border-color:#CFE3D5}.cond .cd-b.amb{background:#FBF3E2;color:#9A6A12;border-color:#EEDDB5}
+.cond .cd-del{flex:0 0 auto;border:1px solid #F0D3C9;background:#FBEEE9;color:var(--shu);border-radius:999px;font-size:.72rem;padding:.05rem .6rem}
 .cform,.tform{border:1px dashed var(--rule);border-radius:4px;padding:.6rem;margin:.4rem 0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;background:#fff}
 .tform{display:block}
 .pbody{margin:.8rem 0;line-height:1.8}
@@ -450,6 +454,71 @@ a.pk-STAGE b{color:var(--stage)}a.pk-WAVE b{color:var(--wave)}
 .tr2-arl{margin-top:.4rem;background:var(--sheet);border-radius:12px;padding:.2rem .7rem .4rem}
 .tr2-ar{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.35rem 0;border-bottom:1px solid var(--rule);font-size:.84rem;color:var(--sub)}
 .tr2-arl .panel-e{margin:.4rem 0 0;font-size:.72rem}
+/* 省の記号・支配の棒・区画 */
+.mmark{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:9px;display:grid;place-items:center;background:var(--c);color:#fff}
+.mmark svg{width:62%;height:62%}.mmark b{font-size:.9rem}
+.mmark.lg{width:3.1rem;height:3.1rem;border-radius:15px}.mmark.lg b{font-size:1.3rem}.mmark.sm{width:1.45rem;height:1.45rem;border-radius:7px}
+.dbar{display:block;height:6px;border-radius:999px;background:#ECE7DD;overflow:hidden}.dbar i{display:block;height:100%;background:#5A7FB8;border-radius:999px}
+.plots{display:grid;grid-template-columns:repeat(3,9px);gap:2px;flex:0 0 auto}
+.plotrow{display:flex;gap:2px}
+.plots i,.plotrow i{position:relative;width:9px;height:9px;border-radius:2px;background:#EEE9DF;overflow:hidden}
+.plots i span,.plotrow i span{position:absolute;left:0;right:0;bottom:0;background:var(--g)}
+.plots i.s1,.plotrow i.s1{--g:#9CC995}.plots i.s2,.plotrow i.s2{--g:#5E9A5E}.plots i.s3,.plotrow i.s3{--g:#2F6E3C}.plots i.s4,.plotrow i.s4{--g:#C9A13A}.plots i.s5,.plotrow i.s5{--g:#8A5A9E}
+.plots i:not(.s1) span,.plotrow i:not(.s1) span{background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:3px 3px;background-position:-1px -1px}
+.plots i.s3 span,.plots i.s5 span,.plotrow i.s3 span,.plotrow i.s5 span{background-size:1.5px 1.5px}
+/* 省の一覧:記号の格子 */
+.mtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:.2rem 0 .3rem}
+@media (min-width:640px){.mtiles{grid-template-columns:repeat(6,1fr)}}
+.mtile-w{position:relative}
+.mtile{position:relative;width:100%;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:.55rem .4rem .45rem;display:flex;flex-direction:column;align-items:center;gap:.35rem;cursor:pointer;font:inherit;color:inherit}
+.mtile .dbar{width:100%}
+.mt-f{display:flex;align-items:center;justify-content:space-between;width:100%;gap:.2rem}
+.mt-p{font-size:.74rem;font-weight:700;font-variant-numeric:tabular-nums}.mt-p.z{color:#C9C0B0;font-weight:400}
+.mt-badge{position:absolute;left:.3rem;top:.3rem}
+.mtiles.reorder .mv{display:flex;justify-content:center;gap:.3rem;margin-top:.2rem}.mtiles.reorder .mv button{border:1px solid var(--rule);background:#fff;border-radius:6px;font-size:.7rem;padding:0 .4rem;cursor:pointer}
+/* 省の頭 */
+.mh2{display:flex;align-items:center;gap:.7rem;margin:.3rem 0 .2rem}
+.mh2-i{flex:1;min-width:0}.mh2-t{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}.mh2-t h2{margin:0;font-size:1.25rem;letter-spacing:.06em}
+.mh2-v{display:flex;align-items:center;gap:.55rem;margin-top:.3rem}.mh2-v .dbar{flex:1}.mh2-v .mt-p{font-size:1rem}
+.mtabs{display:flex;gap:2px;background:#EDE8DE;border-radius:999px;padding:3px;border-bottom:none;margin:.7rem 0 .8rem}
+.mtabs button{flex:1;border:none;border-radius:999px;padding:.22rem .3rem;font-size:.8rem;margin:0;white-space:nowrap}
+.mtabs button[aria-selected="true"]{background:#fff;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08);border-bottom:none}
+/* 地図:STAGE を左、WAVE を右 */
+.roads2{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-bottom:.7rem}
+.road2-h{display:flex;align-items:center;justify-content:space-between;margin:0 .15rem .3rem}.road2-h b{font-size:.76rem;letter-spacing:.04em}
+.road-STAGE .road2-h b{color:var(--stage)}.road-WAVE .road2-h b{color:var(--wave)}
+.road-STAGE{--c:var(--stage)}.road-WAVE{--c:var(--wave)}
+.road2-add{border:none;background:none;color:var(--sub);font-size:.95rem;cursor:pointer;padding:0 .2rem}
+.road2-e{font-size:.72rem;color:var(--sub);padding:.3rem .2rem}
+.sc2{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:.45rem .5rem .5rem;margin-bottom:.4rem;cursor:pointer}
+.sc2.r-now{border-color:transparent;box-shadow:0 0 0 2px var(--c) inset}
+.sc2.r-中止{opacity:.5}
+.sc2-t{display:flex;align-items:center;justify-content:space-between;gap:.3rem;font-size:.84rem;font-weight:700}
+.sc2-here{font-size:.58rem;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:0 .4rem;white-space:nowrap}
+.sc2-done{color:var(--c);font-size:.8rem}
+.sc2-tt{font-size:.68rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc2-m{display:flex;align-items:center;gap:.35rem;margin:.25rem 0 .3rem}.sc2-g{flex:1;height:5px;border-radius:999px;background:#ECE7DD;overflow:hidden}.sc2-g i{display:block;height:100%;background:var(--c)}
+.sc2-m small{font-size:.6rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.sc2-k{display:flex;gap:.2rem;flex-wrap:wrap}
+.tk3{font-size:.64rem;border-radius:6px;padding:0 .3rem;background:#fff;border:1.5px solid var(--rule);color:var(--sub);text-decoration:none;font-variant-numeric:tabular-nums}
+.tk3.done{background:color-mix(in srgb,var(--c) 14%,#fff);border-color:transparent;color:var(--c)}.tk3.on{background:var(--c);border-color:var(--c);color:#fff}
+.sc2.small{padding:.35rem .5rem}.sc2.small .sc2-m{margin-bottom:0}
+.pile2{display:flex;align-items:center;gap:.45rem;width:100%;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:.32rem .5rem;margin:0 0 .45rem;cursor:pointer;font:inherit}
+.pile2 .pi{flex:0 0 auto;width:1.3rem;height:1.3rem;border-radius:7px;display:grid;place-items:center}.pile2 .pi svg{width:13px;height:13px}
+.pile2.past .pi{background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.pile2.fut{background:repeating-linear-gradient(135deg,#FBF9F4 0 6px,#F4F0E8 6px 12px)}.pile2.fut .pi{background:#fff;color:#A9B3BA}
+.pile2 .plotrow{margin-left:auto}.pile2 .plotrow i{width:8px;height:8px}
+.pile2.past .plotrow i{--g:var(--c)}.pile2.fut .plotrow i{--g:#C9D1D6}
+.pile2[aria-expanded="true"]{box-shadow:0 0 0 1.5px var(--c) inset}
+.pile2-b{margin:-.2rem 0 .45rem .35rem;padding-left:.35rem;border-left:2px solid var(--rule)}
+/* 要再設定のタスクなどの行 */
+details.urow{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:0 .6rem;margin:.35rem 0}
+details.urow>summary{display:flex;align-items:center;gap:.5rem;list-style:none;cursor:pointer;padding:.4rem 0;font-size:.84rem}
+details.urow>summary::-webkit-details-marker{display:none}
+.u-ic{flex:0 0 auto;width:1.7rem;height:1.7rem;border-radius:9px;display:grid;place-items:center;background:#F1EEE7;color:var(--sub)}.u-ic svg{width:15px;height:15px}
+.u-fall .u-ic{background:#FBEDE9;color:var(--shu)}
+.u-n{flex:1}.u-c{font-size:.8rem;color:var(--sub);font-variant-numeric:tabular-nums}.u-c small{font-size:.66rem;margin-left:.2rem;color:var(--faint,#9A9184)}
+details.urow[open]>summary{border-bottom:1px solid var(--rule)}
 /* 内省 */
 .periods{display:flex;gap:.3rem;margin:.2rem 0 .6rem}
 .periods button{border:1px solid var(--rule);background:#fff;border-radius:3px;padding:.25rem .7rem;cursor:pointer;font-size:.86rem}
@@ -1186,7 +1255,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-11-29 r156";
+const APP_VERSION = "2026-11-29 r157";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -1904,7 +1973,8 @@ function unlinkedBlockHtml(list, key, title, note, rowExtra){
   if (!list.length) return "";
   const f = (pg.ulFilter || {})[key] || "all", shown = list.filter(t => ulIn(t, f)).sort((a, b) => a.def.name.localeCompare(b.def.name, "ja"));
   const cnt = g => list.filter(t => ulIn(t, g)).length, nArch = cnt("arch");
-  return '<details class="fold tfold"' + ((pg.ulOpen || {})[key] ? " open" : "") + ' data-ul-fold="' + esc(key) + '"><summary>' + esc(title) + " " + cnt("all") + "件" + (nArch ? "(ほかにアーカイブ " + nArch + "件)" : "") + "</summary>" +
+  const ico = /^r:/.test(key) ? '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>' : '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>';
+  return '<details class="fold tfold urow' + (/^r:/.test(key) ? " u-fall" : "") + '"' + ((pg.ulOpen || {})[key] ? " open" : "") + ' data-ul-fold="' + esc(key) + '"><summary><span class="u-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' + ico + '</svg></span><span class="u-n">' + esc(title) + '</span><span class="u-c">' + cnt("all") + (nArch ? '<small>+' + nArch + "</small>" : "") + "</span></summary>" +
     '<p class="panel-e">' + note + "</p>" +
     '<div class="ul-box" data-ul-box="' + esc(key) + '"><div class="ul-bar">' + UL_GROUPS.filter(([g]) => g === "all" || cnt(g) || g === f).map(([g, l]) => '<button type="button" class="ul-f" data-ul-filter="' + esc(key) + ":" + g + '" aria-pressed="' + (f === g) + '">' + l + " " + cnt(g) + "</button>").join("") + "</div>" +
     '<div class="ul-bar"><button type="button" class="btn ghost sm" data-ul-all="' + esc(key) + '">見えているものを全部選ぶ</button><button type="button" class="btn ghost sm" data-ul-none="' + esc(key) + '">選ぶのをやめる</button></div>' +
@@ -2165,6 +2235,39 @@ async function mergeTentai(group){
   return "";
 }
 
+/* 省の記号:省の色の角の丸い四角に、役目の絵。知らない省は名前の1文字目 */
+const MIN_GLYPH = {
+  N高: '<path d="M7 18V6l10 12V6"/>', サイエンス: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>', 人間: '<circle cx="12" cy="7" r="3.2"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/>',
+  健康: '<path d="M3 12h4l2-4 3 8 2-4h7"/>', 動画作成: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>', 受験: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
+  古典: '<path d="M7 4h10v16H7z"/><path d="M5 4h4M15 4h4M5 20h4M15 20h4M10 9h4M10 13h4"/>', 外交: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/>',
+  娯楽: '<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="17.5" cy="13.7" r=".9" fill="currentColor"/>',
+  家族: '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>', 教養: '<path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 7v13"/>',
+  数学: '<path d="M3 13l3-1 3 7 5-15h7"/>', 日本語: '<path d="M9 5H6v7M15 19h3v-7"/>', 未来: '<path d="M12 3l2.6 6 6.4.3-5 4.2 1.6 6.5L12 16.5 6.4 20 8 13.5 3 9.3 9.4 9z"/>',
+  社会: '<path d="M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>', やる気: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 1 2 2 2 2 2 0-3 1-5 2-7z"/>',
+  経済: '<circle cx="12" cy="12" r="8.5"/><path d="M9 7.5l3 4 3-4M12 11.5v5.5M9 12.5h6M9 15h6"/>', 英語: '<path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M9.6 13.6l2.4-6 2.4 6M10.5 11.6h3"/>',
+  運営: '<path d="M4 7h9M17 7h3M4 17h4M12 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>', 防衛: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>'
+};
+function minMark(tag, cls){
+  const g = MIN_GLYPH[tag], m = ((state.gov && state.gov.ministries) || []).find(x => x.tag === tag);
+  return '<span class="mmark' + (cls ? " " + cls : "") + '" style="--c:' + colorOf(tag) + '" title="' + esc(m ? m.name : tag) + '">' +
+    (g ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g + "</svg>" : "<b>" + esc(String(m ? m.name : tag).slice(0, 1)) + "</b>") + "</span>";
+}
+// 領土の区画:9マス。9マス埋まると1マスにまとまり(網目)、縮尺が 1 → 9 → 81 → 729(金)→ 6561(紫)…と上がる。端数は途中まで埋まったマス
+function plotsHtml(n, row){
+  n = Math.max(0, Number(n) || 0);
+  let sc = 0; while (Math.pow(9, sc + 1) <= n) sc++;
+  const u = Math.pow(9, sc), full = Math.floor(n / u + 1e-9), part = n / u - full;
+  const k = row ? full + (part > 0.001 ? 1 : 0) : 9;
+  let h = ""; for (let i = 0; i < k; i++) { const f = i < full ? 1 : i === full ? part : 0; h += '<i class="s' + Math.min(5, sc + 1) + '">' + (f > 0.001 ? '<span style="height:' + (f * 100).toFixed(0) + '%"></span>' : "") + "</i>"; }
+  return '<span class="' + (row ? "plotrow" : "plots") + '" title="' + (row ? "" : "領土 " + (Math.round(n * 1000) / 1000)) + '">' + h + "</span>";
+}
+// 支配の棒:いちばん支配の深い省を満タンにして比べる
+function domBarHtml(d){
+  const mx = Math.max(0.0001, ...((state.gov && state.gov.ministries) || []).map(m => { const q = powerOf(m.tag); return q ? Number(q.dominance) || 0 : 0; }));
+  const w = d > 0 ? Math.max(5, Math.sqrt(d / mx) * 100) : 0;
+  return '<span class="dbar" title="支配 ' + fmtDom(d) + '"><i style="width:' + w.toFixed(1) + '%"></i></span>';
+}
+
 /* タスクの欄の絵 */
 const TK_IC = { rebuild: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>', archive: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9"/><path d="M10 13h4"/>', rename: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>', hold: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>', play: '<path d="M7 5l12 7-12 7z"/>', unlink: '<path d="M10 14a4 4 0 0 0 5.7 0l1-1"/><path d="M14 10a4 4 0 0 0-5.7 0l-1 1"/><path d="M3 3l18 18"/>', split: '<circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/>', del: '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>', dots: '<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>', box: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9"/>' };
 const tkIc = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TK_IC[k] + "</svg>";
@@ -2318,21 +2421,17 @@ function renderList(){
   const ms = (state.gov && state.gov.ministries) || [];
   box.hidden = !!state.open;
   const term = currentTerm(), sl = (term ? term.slogan : slogans()[slogans().length - 1]) || null, openAll = openOrders(ALL.tag).length + openEmergencies().length;
-  box.innerHTML = '<button type="button" class="allcard" data-open="' + ALL.tag + '"><div class="an">参謀本部' +
-      (openAll ? ' <span class="badge">' + openAll + "</span>" : "") + (openEmergencies().length ? '　<b style="color:#F0A090">緊急会議 ' + openEmergencies().length + "</b>" : "") +
-      '</div><div class="as">' + (sl && sl.text ? esc(sl.text) : '<span style="opacity:.7">掲げているスローガンはまだありません</span>') + '</div><div class="an">' + (term ? esc(term.name) + "　残り" + Math.max(0, daysBetween(taskDay(), term.end)) + "日" : "作戦期はまだありません") + "</div></button>" +
-    '<div class="mlist-bar"><span class="status" id="order-status"></span><button type="button" class="linkbtn" data-reorder>' + (state.reorder ? "並べ替えを終える" : "並べ替える") + "</button></div>" +
-    '<ul class="mlist' + (state.reorder ? " reorder" : "") + '">' + orderedMinistries(ms).map((m, i, arr) => {
-    const p = powerOf(m.tag), open = openOrders(m.tag).length;
-    const nS = deepNow(m.tag, "STAGE"), nW = deepNow(m.tag, "WAVE");
-    return '<li style="--mc:' + colorOf(m.tag) + '">' + (state.reorder ? '<span class="mv"><button type="button" data-mv="' + esc(m.tag) + ':-1"' + (i ? "" : " disabled") + ' aria-label="上へ">▲</button>' +
-        '<button type="button" data-mv="' + esc(m.tag) + ':1"' + (i < arr.length - 1 ? "" : " disabled") + ' aria-label="下へ">▼</button></span>' : "") +
-      '<button type="button" data-open="' + esc(m.tag) + '"><span class="mn">' + esc(m.name) +
-      (open ? ' <span class="badge">' + open + "</span>" : "") + '</span><span class="mp">' + (p ? fmtPow(p.power) : "—") + "</span>" +
-      '<span class="mm"><span class="now-s">' + (nS ? esc(nS.label) : "STAGE —") + '</span><span class="now-w">' + (nW ? esc(nW.label) : "WAVE —") + "</span>" +
-      (p ? "<span>支配 " + fmtDom(p.dominance) + "</span><span>領土 " + p.territory + "</span>" : "") + "</span></button>" +
-      (state.reorder ? "" : '<a class="plan-go" href="' + TAIKEI_APP + "#sho=" + encodeURIComponent(m.name) + '" title="大計で' + esc(m.name) + 'の計画を開く">計画</a>') + "</li>";
-  }).join("") + "</ul>";
+  box.innerHTML = '<div class="mtiles' + (state.reorder ? " reorder" : "") + '">' + orderedMinistries(ms).map((m, i, arr) => {
+    const p = powerOf(m.tag), open = openOrders(m.tag).length, pw = p ? Number(p.power) || 0 : 0;
+    return '<div class="mtile-w" style="--mc:' + colorOf(m.tag) + '">' +
+      '<button type="button" class="mtile" data-open="' + esc(m.tag) + '" aria-label="' + esc(m.name) + '">' + minMark(m.tag, "lg") +
+      (open ? '<span class="badge mt-badge">' + open + "</span>" : "") +
+      domBarHtml(p ? Number(p.dominance) || 0 : 0) +
+      '<span class="mt-f">' + plotsHtml(p ? p.territory : 0) + '<span class="mt-p' + (pw ? "" : " z") + '">' + (p ? fmtPow(pw) : "—") + "</span></span></button>" +
+      (state.reorder ? '<span class="mv"><button type="button" data-mv="' + esc(m.tag) + ':-1"' + (i ? "" : " disabled") + ' aria-label="前へ">◀</button>' +
+        '<button type="button" data-mv="' + esc(m.tag) + ':1"' + (i < arr.length - 1 ? "" : " disabled") + ' aria-label="後へ">▶</button></span>' : "") + "</div>";
+  }).join("") + "</div>" +
+    '<div class="mlist-bar"><span class="status" id="order-status"></span><button type="button" class="linkbtn" data-reorder>' + (state.reorder ? "並べ替えを終える" : "並べ替える") + "</button></div>";
   const orph = orphanTasks();
   if (orph.length) box.insertAdjacentHTML("beforeend", '<div class="orphan-box">' + unlinkedBlockHtml(orph, "orphan", "どの省にも属していないタスク", "省が無い(消した省・名前の変わった省を含む)ので、どの省の地図にも出ないタスクです。要らないものは、チェックを付けてまとめて削除できます。") + "</div>");
 }
@@ -2449,9 +2548,8 @@ function renderDetail(){
   const nowS = nowOf(pages().filter(x => x.parent === "m:" + m.tag && x.kind === "STAGE").sort(byLabel));
   const nowW = nowOf(pages().filter(x => x.parent === "m:" + m.tag && x.kind === "WAVE").sort(byLabel));
   const head = '<button type="button" class="back" data-back>‹ 省の一覧</button>' +
-    '<div class="mh"><h2>' + esc(m.name) + "</h2>" + '<a class="plan-go-h" href="' + TAIKEI_APP + "#sho=" + encodeURIComponent(m.name) + '">この省の計画 ↗</a>' + (p ? '<span>国力 <b>' + fmtPow(p.power) + "</b>　支配 " + fmtDom(p.dominance) + "　領土 " + p.territory + "</span>" : "") + "</div>" +
-    ((nowS || nowW) ? '<div class="nowline">' + (nowS ? '<a href="#" data-goto-page="' + nowS.id + '" class="nl-s">いまここ ' + esc(nowS.label) + (nowS.title ? " " + esc(nowS.title) : "") + "</a>" : "") +
-      (nowW ? '<a href="#" data-goto-page="' + nowW.id + '" class="nl-w">いまここ ' + esc(nowW.label) + (nowW.title ? " " + esc(nowW.title) : "") + "</a>" : "") + "</div>" : "") +
+    '<div class="mh2">' + minMark(m.tag, "lg") + '<div class="mh2-i"><div class="mh2-t"><h2>' + esc(m.name) + '</h2><a class="plan-go-h" href="' + TAIKEI_APP + "#sho=" + encodeURIComponent(m.name) + '">この省の計画 ↗</a></div>' +
+      '<div class="mh2-v">' + domBarHtml(p ? Number(p.dominance) || 0 : 0) + plotsHtml(p ? p.territory : 0) + '<span class="mt-p' + (p && Number(p.power) ? "" : " z") + '">' + (p ? fmtPow(p.power) : "—") + "</span></div></div></div>" +
     '<div class="mtabs" role="tablist">' + ["地図", "首脳"].concat(isDefense(m) ? ["安全保障"] : [], ["この省について"]).map(t => '<button type="button" role="tab" data-mtab="' + t + '" aria-selected="' + (t === tab) + '">' + t + "</button>").join("") + "</div>";
   const purposeBody = state.editPurpose
     ? '<textarea id="pp-text" placeholder="この省は何のためにあるか">' + esc(ptext) + '</textarea><div style="margin-top:.5rem;display:flex;gap:.5rem;align-items:center">' +
@@ -3908,6 +4006,15 @@ function condText(c){
   if (c.type === "manual") return c.text;
   return "「" + c.task + "」が" + (c.metric === "status" ? c.value + "以上" : (c.metric === "streak" ? "連続" : "累計") + c.value + "回以上");
 }
+// クリア条件の今の状況を、色の札で(赤=要再設定、緑=進行中より上、黄=タスクが見つからない)
+function condBadge(c){
+  if (c.type === "manual") return "";
+  const t = state.tasks.find(x => x.def.name === c.task);
+  if (!t) return '<span class="cd-b amb">見つからない</span>';
+  const v = c.metric === "status" ? t.status : (c.metric === "streak" ? "連続" + t.streak : "累計" + (Math.round((t.total || 0) * 100) / 100));
+  const k = t.status === "要再設定" ? "fall" : (RANK_ST[t.status] ?? 0) >= (RANK_ST["進行中"] ?? 99) ? "run" : "";
+  return '<span class="cd-b ' + k + '">' + esc(v) + "</span>";
+}
 function condNow(c){
   if (c.type === "manual") return "";
   const t = state.tasks.find(x => x.def.name === c.task); if (!t) return "(タスクが見つかりません)";
@@ -4055,19 +4162,23 @@ function remainText(p){
 function roadHtml(tag, kind){
   const tops = pages().filter(p => p.parent === "m:" + tag && p.kind === kind).sort(byLabel);
   const now = nowOf(tops);
-  const card = p => {
-    const st = stOf(p), ts = childrenOf(p.id).filter(isUnit).flatMap(c => tasksFor(tag, c.label, c.id)).concat(tasksFor(tag, p.label, p.id)), firm = ts.filter(t => (RANK_ST[t.status] ?? 0) >= 3).length;
-    const subs = childrenOf(p.id).filter(c => c.kind === kind && isUnit(c)).sort(byLabel);
-    const icon = st === "クリア" ? "✓" : st === "中止" ? "×" : p === now ? "●" : "○";
-    return '<div class="rcard r-' + (p === now ? "now" : st) + '"><a href="#" data-goto-page="' + p.id + '" class="rc-main"><span class="rc-ico">' + icon + '</span>' +
-      '<span class="rc-lab">' + esc(p.label) + '</span><span class="rc-tt">' + esc(p.title || (p.theme || "").split("\\n")[0] || "") + "</span>" +
-      (p === now ? '<span class="rc-now">いまここ</span>' : "") + "</a>" +
-      '<div class="rc-meta">' + gaugeHtml(p) + (ts.length ? "<span>タスク " + ts.length + (firm ? "(定着 " + firm + ")" : "") + "</span>" : "") +
-        (ts.some(t => t.waiting) ? '<span class="rc-wait">待機中 ' + ts.filter(t => t.waiting).length + "</span>" : "") + "</div>" +
-      (subs.length ? '<div class="rc-subs">' + subs.map(c => '<a href="#" data-goto-page="' + c.id + '" class="rc-sub s-' + esc(stOf(c)) + '">' + esc(c.label.replace(/^(STAGE|WAVE)/, "")) + "</a>").join("") + "</div>" : "") + "</div>";
+  let idx = now ? tops.indexOf(now) : tops.findIndex(p => !["クリア", "中止"].includes(stOf(p)));
+  if (idx < 0) idx = tops.length;
+  const past = tops.slice(0, idx), shown = tops.slice(idx, idx + 2), fut = tops.slice(idx + 2);
+  const card = (p, small) => {
+    const st = stOf(p), g = gaugeOf(p), subs = childrenOf(p.id).filter(c => c.kind === kind && isUnit(c)).sort(byLabel), subNow = nowOf(subs);
+    return '<div class="sc2 r-' + esc(p === now ? "now" : st) + (small ? " small" : "") + '" data-goto-page="' + p.id + '" role="link" tabindex="0">' +
+      '<div class="sc2-t"><span>' + esc(p.label) + "</span>" + (p === now ? '<span class="sc2-here">いまここ</span>' : st === "クリア" ? '<span class="sc2-done">✓</span>' : "") + "</div>" +
+      (p.title ? '<div class="sc2-tt">' + esc(p.title) + "</div>" : "") +
+      '<div class="sc2-m"><span class="sc2-g"><i style="width:' + (g.all ? g.done / g.all * 100 : 0).toFixed(1) + '%"></i></span><small>' + (g.all ? g.done + "/" + g.all : "—") + "</small></div>" +
+      (subs.length && !small ? '<div class="sc2-k">' + subs.map(c => { const cs = stOf(c); return '<a href="#" data-goto-page="' + c.id + '" class="tk3' + (cs === "クリア" ? " done" : p === now && c === subNow ? " on" : "") + '">' + esc(c.label.replace(/^(STAGE|WAVE)/, "")) + "</a>"; }).join("") + "</div>" : "") + "</div>";
   };
-  return '<div class="road road-' + kind + '"><h4>' + (kind === "STAGE" ? "領土を広げる(STAGE)" : "支配を深める(WAVE)") + "</h4>" + tops.map(card).join("") +
-    '<button type="button" class="rc-add" data-page-new="' + kind + '" data-page-parent="m:' + esc(tag) + '">+ 次の' + kind + "を足す</button></div>";
+  const okey = k => tag + "|" + kind + "|" + k, isOpen = k => !!(pg.pileOpen || {})[okey(k)];
+  const pile = (list, k) => !list.length ? "" : '<button type="button" class="pile2 ' + k + '" data-pile="' + esc(okey(k)) + '" aria-expanded="' + isOpen(k) + '" title="' + (k === "past" ? "済んだ " : "この先の ") + list.length + '">' +
+    '<span class="pi">' + (k === "past" ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/></svg>') + "</span>" +
+    plotsHtml(list.length, true) + "</button>" + (isOpen(k) ? '<div class="pile2-b">' + list.map(p => card(p, true)).join("") + "</div>" : "");
+  return '<div class="road2 road-' + kind + '"><div class="road2-h"><b>' + kind + '</b><button type="button" class="road2-add" data-page-new="' + kind + '" data-page-parent="m:' + esc(tag) + '" aria-label="次の' + kind + 'を足す">＋</button></div>' +
+    pile(past, "past") + shown.map(p => card(p)).join("") + pile(fut, "fut") + (tops.length ? "" : '<div class="road2-e">まだありません</div>') + "</div>";
 }
 const panelHtml = (title, right, body, cls) => '<section class="panel' + (cls ? " " + cls : "") + '"><div class="panel-h"><span>' + title + '</span><span class="ph-r">' + (right || "") + '</span></div><div class="panel-b">' + body + "</div></section>";
 const emptyHtml = t => '<div class="panel-e">' + t + "</div>";
@@ -4081,7 +4192,7 @@ function docCard(p){
 function pageTreeHtml(tag){
   const docs = pages().filter(p => p.parent === "m:" + tag && p.kind === "page");
   const box = boxPages().filter(p => (String(p.parent).startsWith("m:") ? p.parent.slice(2) : (function(){ let c = p, g = 0; while (c && g++ < 50) { if (String(c.parent).startsWith("m:")) return c.parent.slice(2); c = pg.doc.pages.find(y => y.id === c.parent); } return null; })()) === tag);
-  return '<div class="roads">' + roadHtml(tag, "STAGE") + roadHtml(tag, "WAVE") + (tag === defenseTag() ? alertRoadHtml(tag) : "") + "</div>" +
+  return '<div class="roads2">' + roadHtml(tag, "STAGE") + roadHtml(tag, "WAVE") + "</div>" + (tag === defenseTag() ? '<div class="roads">' + alertRoadHtml(tag) + "</div>" : "") +
     panelHtml("資料", '<button type="button" class="linkbtn" data-page-new="page" data-page-parent="m:' + esc(tag) + '">+ 足す</button>',
       docs.length ? '<div class="dgrid">' + docs.sort((a, b) => String(b.updated || "").localeCompare(String(a.updated || ""))).map(docCard).join("") + "</div>" : emptyHtml("まだありません。調べたこと・表・アプリなど、この省で使うものを置きます。"), "docs") +
     (() => { const un = unlinkedTasks(tag), gone = deletedTasks(tag), fell = state.tasks.filter(t => (t.def.ministries || []).includes(tag) && !t.def.staff && t.status === "要再設定");
@@ -4408,7 +4519,7 @@ function renderPage(box, p){
       const parts = partsOf(p), multi = parts.length > 1;
       const ts = tasksFor(tag, p.label, p.id);
       const condRows = (cs, pid) => (cs.length ? cs.map(c => '<div class="cond' + (condMet(c) ? " met" : "") + '">' + (c.type === "manual" ? '<input type="checkbox" data-cond-check="' + c.id + '"' + (c.done ? " checked" : "") + ">" : (condMet(c) ? "✓" : "○")) +
-          '<span>' + esc(condText(c)) + ' <small>' + esc(condNow(c)) + '</small></span><button type="button" class="del" data-cond-del="' + c.id + '">外す</button></div>').join("") : (pg.condForm === pid ? "" : empty("まだありません。何ができたらクリアか、を決めます。"))) +
+          '<span class="cd-t">' + esc(condText(c)) + "</span>" + condBadge(c) + (pg.condMore === c.id ? '<button type="button" class="del cd-del" data-cond-del="' + c.id + '">外す</button>' : "") + '<button type="button" class="tr2-more" data-cond-more="' + c.id + '" aria-expanded="' + (pg.condMore === c.id) + '" aria-label="操作">' + tkIc("dots") + "</button></div>").join("") : (pg.condForm === pid ? "" : empty("まだありません。何ができたらクリアか、を決めます。"))) +
         (pg.condForm === pid ? condFormHtml(p) : "");
       const taskRow = t => { const id = esc(t.def.id), k = t.status === "要再設定" ? "fall" : t.status === "新規" ? "new" : "run", hd = activeHold(p, t.def.id, taskDay()), wait = t.waiting || !!hd;
         const busy = pg.renaming === t.def.id || pg.splitting === t.def.id || pg.holdForm === t.def.id, open = pg.tmore === t.def.id && !busy, tot = Math.round((t.total || 0) * 100) / 100;
@@ -4644,6 +4755,8 @@ function bindPages(){
   box.addEventListener("click", async e => {
     const q = sx => e.target.closest(sx); let b;
     if ((b = q("[data-goto-page]"))) { e.preventDefault(); openPage(b.dataset.gotoPage); return; }
+    if ((b = q("[data-cond-more]"))) { pg.condMore = pg.condMore === b.dataset.condMore ? null : b.dataset.condMore; renderDetail(); return; }
+    if ((b = q("[data-pile]"))) { pg.pileOpen = pg.pileOpen || {}; pg.pileOpen[b.dataset.pile] = !pg.pileOpen[b.dataset.pile]; renderDetail(); return; }
     if ((b = q("[data-tmore]"))) { pg.tmore = pg.tmore === b.dataset.tmore ? null : b.dataset.tmore; renderDetail(); return; }
     if (q("[data-tarch]")) { pg.tarchOpen = !pg.tarchOpen; renderDetail(); return; }
     if ((b = q("[data-tren]"))) { pg.tmore = null; pg.renaming = b.dataset.tren; renderDetail(); const inp = document.getElementById("tren-in"); if (inp) inp.focus(); return; }
