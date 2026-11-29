@@ -1346,6 +1346,102 @@ body.hy-full .hy-legacy{display:none}
 .pw2-g>div{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:.35rem .5rem;display:flex;flex-direction:column;gap:.15rem}
 .pw2-g b{font-size:1rem;font-variant-numeric:tabular-nums}
 .pw2-f{margin:.5rem 0 0;font-size:.68rem;color:#9A9184}
+/* r160 時勢・依存の図 */
+.mmark.xs{width:1.15rem;height:1.15rem;border-radius:4px}.mmark.xs svg{width:74%;height:74%}.mmark.xs b{font-size:.6rem}
+.mmark.xxs{width:.9rem;height:.9rem;border-radius:3px}.mmark.xxs svg{width:76%;height:76%}.mmark.xxs b{font-size:.5rem}
+.tv-bar{display:flex;align-items:center;gap:.35rem;margin:0 0 .5rem}
+.tv-sw{display:flex;background:#EDE8DE;border-radius:999px;padding:3px;gap:2px;flex:1;min-width:0}
+.tv-sw button{flex:1;display:flex;align-items:center;justify-content:center;gap:.2rem;border:none;background:none;border-radius:999px;height:1.85rem;color:var(--sub);font:inherit;font-size:.72rem;padding:0;cursor:pointer;min-width:0}
+.tv-sw button svg{width:16px;height:16px;flex:0 0 auto}
+.tv-sw button[aria-selected="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08);flex:2.4}
+.tv-per{flex:0 0 auto;border:1px solid var(--rule);background:#fff;border-radius:999px;height:1.95rem;padding:0 .6rem;font:inherit;font-size:.74rem;color:var(--ink);cursor:pointer;white-space:nowrap}
+.tv-add{flex:0 0 auto;width:1.95rem;height:1.95rem;border-radius:50%;border:none;background:var(--ink);color:#fff;font-size:1.1rem;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+.tv-add[aria-expanded="true"]{transform:rotate(45deg)}
+.tv-pop{display:flex;gap:.35rem;justify-content:flex-end;margin:-.2rem 0 .5rem;flex-wrap:wrap}
+.tv-pop button{border:1px solid var(--rule);background:#fff;border-radius:12px;padding:.3rem .7rem;font:inherit;font-size:.78rem;cursor:pointer}
+.tv-pop button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tv-pop .pl{background:#FBEEE9;color:#B5432F;border-color:#F0D3C9}.tv-pop .mi{background:#ECF4EE;color:#3D7A55;border-color:#CFE3D5}
+.tv-card{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:.5rem .6rem;margin:0 0 .5rem}
+.tv-leg{display:flex;gap:.7rem;flex-wrap:wrap;font-size:.64rem;color:#9A9184;margin:.35rem 0 .5rem}
+.tv-leg i{display:inline-block;width:.9rem;height:4px;border-radius:2px;vertical-align:middle;margin-right:.2rem}
+.tv-leg i.hatch{height:8px;background:repeating-linear-gradient(135deg,#5A7FB8 0 3px,#fff 3px 5px)}
+.tv-leg i.dash{background:repeating-linear-gradient(90deg,#999 0 3px,transparent 3px 6px)}
+.tv-help{margin:0 0 .5rem}
+.tl{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:.1rem .55rem}
+.tl-r{display:flex;align-items:center;gap:.45rem;width:100%;border:none;background:none;padding:.42rem 0;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.tl-r+.tl-r{border-top:1px solid var(--rule)}
+.tl-n{width:4.2rem;font-size:.8rem;font-weight:700;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-b{flex:1;height:7px;border-radius:999px;background:#ECE7DD;display:flex;overflow:hidden;min-width:2rem}
+.tl-b i{height:100%;background:var(--c)}.tl-b i.t{background:repeating-linear-gradient(135deg,var(--c) 0 3px,#fff 3px 5px)}
+.tl-v{width:2rem;text-align:right;font-weight:700;font-size:.86rem;font-variant-numeric:tabular-nums}
+.tl-sp{width:3.4rem;height:1.1rem;flex:0 0 auto}.tl-sp polyline{fill:none;stroke:#4F6D8A;stroke-width:1.4}
+.tl-d{width:2.3rem;text-align:right;font-size:.7rem;color:#9A9184;font-variant-numeric:tabular-nums}.tl-d.up{color:#3D7A55}.tl-d.dn{color:#B5432F}
+.tv-ch{position:relative;padding:.45rem .35rem .3rem .45rem}
+.tv-g{display:block;width:100%;height:auto}
+.tv-y{position:absolute;left:.5rem;font-size:.6rem}.tv-y.up{top:.3rem;color:#B5432F}.tv-y.dn{bottom:1.4rem;color:#3D7A55}
+.tv-ends{position:absolute;right:.3rem;top:.45rem;bottom:1.6rem;width:1rem}
+.tv-ends button{position:absolute;right:0;transform:translateY(-50%);border:none;background:none;padding:0;cursor:pointer;line-height:0}
+.tv-mv{display:flex;flex-direction:column;gap:.1rem}
+.tv-h{font-size:.62rem;color:#9A9184}
+.tv-mr{display:flex;align-items:center;gap:.45rem;border:none;background:none;padding:.25rem 0;font:inherit;font-size:.8rem;cursor:pointer;text-align:left;color:inherit}
+.tv-mr b{margin-left:auto;font-variant-numeric:tabular-nums}
+.tv-mr b.up,.tv-sel b.up,.tv-udr .r span{color:#B5432F}.tv-mr b.dn,.tv-sel b.dn,.tv-udr .l span{color:#3D7A55}
+.tv-quiet{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin:0 0 .5rem;font-size:.64rem;color:#9A9184}
+.tv-quiet span{margin-right:.2rem}.tv-quiet button{border:none;background:none;padding:0;cursor:pointer;opacity:.55;line-height:0}
+.tv-udh{display:flex;justify-content:space-between;font-size:.6rem;color:#9A9184;margin-bottom:.15rem}
+.tv-udr{display:grid;grid-template-columns:1fr 1.3rem 1fr;align-items:center;gap:.3rem;width:100%;border:none;background:none;padding:.22rem 0;font:inherit;cursor:pointer}
+.tv-udr.sel{background:#F3EFE6;border-radius:8px}
+.tv-udr .l,.tv-udr .r{display:flex;align-items:center;gap:.25rem;font-size:.7rem;font-variant-numeric:tabular-nums}
+.tv-udr .l{justify-content:flex-end}.tv-udr i{height:9px;border-radius:3px}.tv-udr .l i{background:#8DC09E}.tv-udr .r i{background:#E59A8C}
+.tv-map{position:relative;height:250px;border-radius:16px;margin:0 0 .5rem;border:1px solid var(--rule);background:linear-gradient(#F7E9E4 0,#FBF9F4 45%,#FBF9F4 55%,#EAF3EC 100%);overflow:hidden}
+.tv-map .mid{position:absolute;left:0;right:0;top:50%;border-top:1.5px dashed #D9D1C2}
+.tv-map .vmid{position:absolute;top:0;bottom:0;left:50%;border-left:1.5px dashed #E5DDCD}
+.tv-map .ml{position:absolute;font-size:.6rem;color:#9A9184}.tv-map .ml.up{color:#B5432F;font-weight:700}.tv-map .ml.dn{color:#3D7A55;font-weight:700}
+.tv-map .mp{position:absolute;transform:translate(-50%,-50%);border:none;background:none;padding:0;cursor:pointer;line-height:0}
+.tv-map .mp .mmark{box-shadow:0 0 0 1.5px #fff}.tv-map .mp.still{opacity:.45}.tv-map .mp.sel .mmark{box-shadow:0 0 0 1.5px #fff,0 0 0 3px var(--ink)}
+.tv-sel .h{display:flex;align-items:center;gap:.5rem}.tv-sel .h b{flex:1;font-size:.92rem}
+.tv-sel .x{border:none;background:none;color:#9A9184;font-size:1.1rem;cursor:pointer}
+.tv-sel .nums{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.45rem}
+.tv-sel .nums div{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:.3rem .55rem}
+.tv-sel .nums small{display:block;font-size:.64rem;color:var(--sub)}.tv-sel .nums b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.tv-sel .old{display:flex;align-items:center;gap:.4rem;margin-top:.45rem;padding:.3rem .45rem;border-radius:10px;background:#FCF3DF;font-size:.72rem;color:#8A5A12}
+.tv-sel .old button{margin-left:auto;border:none;background:#fff;border-radius:999px;padding:0 .6rem;font:inherit;font-size:.7rem;color:#8A5A12;cursor:pointer}
+.tv-sel .lk{border:none;background:none;padding:0;margin-top:.4rem;font:inherit;font-size:.72rem;color:#2F5DA8;cursor:pointer}
+.tv-filter{display:flex;align-items:center;gap:.35rem;margin:0 0 .45rem;font-size:.8rem}.tv-filter .linkbtn{margin-left:auto}
+.tv-rec{padding:.2rem .55rem}
+.tv-rec .dh{font-size:.68rem;font-weight:700;color:var(--sub);padding:.4rem 0 .1rem}
+.tv-rec .rr{display:flex;align-items:flex-start;gap:.4rem;border-top:1px solid var(--rule);padding:.15rem 0}
+.tv-rec .rr>.mmark{margin-top:.45rem}.tv-rec .rr .trow{flex:1;min-width:0;border:none;padding:.3rem 0}
+.tv-rec .rr .td{display:none}
+.tv-rec .rr .trow{grid-template-columns:1fr auto auto}
+.tf-mins{flex-wrap:wrap}
+.tagpick2{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;flex:1 1 100%}
+.tf-mk{position:relative;cursor:pointer;line-height:0}
+.tf-mk input{position:absolute;opacity:0;pointer-events:none}
+.tf-mk .mmark{width:100%;height:auto;aspect-ratio:1;opacity:.35}
+.tf-mk:has(input:checked) .mmark{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c)}
+.tf-sel{flex:1 1 100%;font-size:.72rem;color:var(--sub)}
+.dg-strip{display:flex;gap:.3rem;overflow-x:auto;padding:4px;margin:0 0 .45rem}
+.dg-strip button{flex:0 0 auto;border:none;background:none;padding:0;cursor:pointer;line-height:0;border-radius:6px}
+.dg-strip button .mmark{width:1.6rem;height:1.6rem;border-radius:6px;opacity:.45}
+.dg-strip button[aria-pressed="true"] .mmark{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c)}
+.dg-strip .dg-all{border:1.5px solid var(--rule);background:#fff;border-radius:8px;padding:0 .55rem;font:inherit;font-size:.72rem;color:var(--sub);line-height:1.6rem}
+.dg-strip .dg-all[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dg-h,.dg-ego{display:flex;align-items:center;gap:.45rem;margin-bottom:.3rem}.dg-h b{font-size:.86rem}.dg-h small{flex:1;font-size:.66rem;color:#9A9184}
+.dg-ego div{flex:1}.dg-ego b{display:block;font-size:1rem}.dg-ego small{font-size:.7rem;color:var(--sub)}
+.qi{flex:0 0 auto;width:1.3rem;height:1.3rem;border-radius:50%;border:1px solid var(--rule);background:#fff;color:#9A9184;font:inherit;font-size:.7rem;line-height:1;cursor:pointer;padding:0}
+.dg-ring{position:relative;width:100%;max-width:360px;aspect-ratio:360/330;margin:0 auto}
+.dg-ring svg{position:absolute;inset:0;width:100%;height:100%}
+.dg-n{position:absolute;transform:translate(-50%,-50%);border:none;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1}
+.dg-n .mmark{width:1.45rem;height:1.45rem;border-radius:5px}
+.dg-n small{font-size:.56rem;color:#9A9184;margin-top:1px}
+.dg-sub{font-size:.7rem;font-weight:700;color:var(--sub);margin:.55rem 0 .1rem}
+.dg-r{display:flex;align-items:center;gap:.45rem;width:100%;border:none;background:none;padding:.28rem 0;font:inherit;font-size:.8rem;cursor:pointer;text-align:left;color:inherit}
+.dg-r+.dg-r{border-top:1px solid var(--rule)}
+.dg-r .n{width:5.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dg-r .b{flex:1;height:8px;border-radius:999px;background:#F1EDE4;overflow:hidden}
+.dg-r .b i{display:block;height:100%;border-radius:999px;background:#3D7A55}.dg-r .b i.neg{background:#C8503C}.dg-r .b i.uns{opacity:.4}
+.dg-r .v{width:2.8rem;text-align:right;font-size:.74rem;font-variant-numeric:tabular-nums}.dg-r .v.neg{color:#C8503C}
 </style>
 </head>
 <body>
@@ -1354,7 +1450,7 @@ body.hy-full .hy-legacy{display:none}
     <header class="head"><h1>省</h1><div class="date" id="stamp">—</div></header>
     <div id="notices"></div>
     <div id="min-form"></div>
-    <div class="syncbar"><button type="button" class="btn ghost sm" id="add-ministry">省を足す</button><span class="lvsw" role="tablist"><button type="button" data-lv="一覧">一覧</button><button type="button" data-lv="依存の図">依存の図</button><button type="button" data-lv="重要度">重要度</button><button type="button" data-lv="時勢">時勢</button><button type="button" data-lv="偉業">偉業</button></span><span class="status" id="sync-status"></span></div>
+    <div class="syncbar"><button type="button" class="btn ghost sm" id="add-ministry">省を足す</button><span class="lvsw" role="tablist"><button type="button" data-lv="一覧">一覧</button><button type="button" data-lv="依存の図">依存の図</button><button type="button" data-lv="時勢">時勢</button><button type="button" data-lv="偉業">偉業</button></span><span class="status" id="sync-status"></span></div>
     <div id="list"></div>
     <div id="detail" hidden></div>
   </section>
@@ -1397,7 +1493,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-11-29 r159";
+const APP_VERSION = "2026-11-29 r160";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -1620,7 +1716,7 @@ function render(){
    打ち消し:前のプラスが薄れた割合。効き終わっても下がらない(減衰なし) */
 const TIDE = "roadmap/gov/tide.json";
 const TIDE_RULES = { days: { "その日だけ": 1, "3日": 3, "1週間": 7, "1か月": 30 }, sure: { "はっきり": 1, "なんとなく": 0.6 }, frac: { "少し": 0.25, "半分": 0.5, "ほとんど": 0.9 } };
-const tide = { doc: { version: 1, entries: [] }, sha: null, form: null, period: "1週間", cancel: null };
+const tide = { doc: { version: 1, entries: [] }, sha: null, form: null, period: "1か月", cancel: null, view: "list", sel: null, add: false };
 async function loadTide(){ const r = await readJson(TIDE); tide.doc = Object.assign({ version: 1, entries: [] }, r.data || {}); tide.sha = r.sha; }
 async function saveTide(mutate){
   mutate(tide.doc); renderList();
@@ -1663,44 +1759,111 @@ function evalRate(tag, from, to){
   state.tasks.filter(t => (t.def.ministries || []).includes(tag)).forEach(t => (t.days || []).forEach(r => { if (r.date >= from && r.date <= to) { n++; if (E.DONE.has(r.check)) ok++; } }));
   return n ? ok / n : null;
 }
+const TV_IC = { list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/>',
+  line: '<path d="M3 17l5-6 4 3 5-7 4 4"/>', ud: '<path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/>', map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>', rec: '<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/>' };
+const TV = [["list", "一覧"], ["line", "折れ線"], ["ud", "上がり幅"], ["map", "地図"], ["rec", "記録"]];
+const TPER3 = ["1週間", "1か月", "3か月"];
+// その日の、ある省の時勢(熱量。焦燥+純粋+安心)
+function tideNet(tag, day){ let v = 0; for (const e of tide.doc.entries) { if (e.deleted || e.type === "cancel") continue; const sh = shareOf(e, tag); if (sh) v += net(tideAt(e, day)) * sh; } return v; }
+const tideSeries = (tag, n) => { const t0 = taskDay(), out = []; for (let i = n - 1; i >= 0; i--) out.push(tideNet(tag, addDays(t0, -i))); return out; };
+const tvIc = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TV_IC[k] + "</svg>";
+const sgn1 = x => (x > 0 ? "+" : "") + x.toFixed(1);
 function tideViewHtml(){
-  const today = taskDay(), P = TPERIODS[tide.period], from = addDays(today, -(P - 1)), prevTo = addDays(from, -1), prevFrom = addDays(from, -P);
-  const ms = liveMinistries(), es = tide.doc.entries.filter(e => !e.deleted);
-  const nm = t => (ms.find(m => m.tag === t) || { name: t }).name;
-  // 毎朝の計算と同じ式:熱量1の値段 = 土台(3)÷(熱量の上限(5)+ 抱えている熱量の合計)
-  const allNow = es.filter(e => e.type !== "cancel").map(e => tideAt(e, today));
-  const heldNow = allNow.reduce((a, p) => a + Math.abs(p.焦燥) + Math.abs(p.純粋) + Math.abs(p.安心), 0), priceNow = 3 / (5 + heldNow);
-  const credOf = t => ((state.tideState || {}).credibility || {})[t] ?? 0.5;
-  let h = '<div class="tide-top"><button type="button" class="btn sm" data-tide-new="plus">+ プラスを記録</button><button type="button" class="btn ghost sm" data-tide-new="minus">− マイナスを記録</button>' +
-    '<span class="tperiod">' + Object.keys(TPERIODS).map(k => '<button type="button" data-tide-period="' + k + '" aria-pressed="' + (k === tide.period) + '">' + k + "</button>").join("") + "</span></div>";
-  const TS = state.tideState;
-  h += '<div class="tmarket"><b>気持ちの相場</b> 熱量1 = 重要度 ' + priceNow.toFixed(2) + '<small>抱えている熱量 ' + heldNow.toFixed(1) + "。気持ちを抱えるほど1つあたりは軽くなります。" +
-    (TS ? "(毎朝の計算 " + esc(TS.date) + " では " + Number(TS.price).toFixed(2) + ")" : "") + "</small></div>";
+  if (!TPER3.includes(tide.period)) tide.period = "1か月";
+  const ms = liveMinistries(), N = TPERIODS[tide.period] + 1, view = tide.view || "list";
+  let h = '<div class="tv-bar"><div class="tv-sw" role="tablist">' + TV.map(([k, l]) => '<button type="button" data-tview="' + k + '" aria-selected="' + (k === view) + '" title="' + l + '">' + tvIc(k) + (k === view ? "<span>" + l + "</span>" : "") + "</button>").join("") + "</div>" +
+    '<button type="button" class="tv-per" data-tper aria-label="期間">' + tide.period + ' ▾</button><button type="button" class="tv-add" data-tadd aria-expanded="' + !!tide.add + '" aria-label="時勢を記録">＋</button></div>';
+  if (tide.perOpen) h += '<div class="tv-pop">' + TPER3.map(k => '<button type="button" data-tide-period="' + k + '" aria-pressed="' + (k === tide.period) + '">' + k + "</button>").join("") + "</div>";
+  if (tide.add && !tide.form) h += '<div class="tv-pop"><button type="button" class="pl" data-tide-new="plus">▲ 気になってきた</button><button type="button" class="mi" data-tide-new="minus">▼ 安心してきた</button></div>';
   if (tide.form) h += tideFormHtml(tide.form, ms);
-  const rows = ms.map(m => {
-    const mine = es.filter(e => shareOf(e, m.tag) > 0);
-    const now = sumParts(mine.filter(e => e.type !== "cancel").map(e => scaleParts(tideAt(e, today), shareOf(e, m.tag)))), then = sumParts(mine.filter(e => e.type !== "cancel").map(e => scaleParts(tideAt(e, prevTo), shareOf(e, m.tag))));
-    const mv = { 焦燥: now.焦燥 - then.焦燥, 純粋: now.純粋 - then.純粋, 安心: now.安心 - then.安心 };
-    const inPeriod = mine.filter(e => e.date >= from && e.date <= today).sort((a, b) => a.date < b.date ? 1 : -1);
-    const burden = mine.filter(e => e.type === "plus").reduce((a, e) => a + (e.burden || 0) * remainRatio(e) * shareOf(e, m.tag), 0);
-    const goal = priceNow * (now.焦燥 + credOf(m.tag) * now.純粋 + now.安心);
-    return { m, now, mv, inPeriod, burden, goal, ev: evalRate(m.tag, from, today), evPrev: evalRate(m.tag, prevFrom, prevTo) };
-  }).sort((a, b) => Math.abs(net(b.mv)) - Math.abs(net(a.mv)) || Math.abs(net(b.now)) - Math.abs(net(a.now)));
-  const bar = p => { const tot = Math.abs(p.焦燥) + Math.abs(p.純粋) + Math.abs(p.安心) || 1;
-    return '<span class="tbar">' + (p.焦燥 ? '<i class="t-a" style="width:' + (Math.abs(p.焦燥) / tot * 100) + '%"></i>' : "") + (p.純粋 ? '<i class="t-p" style="width:' + (Math.abs(p.純粋) / tot * 100) + '%"></i>' : "") + (p.安心 ? '<i class="t-r" style="width:' + (Math.abs(p.安心) / tot * 100) + '%"></i>' : "") + "</span>"; };
-  const sign = x => (x > 0 ? "+" : "") + x.toFixed(1);
-  h += rows.map(r => {
-    const ev = r.ev == null ? "" : '<span class="tev">タスクの評価 ' + Math.round(r.ev * 100) + "%" + (r.evPrev != null ? (r.ev > r.evPrev + 0.05 ? " ↑" : r.ev < r.evPrev - 0.05 ? " ↓" : " →") + "(前の" + tide.period + " " + Math.round(r.evPrev * 100) + "%)" : "") + "</span>";
-    return '<section class="panel tide-m" style="--mc:' + colorOf(r.m.tag) + '"><div class="panel-h"><span class="tm-n">' + esc(r.m.name) + '</span><span class="ph-r"><span class="tmv ' + (net(r.mv) > 0 ? "up" : net(r.mv) < 0 ? "down" : "") + '">' + tide.period + " " + sign(net(r.mv)) + "</span>" +
-      '<span class="ph-n" title="今抱えている気持ちの強さ(熱量の単位。重要度ではありません)">熱量 ' + sign(net(r.now)) + "</span>" + (r.burden ? '<span class="ph-n">しんどさ ' + r.burden.toFixed(1) + "</span>" : "") +
-      '<span class="ph-n" title="気持ちの相場 × (焦燥 + 信用 × 純粋 + 安心)。毎朝の計算で、重要度がこの値へ毎日1割ずつ近づきます">重要度の目標 ' + sign(r.goal) + "</span>" +
-      (TS && TS.value && TS.value[r.m.tag] != null ? '<span class="ph-n" title="今の重要度に足されている時勢(' + esc(TS.date) + ' の毎朝の計算)">今の重要度 ' + sign(+TS.value[r.m.tag]) + "</span>" : "") +
-      (TS && TS.credibility && TS.credibility[r.m.tag] != null ? '<span class="ph-n' + (TS.credibility[r.m.tag] < 0.5 ? " lowcred" : "") + '" title="やりたい気持ちが行動につながった割合。純粋なやりたい気持ちの効きにだけ掛かる">信用 ' + Number(TS.credibility[r.m.tag]).toFixed(2) + "</span>" : "") + "</span></div>" +
-      '<div class="panel-b">' + (net(r.now) || r.mv.焦燥 || r.mv.純粋 || r.mv.安心 ? bar(r.now) : "") + ev +
-      (r.inPeriod.length ? r.inPeriod.map(e => tideRowHtml(e, nm, r.m.tag)).join("") : '<div class="panel-e">この期間の記録はありません。</div>') + "</div></section>";
-  }).join("");
-  h += '<p class="panel-e">重要度への効き方:熱量1の値段(気持ちの相場)×(焦燥 + 信用 × 純粋 + 安心)× 省の割合 に、重要度が毎日1割ずつ近づきます。信用は、やりたい気持ちを書いたあと、その省で計画が動いた割合です。</p><p class="panel-e">赤は焦燥、青は純粋なやりたい気持ち、緑は安心。期間の数字は、その期間に効いた分です。積み上がったままの焦りと、タスクの評価を見比べて、薄れていたら打ち消してください。</p>';
+  // 省ごとの、期間の時勢の動き
+  const rows = ms.map(m => { const sr = tideSeries(m.tag, N); return { m, sr, ch: sr[sr.length - 1] - sr[0], now: sr[sr.length - 1] }; });
+  const live = rows.filter(r => r.sr.some(v => Math.abs(v) > 0.01));
+  const quiet = list => list.length ? '<div class="tv-quiet"><span>' + (view === "list" ? "" : "動きなし") + "</span>" + list.map(r => '<button type="button" data-tsel="' + esc(r.m.tag) + '">' + minMark(r.m.tag, "xs") + "</button>").join("") + "</div>" : "";
+  if (view === "list") h += weightListHtml(N);
+  else if (view === "line") h += tideLineHtml(live, N) + quiet(rows.filter(r => !live.includes(r)));
+  else if (view === "ud") h += tideUdHtml(rows.filter(r => Math.abs(r.ch) > 0.01)) + quiet(rows.filter(r => Math.abs(r.ch) <= 0.01));
+  else if (view === "map") h += tideMapHtml(rows);
+  else h += tideRecHtml(ms);
+  if (view !== "list" && view !== "rec" && tide.sel) { const r = rows.find(x => x.m.tag === tide.sel); if (r) h += tideCardHtml(r); }
+  h += tide.help ? '<p class="panel-e tv-help">時勢は、省への今の気持ち(気になってきた・安心してきた)の記録です。重要度は毎朝、依存の図と時勢から計算され、時勢の分は目標へ毎日1割ずつ近づきます。重要度は国力(領土 × 支配 × 重要度 ÷ 100)に掛かります。時勢は打ち消すまで薄れないので、気持ちが変わったら記録から打ち消してください。</p>' : "";
   return h;
+}
+// 一覧:重要度(いちばん高い省が満タン)。時勢で足された分は斜線。右に期間の動き
+function weightListHtml(N){
+  const ms = liveMinistries(); if (!ms.length) return '<div class="empty">省がまだありません。</div>';
+  const hist = (state.stats && state.stats.ministry_history) || [], TS = state.tideState || {};
+  const rows = ms.map(m => ({ m, w: weightOf(m.tag), h: hist.filter(x => x.tag === m.tag && x.weight != null).slice(-N).map(x => +x.weight), t: +((TS.value || {})[m.tag] || 0) })).sort((a, b) => (b.w ?? -1) - (a.w ?? -1));
+  const wmax = Math.max(0.0001, ...rows.map(r => r.w || 0));
+  const spark = vs => { if (vs.length < 2) return '<span class="tl-sp"></span>'; const lo = Math.min(...vs), hi = Math.max(...vs), rg = hi - lo || 1;
+    return '<svg class="tl-sp" viewBox="0 0 56 18"><polyline points="' + vs.map((v, i) => (i / (vs.length - 1) * 56).toFixed(1) + "," + (16 - (v - lo) / rg * 14).toFixed(1)).join(" ") + '"></polyline></svg>'; };
+  return '<div class="tl">' + rows.map(r => { const w = r.w || 0, tp = Math.max(0, Math.min(r.t, w)), base = w - tp, d = r.h.length > 1 ? r.h[r.h.length - 1] - r.h[0] : 0;
+      return '<button type="button" class="tl-r" data-open="' + esc(r.m.tag) + '" style="--c:' + colorOf(r.m.tag) + '">' + minMark(r.m.tag, "xs") + '<span class="tl-n">' + esc(r.m.name.replace(/省$/, "")) + "</span>" +
+        '<span class="tl-b"><i style="width:' + (base / wmax * 100).toFixed(1) + '%"></i>' + (tp > 0.005 ? '<i class="t" style="width:' + (tp / wmax * 100).toFixed(1) + '%"></i>' : "") + "</span>" +
+        '<span class="tl-v">' + (r.w != null ? w.toFixed(1) : "—") + "</span>" + spark(r.h) + '<span class="tl-d ' + (d > 0.05 ? "up" : d < -0.05 ? "dn" : "") + '">' + (Math.abs(d) >= 0.05 ? sgn1(d) : "±0") + "</span></button>"; }).join("") + "</div>" +
+    '<div class="tv-leg"><span>棒 = 重要度(いちばん高い省が満タン)</span><span><i class="hatch"></i>そのうち時勢の分</span><span>右 = ' + tide.period + 'の動き</span></div>';
+}
+// 折れ線:全部の省を1つに。大きく動いた3省だけ色、ほかは灰色
+function tideLineHtml(live, N){
+  if (!live.length) return '<div class="empty">この期間の時勢はありません。</div>';
+  const W = 320, H = 190, L = 6, R = W - 22, top = 12, bot = H - 20, t0 = taskDay();
+  const vals = live.flatMap(r => r.sr), hi = Math.max(1, ...vals), lo = Math.min(-1, ...vals), Y = v => top + (hi - v) / (hi - lo) * (bot - top), X = i => L + i / (N - 1) * (R - L);
+  const moved = live.filter(r => Math.abs(r.ch) > 0.05).sort((a, b) => Math.abs(b.ch) - Math.abs(a.ch));
+  const hl = (tide.sel && live.some(r => r.m.tag === tide.sel)) ? [live.find(r => r.m.tag === tide.sel)] : (moved.length ? moved : live.slice().sort((a, b) => Math.abs(b.now) - Math.abs(a.now))).slice(0, 3);
+  const pl = (r, c, w) => '<polyline points="' + r.sr.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ") + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linejoin="round"></polyline>';
+  let g = '<svg class="tv-g" viewBox="0 0 ' + W + " " + H + '"><line x1="' + L + '" y1="' + Y(0).toFixed(1) + '" x2="' + R + '" y2="' + Y(0).toFixed(1) + '" stroke="#D9D1C2" stroke-dasharray="3 3"></line>';
+  for (let i = 0; i < N; i++) { const d0 = addDays(t0, -(N - 1 - i)); if ((N > 40 && d0.endsWith("-01")) || (N <= 40 && (N - 1 - i) % 7 === 0 && N - 1 - i > 2)) g += '<text x="' + (X(i) + 2).toFixed(1) + '" y="' + (H - 6) + '" font-size="8" fill="#9A9184">' + (+d0.slice(5, 7)) + "/" + (+d0.slice(8)) + "</text>"; }
+  live.filter(r => !hl.includes(r)).forEach(r => { g += pl(r, "#D3CBBD", 1.2); });
+  hl.forEach(r => { g += pl(r, colorOf(r.m.tag), 2.2); });
+  g += "</svg>";
+  const ends = hl.map(r => [r, Y(r.now) / H * 100]).sort((a, b) => a[1] - b[1]);
+  for (let i = 1; i < ends.length; i++) if (ends[i][1] - ends[i - 1][1] < 9) ends[i][1] = ends[i - 1][1] + 9;
+  return '<div class="tv-card tv-ch"><span class="tv-y up">↑</span><span class="tv-y dn">↓</span>' + g +
+      '<div class="tv-ends">' + ends.map(([r, y]) => '<button type="button" data-tsel="' + esc(r.m.tag) + '" style="top:' + y.toFixed(1) + '%">' + minMark(r.m.tag, "xxs") + "</button>").join("") + "</div></div>" +
+    '<div class="tv-card tv-mv"><span class="tv-h">' + (moved.length ? "この期間に大きく動いた省" : "この期間に動いた省はありません(色は今の時勢が大きい省)") + '</span>' + live.filter(r => Math.abs(r.ch) > 0.05).sort((a, b) => Math.abs(b.ch) - Math.abs(a.ch)).slice(0, 3).map(r =>
+      '<button type="button" data-tsel="' + esc(r.m.tag) + '" class="tv-mr">' + minMark(r.m.tag, "xs") + "<span>" + esc(r.m.name) + '</span><b class="' + (r.ch > 0 ? "up" : r.ch < 0 ? "dn" : "") + '">' + (r.ch > 0 ? "↑" : r.ch < 0 ? "↓" : "") + sgn1(r.ch) + "</b></button>").join("") + "</div>";
+}
+// 上がり幅:期間に上がった・下がった順。右が上がった、左が下がった
+function tideUdHtml(list){
+  if (!list.length) return '<div class="empty">この期間に動いた省はありません。</div>';
+  const mx = Math.max(...list.map(r => Math.abs(r.ch)));
+  return '<div class="tv-card tv-ud"><div class="tv-udh"><span>下がった</span><span>上がった</span></div>' + list.slice().sort((a, b) => b.ch - a.ch).map(r => { const w = (Math.abs(r.ch) / mx * 100).toFixed(0);
+    return '<button type="button" class="tv-udr' + (tide.sel === r.m.tag ? " sel" : "") + '" data-tsel="' + esc(r.m.tag) + '"><span class="l">' + (r.ch < 0 ? "<span>" + sgn1(r.ch) + '</span><i style="width:' + w + '%"></i>' : "") + "</span>" + minMark(r.m.tag, "xs") +
+      '<span class="r">' + (r.ch > 0 ? '<i style="width:' + w + '%"></i><span>' + sgn1(r.ch) + "</span>" : "") + "</span></button>"; }).join("") + "</div>";
+}
+// 地図:横 = 重要度、縦 = 期間の上がり幅。全部の省を置き、動いていない省は薄く
+function tideMapHtml(rows){
+  const W = 100, Hh = 100, ws = rows.map(r => weightOf(r.m.tag) || 0), wl = Math.min(...ws), wh = Math.max(...ws), mx = Math.max(1, ...rows.map(r => Math.abs(r.ch)));
+  const pts = rows.map(r => ({ r, x: 7 + ((weightOf(r.m.tag) || 0) - wl) / ((wh - wl) || 1) * 86, y: 50 - r.ch / mx * 40 }));
+  for (let k = 0; k < 80; k++) for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    const a = pts[i], b = pts[j], dx = (b.x - a.x) * 3.66, dy = (b.y - a.y) * 2.5, d = Math.hypot(dx, dy);
+    if (d < 21) { const q = (21 - d) / 2, ux = d ? dx / d : 0, uy = d ? dy / d : 1; a.x -= ux * q / 3.66; b.x += ux * q / 3.66; a.y -= uy * q / 2.5; b.y += uy * q / 2.5; } }
+  return '<div class="tv-map"><div class="mid"></div><div class="vmid"></div>' +
+    '<span class="ml" style="left:.5rem;top:.35rem">大事でないのに上がった</span><span class="ml up" style="right:.5rem;top:.35rem">大事で上がった ↑</span><span class="ml dn" style="right:.5rem;bottom:1.4rem">大事なのに下がった ↓</span><span class="ml" style="left:.5rem;bottom:.35rem">重要度 低い ← → 高い</span>' +
+    pts.map(p => '<button type="button" class="mp' + (tide.sel === p.r.m.tag ? " sel" : "") + (Math.abs(p.r.ch) > 0.01 ? "" : " still") + '" data-tsel="' + esc(p.r.m.tag) + '" style="left:' + Math.max(4, Math.min(96, p.x)).toFixed(1) + "%;top:" + Math.max(8, Math.min(92, p.y)).toFixed(1) + '%">' + minMark(p.r.m.tag, "xs") + "</button>").join("") + "</div>";
+}
+// 選んだ省のカード:重要度に・期間の変化。最後の記録から日がたっていたら、見直しを促す
+function tideCardHtml(r){
+  const TS = state.tideState || {}, eff = +((TS.value || {})[r.m.tag] || 0);
+  const mine = tide.doc.entries.filter(e => !e.deleted && shareOf(e, r.m.tag) > 0), last = mine.map(e => e.date).sort().pop(), age = last ? dayDiff(last, taskDay()) : null;
+  const cl = r.ch > 0.01 ? "up" : r.ch < -0.01 ? "dn" : "";
+  return '<div class="tv-card tv-sel"><div class="h">' + minMark(r.m.tag) + "<b>" + esc(r.m.name) + '</b><button type="button" class="x" data-tsel="" aria-label="閉じる">×</button></div>' +
+    '<div class="nums"><div><small>重要度に</small><b>' + (eff > 0 ? "+" : "") + eff.toFixed(2) + "</b></div><div><small>" + tide.period + 'の変化</small><b class="' + cl + '">' + (cl ? (r.ch > 0 ? "↑" : "↓") + sgn1(r.ch) : "±0") + "</b></div></div>" +
+    (age != null && age > 14 && Math.abs(r.now) > 0.01 ? '<div class="old">最後の記録は' + age + '日前。今もそう感じる?<button type="button" data-trec="' + esc(r.m.tag) + '">見直す</button></div>' : "") +
+    '<button type="button" class="lk" data-trec="' + esc(r.m.tag) + '">記録 ' + mine.filter(e => e.type !== "cancel").length + " ›</button></div>";
+}
+// 記録:日付ごと。省を選んでいれば、その省だけ
+function tideRecHtml(ms){
+  const nm = t => (ms.find(m => m.tag === t) || { name: t }).name;
+  const es = tide.doc.entries.filter(e => !e.deleted && (!tide.sel || shareOf(e, tide.sel) > 0)).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+  let h = tide.sel ? '<div class="tv-filter">' + minMark(tide.sel, "xs") + "<b>" + esc(nm(tide.sel)) + '</b>の記録<button type="button" class="linkbtn" data-tsel="">全部の省</button></div>' : "";
+  if (!es.length) return h + '<div class="empty">記録はまだありません。右上の ＋ から記録します。</div>';
+  const WD = ["日", "月", "火", "水", "木", "金", "土"]; let cur = "";
+  h += '<div class="tv-card tv-rec">';
+  es.slice(0, tide.recMore ? 400 : 40).forEach(e => { if (e.date !== cur) { cur = e.date; h += '<div class="dh">' + (+e.date.slice(5, 7)) + "/" + (+e.date.slice(8)) + "(" + WD[new Date(e.date + "T00:00:00Z").getUTCDay()] + ")</div>"; }
+    const tg = (tideShares(e)[0] || {}).tag; h += '<div class="rr">' + (tg ? minMark(tg, "xs") : "") + tideRowHtml(e, nm, tide.sel) + "</div>"; });
+  if (es.length > 40 && !tide.recMore) h += '<button type="button" class="linkbtn" data-trec-more>もっと前 ' + (es.length - 40) + "件</button>";
+  return h + "</div>";
 }
 function tideRowHtml(e, nm, here){
   const sh = tideShares(e), part = sh.length > 1 ? '<small class="tshare">' + sh.map(x => esc(nm(x.tag)) + " " + Math.round(x.share * 100) + "%").join("・") + "</small>" : "";
@@ -1718,9 +1881,10 @@ function tideFormHtml(type, ms){
   const plus = type === "plus";
   const chips = (name, opts, cur) => '<span class="tchips" data-tf="' + name + '">' + opts.map(o => '<button type="button" data-v="' + o + '" aria-pressed="' + (String(o) === String(cur)) + '">' + o + "</button>").join("") + "</span>";
   const f = tide.draft || {};
-  return '<section class="panel tide-form"><div class="panel-h"><span>' + (plus ? "プラスの時勢(新しく気になってきた)" : "マイナスの時勢(新しく安心してきた)") + '</span><button type="button" class="linkbtn" data-tide-close>やめる</button></div><div class="panel-b">' +
+  return '<section class="panel tide-form"><div class="panel-h"><span>' + (plus ? "▲ 気になってきた" : "▼ 安心してきた") + '</span><button type="button" class="linkbtn" data-tide-close>やめる</button></div><div class="panel-b">' +
     (() => { const sel = f.tags && f.tags.length ? f.tags : [{ tag: (ms[0] || {}).tag, pct: 100 }], on = new Set(sel.map(x => x.tag));
-      return '<div class="frow"><span class="fl">分野(省)</span><div class="tagpick">' + ms.map(m => '<label class="chip-l"><input type="checkbox" data-tf-tagc value="' + esc(m.tag) + '"' + (on.has(m.tag) ? " checked" : "") + "> " + esc(m.name) + "</label>").join("") + "</div></div>" +
+      return '<div class="frow tf-mins"><span class="fl">どの省?(いくつでも)</span><div class="tagpick2">' + ms.map(m => '<label class="tf-mk" title="' + esc(m.name) + '"><input type="checkbox" data-tf-tagc value="' + esc(m.tag) + '"' + (on.has(m.tag) ? " checked" : "") + ">" + minMark(m.tag) + "</label>").join("") + "</div>" +
+        '<small class="tf-sel">' + esc(sel.map(x => (ms.find(m => m.tag === x.tag) || { name: x.tag }).name).join("・")) + "</small></div>" +
         (sel.length > 1 ? '<div class="frow"><span class="fl">割合</span><div class="tshares">' + sel.map(x => '<label>' + esc((ms.find(m => m.tag === x.tag) || { name: x.tag }).name) + ' <input type="number" min="0" step="5" data-tf-share="' + esc(x.tag) + '" value="' + Math.round(x.pct) + '">%</label>').join("") +
           '<small class="panel-e">合計が100でなくても、比で割り振ります</small></div></div>' : ""); })() +
     '<div class="frow"><span class="fl">熱量</span>' + chips("heat", [1, 2, 3, 4, 5], f.heat || 3) + "</div>" +
@@ -1735,9 +1899,16 @@ function bindTide(){
   const box = document.getElementById("list");
   box.addEventListener("click", async e => {
     let b;
-    if ((b = e.target.closest("[data-tide-new]"))) { tide.form = b.dataset.tideNew; tide.draft = {}; renderList(); return; }
+    if ((b = e.target.closest("[data-tide-new]"))) { tide.form = b.dataset.tideNew; tide.add = false; tide.draft = tide.sel ? { tags: [{ tag: tide.sel, pct: 100 }] } : {}; renderList(); return; }
     if (e.target.closest("[data-tide-close]")) { tide.form = null; renderList(); return; }
-    if ((b = e.target.closest("[data-tide-period]"))) { tide.period = b.dataset.tidePeriod; renderList(); return; }
+    if ((b = e.target.closest("[data-tide-period]"))) { tide.period = b.dataset.tidePeriod; tide.perOpen = false; renderList(); return; }
+    if ((b = e.target.closest("[data-tview]"))) { tide.view = b.dataset.tview; renderList(); return; }
+    if (e.target.closest("[data-tper]")) { tide.perOpen = !tide.perOpen; tide.add = false; renderList(); return; }
+    if (e.target.closest("[data-tadd]")) { if (tide.form) { tide.form = null; tide.add = false; } else tide.add = !tide.add; tide.perOpen = false; renderList(); return; }
+    if ((b = e.target.closest("[data-tsel]"))) { const t = b.dataset.tsel; tide.sel = t && tide.sel !== t ? t : (t ? null : null); renderList(); return; }
+    if ((b = e.target.closest("[data-trec]"))) { tide.sel = b.dataset.trec; tide.view = "rec"; renderList(); return; }
+    if (e.target.closest("[data-trec-more]")) { tide.recMore = true; renderList(); return; }
+    if (e.target.closest("[data-thelp]")) { tide.help = !tide.help; renderList(); return; }
     if ((b = e.target.closest("[data-tf-tagc]"))) { const f0 = readTideForm(); f0.tags.forEach(x => { x.pct = 100 / (f0.tags.length || 1); }); tide.draft = Object.assign(tide.draft || {}, f0); renderList(); return; }
     if ((b = e.target.closest(".tchips [data-v]"))) { const g = b.closest("[data-tf]").dataset.tf; tide.draft = Object.assign(tide.draft || {}, readTideForm(), { [g]: isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v }); renderList(); return; }
     if ((b = e.target.closest("[data-tide-save]"))) {
@@ -2497,46 +2668,34 @@ function liveMinistries(){ return orderedMinistries(((state.gov && state.gov.min
 const weightOf = tag => { const p = powerOf(tag); return p && p.weight != null ? +p.weight : null; };
 function depGraphHtml(){
   const ms = liveMinistries(); if (!ms.length) return '<div class="empty">省がまだありません。</div>';
-  const W = 640, H = 520, cx = W / 2, cy = H / 2 + 6, R = Math.min(W, H) / 2 - 70;
-  const ws = ms.map(m => weightOf(m.tag) || 0), wmax = Math.max(1, ...ws);
-  const pos = {}; ms.forEach((m, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / ms.length; pos[m.tag] = { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a), r: 14 + 18 * ((weightOf(m.tag) || 0) / wmax) }; });
-  const sel = state.graphSel, auto = state.depsAuto, mode = "自動";
-  const edges = [];
-  (auto ? auto.pairs : []).forEach(p => { if (pos[p.from] && pos[p.to] && Math.abs(p.value) >= 0.03) edges.push({ from: p.from, to: p.to, v: p.value, sure: p.sure, days: p.days }); });
-  // 絞り込み:省ごとに強い上位3本(どちらかの端で3本以内)・はっきりだけ・すべて
-  const flt = state.depFilter || "上位3本ずつ", allN = edges.length;
-  if (flt === "はっきりだけ") { const keep = edges.filter(e => e.sure); edges.length = 0; keep.forEach(e => edges.push(e)); }
-  else if (flt === "上位3本ずつ") {
-    const rank = {}; ms.forEach(m => { rank[m.tag] = edges.filter(e => e.from === m.tag || e.to === m.tag).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 3); });
-    const keep = edges.filter(e => rank[e.from].includes(e) || rank[e.to].includes(e)); edges.length = 0; keep.forEach(e => edges.push(e));
+  const auto = state.depsAuto; if (!auto) return '<div class="empty">記録から見つけた依存は、毎朝の計算が一度動くと出ます。</div>';
+  const sel = ms.some(m => m.tag === state.graphSel) ? state.graphSel : null, nm = t => (ms.find(x => x.tag === t) || { name: t }).name;
+  const all = (auto.pairs || []).filter(p => Math.abs(p.value) >= 0.03 && ms.some(m => m.tag === p.from) && ms.some(m => m.tag === p.to));
+  const strip = '<div class="dg-strip"><button type="button" class="dg-all" data-gnode=""' + (sel ? "" : ' aria-pressed="true"') + ">全体</button>" +
+    ms.map(m => '<button type="button" data-gnode="' + esc(m.tag) + '" aria-pressed="' + (sel === m.tag) + '">' + minMark(m.tag, "xs") + "</button>").join("") + "</div>";
+  const fv = v => (v > 0 ? "+" : "") + Number(v).toFixed(2);
+  const leg = '<div class="tv-leg"><span><i style="background:#7A9A84"></i>支える</span><span><i style="background:#C8503C"></i>逆に働く</span><span><i class="dash"></i>まだ偶然かも</span></div>';
+  const help = state.depHelp ? '<p class="panel-e tv-help">記録から見つけた依存です(直近' + auto.window + "日・" + esc(auto.generated) + "計算)。「A → B」は、Aの評価が良い日の翌日にBも良い(BがAに支えられている)こと。赤は逆の関係、点線はまだ偶然の範囲。重要度はこの依存と時勢から毎朝計算されます。</p>" : "";
+  const head = (t, sub) => '<div class="dg-h"><b>' + t + "</b><small>" + sub + '</small><button type="button" class="qi" data-dephelp aria-label="説明">?</button></div>';
+  if (sel) {
+    const inn = all.filter(p => p.to === sel).sort((a, b) => Math.abs(b.value) - Math.abs(a.value)), out = all.filter(p => p.from === sel).sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
+    const row = (t, p) => '<button type="button" class="dg-r" data-gnode="' + esc(t) + '">' + minMark(t, "xs") + '<span class="n">' + esc(nm(t)) + '</span><span class="b"><i class="' + (p.value < 0 ? "neg" : "") + (p.sure ? "" : " uns") + '" style="width:' + Math.min(100, Math.abs(p.value) / 0.3 * 100).toFixed(0) + '%"></i></span><span class="v' + (p.value < 0 ? " neg" : "") + '">' + fv(p.value) + "</span></button>";
+    const w = weightOf(sel);
+    return strip + '<div class="tv-card dg">' + '<div class="dg-ego">' + minMark(sel) + "<div><b>" + esc(nm(sel)) + "</b><small>" + (w != null ? "重要度 " + w.toFixed(2) : "") + '</small></div><button type="button" class="qi" data-dephelp aria-label="説明">?</button></div>' + help +
+      '<div class="dg-sub">← 支えてくれる省</div>' + (inn.length ? inn.slice(0, 8).map(p => row(p.from, p)).join("") : '<div class="panel-e">ありません</div>') +
+      '<div class="dg-sub">→ 支えている省</div>' + (out.length ? out.slice(0, 8).map(p => row(p.to, p)).join("") : '<div class="panel-e">ありません</div>') + leg +
+      '<button type="button" class="linkbtn" data-open="' + esc(sel) + '" style="margin-top:.4rem">' + esc(nm(sel)) + "を開く ›</button></div>";
   }
-  const vmax = mode === "自動" ? 0.3 : Math.max(1, ...edges.map(e => Math.abs(e.v)));
-  const edgeSvg = edges.map(e => {
-    const a = pos[e.from], b = pos[e.to], dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
-    const x1 = a.x + ux * a.r, y1 = a.y + uy * a.r, x2 = b.x - ux * (b.r + 6), y2 = b.y - uy * (b.r + 6);
-    const on = !sel || sel === e.from || sel === e.to;
-    return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" class="edge' + (e.v < 0 ? " neg" : "") + (e.sure ? "" : " unsure") + (on ? "" : " dim") + '" stroke-width="' + (1 + 4 * Math.min(1, Math.abs(e.v) / vmax)).toFixed(1) + '" marker-end="url(#arr' + (e.v < 0 ? "n" : "") + ')"><title>' + esc(e.from + " → " + e.to + " " + (e.v > 0 ? "+" : "") + Number(e.v).toFixed(2) + (e.sure ? "" : "(まだ偶然の範囲)")) + "</title></line>";
-  }).join("");
-  const nodeSvg = ms.map(m => { const p = pos[m.tag], on = !sel || sel === m.tag || edges.some(e => (e.from === sel && e.to === m.tag) || (e.to === sel && e.from === m.tag));
-    return '<g class="gnode' + (sel === m.tag ? " sel" : "") + (on ? "" : " dim") + '" data-gnode="' + esc(m.tag) + '" style="--mc:' + colorOf(m.tag) + '"><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + p.r.toFixed(1) + '"></circle>' +
-      '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + p.r + 14).toFixed(1) + '" text-anchor="middle">' + esc(m.name) + "</text>" +
-      (weightOf(m.tag) != null ? '<text class="gw" x="' + p.x.toFixed(1) + '" y="' + (p.y + 4).toFixed(1) + '" text-anchor="middle">' + Number(weightOf(m.tag)).toFixed(1) + "</text>" : "") + "</g>"; }).join("");
-  let side = auto
-    ? '<div class="empty">記録から見つけた依存です(直近' + auto.window + '日・' + esc(auto.generated) + '計算)。矢印「A → B」は、Aの評価が良い日の翌日にBも良い(BがAに支えられている)こと。太さが強さ、赤い点線は逆の関係、薄い線はまだ偶然の範囲。丸の大きさと数字は重要度。省を押すと詳しく出ます。</div>'
-    : '<div class="empty">記録から見つけた依存は、毎朝の計算が一度動くと出ます。</div>';
-  if (sel) { const m = ms.find(x => x.tag === sel);
-    if (m) { const out = edges.filter(e => e.from === sel), inn = edges.filter(e => e.to === sel), nm = t => (ms.find(x => x.tag === t) || { name: t }).name;
-      const fv = v => (v > 0 ? "+" : "") + Number(v).toFixed(2);
-      const chip = (n, e) => '<span class="dep' + (e.v < 0 ? " neg" : "") + (e.sure ? "" : " unsure") + '" title="' + (e.sure ? "" : "まだ偶然の範囲") + '">' + esc(n) + " " + fv(e.v) + "</span>";
-      const L1 = "支えている(→)", L2 = "支えられている(←)";
-      side = "<b>" + esc(m.name) + '</b><div class="frow"><span class="fl">' + L1 + "</span><div>" + (out.length ? out.sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).map(e => chip(nm(e.to), e)).join("") : '<span class="panel-e">ありません</span>') + "</div></div>" +
-        '<div class="frow"><span class="fl">' + L2 + "</span><div>" + (inn.length ? inn.sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).map(e => chip(nm(e.from), e)).join("") : '<span class="panel-e">ありません</span>') + "</div></div>" +
-        '<div class="row-btns"><button type="button" class="btn ghost sm" data-open="' + esc(m.tag) + '">この省を開く</button><button type="button" class="linkbtn" data-gsel="">選ぶのをやめる</button></div>'; } }
-  return (auto ? '<div class="depmode">' + ["上位3本ずつ", "はっきりだけ", "すべて"].map(k => '<button type="button" data-depfilter="' + k + '" aria-pressed="' + (k === flt) + '">' + k + "</button>").join("") + '</div><span class="panel-e" style="margin-left:.5rem;font-size:.76rem">' + edges.length + " / " + allN + "本</span>" : "") +
-    '<div class="graph-wrap"><svg viewBox="0 0 ' + W + " " + H + '" class="depgraph" role="img" aria-label="省の依存の図"><defs>' +
-    '<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7A7266"></path></marker>' +
-    '<marker id="arrn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B3283C"></path></marker></defs>' +
-    edgeSvg + nodeSvg + '</svg><div class="graph-side panel"><div class="panel-b">' + side + "</div></div></div>";
+  // 全体:記号の輪。省ごとに強い2本(はっきりしたものを先に)
+  const W = 360, H = 330, cx = W / 2, cy = H / 2, R = 135, pos = {};
+  ms.forEach((m, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / ms.length; pos[m.tag] = { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) }; });
+  const rank = {}; ms.forEach(m => { rank[m.tag] = all.filter(p => p.from === m.tag || p.to === m.tag).sort((a, b) => (b.sure - a.sure) || Math.abs(b.value) - Math.abs(a.value)).slice(0, 2); });
+  const keep = all.filter(p => rank[p.from].includes(p) || rank[p.to].includes(p));
+  const lines = keep.map(p => { const a = pos[p.from], b = pos[p.to], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    return '<line x1="' + (a.x + ux * 14).toFixed(1) + '" y1="' + (a.y + uy * 14).toFixed(1) + '" x2="' + (b.x - ux * 17).toFixed(1) + '" y2="' + (b.y - uy * 17).toFixed(1) + '" stroke="' + (p.value < 0 ? "#C8503C" : "#7A9A84") + '" stroke-width="' + (1 + 3 * Math.min(1, Math.abs(p.value) / 0.3)).toFixed(1) + '" stroke-linecap="round" marker-end="url(#dg' + (p.value < 0 ? "n" : "p") + ')"' + (p.sure ? "" : ' stroke-dasharray="3 3" opacity=".55"') + "></line>"; }).join("");
+  return strip + '<div class="tv-card dg">' + head("全体", "省ごとに強い2本") + help +
+    '<div class="dg-ring"><svg viewBox="0 0 ' + W + " " + H + '"><defs><marker id="dgp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A9A84"></path></marker><marker id="dgn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C8503C"></path></marker></defs>' + lines + "</svg>" +
+      ms.map(m => { const p = pos[m.tag], w = weightOf(m.tag); return '<button type="button" class="dg-n" data-gnode="' + esc(m.tag) + '" style="left:' + (p.x / W * 100).toFixed(2) + "%;top:" + (p.y / H * 100).toFixed(2) + '%">' + minMark(m.tag, "xs") + (w != null ? "<small>" + w.toFixed(1) + "</small>" : "") + "</button>"; }).join("") + "</div>" + leg + "</div>";
 }
 function weightChartHtml(){
   const ms = liveMinistries(); if (!ms.length) return '<div class="empty">省がまだありません。</div>';
@@ -2554,6 +2713,7 @@ function weightChartHtml(){
 }
 
 function renderList(){
+  if (state.listView === "重要度") { state.listView = "時勢"; tide.view = "list"; }
   const lv = state.listView || "一覧";
   document.querySelectorAll(".lvsw [data-lv]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lv === lv)));
   if (lv !== "一覧" && state.gov) {
@@ -4940,7 +5100,8 @@ function renderMinForm(){
 function bindViews(){
   document.querySelector(".lvsw").addEventListener("click", e => { const b = e.target.closest("[data-lv]"); if (!b) return; state.listView = b.dataset.lv; try { localStorage.setItem("sho-listview", state.listView); } catch (err) {} renderList(); });
   document.getElementById("list").addEventListener("click", e => {
-    const g = e.target.closest("[data-gnode]"); if (g) { state.graphSel = state.graphSel === g.dataset.gnode ? null : g.dataset.gnode; renderList(); return; }
+    const g = e.target.closest("[data-gnode]"); if (g) { state.graphSel = g.dataset.gnode && state.graphSel !== g.dataset.gnode ? g.dataset.gnode : null; renderList(); return; }
+    if (e.target.closest("[data-dephelp]")) { state.depHelp = !state.depHelp; renderList(); return; }
     const c = e.target.closest("[data-gsel]"); if (c) { state.graphSel = null; renderList(); return; }
     const df = e.target.closest("[data-depfilter]"); if (df) { state.depFilter = df.dataset.depfilter; try { localStorage.setItem("sho-depfilter", state.depFilter); } catch (err) {} renderList(); }
   });
