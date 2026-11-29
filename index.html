@@ -1204,6 +1204,138 @@ body:not(.hy-full) #hy .dock{bottom:calc(var(--navh,58px) + env(safe-area-inset-
 body.hy-full .hy-legacy{display:none}
 .hy-legacy{padding-bottom:110px}
 
+
+/* r158 支配のゲージ:5つの段 */
+.dbar.dseg{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:none;border-radius:0;overflow:visible}
+.dbar.dseg i{display:block;position:relative;height:6px;border-radius:2px;background:#ECE7DD;overflow:hidden;width:auto}
+.dbar.dseg i span{position:absolute;left:0;top:0;bottom:0;background:#5A7FB8;border-radius:2px}
+.due{display:inline-block;width:.42rem;height:.42rem;border-radius:50%;background:#E0A13A;margin-left:.25rem;vertical-align:.12rem;font-style:normal}
+/* r158 STAGE・WAVE のページ */
+.pb2-nav{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;font-size:.8rem;color:var(--sub);margin:0 0 .45rem}
+.pb2-nav .back{margin:0;font-size:.84rem}.pb2-nav a{color:var(--sub)}.pb2-nav span{color:#C9C0B0}
+.pb2{border-radius:16px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));color:#fff;padding:.5rem .6rem .55rem;margin:0 0 .5rem}
+.pb2-t{display:flex;align-items:center;gap:.5rem}
+.pb2 .mmark{background:#fff;color:var(--c)}
+.pb2-tt{flex:1;min-width:0;display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap}
+.pb2-l{font-size:.68rem;font-weight:700;opacity:.85;letter-spacing:.02em}
+.pb2-n{font-size:1.02rem;font-weight:700;line-height:1.3}
+.pb2-name{border:none;background:rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:0 .5rem;font:inherit;font-size:.9rem;cursor:pointer}
+.pb2-more{flex:0 0 auto;border:none;background:rgba(255,255,255,.18);color:#fff;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}.pb2-more svg{width:15px;height:15px}
+.pb2-r{display:flex;align-items:center;gap:.45rem;margin-top:.4rem}
+.pb2-st{display:inline-flex;align-items:center;gap:.3rem;border:none;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:.05rem .65rem .05rem .5rem;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.pb2-st i{width:.5rem;height:.5rem;border-radius:50%}.pb2-st .ar{opacity:.75;font-size:.66rem}
+.pb2-cd{display:flex;gap:3px;flex-wrap:wrap;flex:1;min-width:0}.pb2-cd i{width:.6rem;height:.6rem;border-radius:3px;background:rgba(255,255,255,.25)}.pb2-cd i.on{background:#FFD66B}
+.pb2-cnt{font-size:.76rem;font-weight:700;font-variant-numeric:tabular-nums}.pb2-cnt.none{font-weight:400;opacity:.75}
+.pb2-menu{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
+.pb2-menu button{display:inline-flex;align-items:center;gap:.3rem;border:none;background:rgba(255,255,255,.92);color:var(--ink);border-radius:10px;padding:.2rem .6rem;font:inherit;font-size:.76rem;cursor:pointer}
+.pb2-menu button svg{width:14px;height:14px;color:var(--sub)}
+.pb2-menu button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pb2-menu button.del{color:var(--shu)}.pb2-menu button.del svg{color:var(--shu)}
+.pg2-parts{display:flex;gap:.3rem;margin:0 0 .45rem;overflow-x:auto;padding:1px}
+.pg2-parts button{flex:0 0 auto;display:flex;align-items:center;gap:.3rem;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:.05rem .65rem;font:inherit;font-size:.76rem;cursor:pointer}
+.pg2-parts button i{width:.5rem;height:.5rem;border-radius:50%;background:var(--pc)}
+.pg2-parts button b{font-weight:400;font-size:.64rem;color:#9A9184;font-variant-numeric:tabular-nums}
+.pg2-parts button[aria-pressed="true"]{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 10%,#fff);font-weight:700}
+.pg2-parts button.add{color:#9A9184;padding:.05rem .6rem}
+.pg2-theme{display:flex;align-items:flex-start;gap:.5rem;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:.45rem .55rem;margin:0 0 .5rem}
+.pg2-theme .ic{flex:0 0 auto;width:1.6rem;height:1.6rem;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--pc) 13%,#fff);color:var(--pc)}.pg2-theme .ic svg{width:14px;height:14px}
+.pg2-theme .tx{flex:1;min-width:0}.pg2-theme .tx p{margin:0;font-size:.86rem;line-height:1.5}.pg2-theme .tx small{display:block;font-size:.74rem;color:var(--sub);margin-top:.1rem;white-space:pre-wrap}
+.pg2-theme .tx.empty{border:none;background:none;text-align:left;color:#9A9184;font:inherit;font-size:.82rem;cursor:pointer;padding:.15rem 0}
+.pg2-theme .ed,.an2-h .ed{flex:0 0 auto;border:none;background:none;color:#9A9184;padding:.15rem;cursor:pointer;display:grid}.pg2-theme .ed svg,.an2-h .ed svg{width:15px;height:15px}
+.pg2-sec{display:flex;background:#EDE8DE;border-radius:999px;padding:3px;gap:2px;margin:0 0 .5rem}
+.pg2-sec button{flex:1;display:flex;align-items:center;justify-content:center;gap:.25rem;border:none;background:none;border-radius:999px;padding:.2rem .1rem;font:inherit;font-size:.76rem;color:var(--sub);cursor:pointer;white-space:nowrap}
+.pg2-sec button svg{width:13px;height:13px;flex:0 0 auto}
+.pg2-sec button[aria-selected="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pg2-card{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:.5rem .55rem .55rem;margin:0 0 .55rem}
+.pg2-h{display:flex;align-items:center;gap:.35rem;margin:0 .1rem .4rem}.pg2-h b{font-size:.84rem}.pg2-h small{font-size:.68rem;color:#9A9184;flex:1}
+.pg2-h .mini{display:inline-flex;align-items:center;gap:.2rem;border-radius:999px;padding:0 .5rem;font:inherit;font-size:.66rem;border:1px solid transparent;white-space:nowrap;height:1.45rem;cursor:pointer}
+.pg2-h .mini svg{width:11px;height:11px}.pg2-h .mini.red{background:#2F5DA8;color:#fff}.pg2-h .mini.line{background:#fff;border-color:#E3B4A8;color:var(--shu)}
+.pg2-h .plus{border:1px solid var(--rule);background:#fff;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;color:var(--sub);padding:0;font-size:.95rem;line-height:1;cursor:pointer;flex:0 0 auto}
+.pg2-h .plus[aria-expanded="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pg2-addm{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .5rem}
+.pg2-addm button{border:1px dashed #CFC6B6;background:#fff;border-radius:999px;padding:.12rem .7rem;font:inherit;font-size:.74rem;color:var(--ink);cursor:pointer}
+.pg2-list .tr2-r{min-height:2.15rem;gap:.4rem}
+.ck2{flex:0 0 auto;width:1.1rem;height:1.1rem;border-radius:50%;border:2px solid #CFC6B6;display:grid;place-items:center;color:#fff;box-sizing:border-box}
+.ck2 svg{width:9px;height:9px}.ck2.on{background:var(--ok);border-color:var(--ok)}
+.ck2.none{border:none}.ck2.none::after{content:"";width:.35rem;height:.35rem;border-radius:50%;background:#D9D1C2}
+.ck2i{cursor:pointer;position:relative}.ck2i input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.ck2i span{display:grid;place-items:center;color:transparent}
+.ck2i:has(input:checked){background:var(--ok);border-color:var(--ok)}.ck2i:has(input:checked) span{color:#fff}
+.cflag{flex:0 0 auto;display:inline-flex;align-items:center;gap:.12rem;color:#B9AE98;font-size:.62rem}.cflag svg{width:11px;height:11px}
+.also{display:inline-block;font-size:.6rem;border:1px solid var(--pc);color:var(--pc);border-radius:5px;padding:0 .25rem;margin-left:.3rem;vertical-align:.1rem;line-height:1.4}
+.cd2 .tr2-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd2.miss{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(224,161,58,.08) 6px 12px);border-radius:8px}
+.cd2.miss .tr2-nm{color:#9A9184}
+.tr2-bd.cd-b.amb{background:#FCF3DF;color:#9A6A12;border-color:#F0DDB2}
+.tr2-bd.cd-b.fall{background:#FBEEE9;color:var(--shu);border-color:#F0D3C9}.tr2-bd.cd-b.run{background:#ECF4EE;color:var(--ok);border-color:#CFE3D5}
+.pg2-fold{display:block;width:100%;border:none;border-top:1px solid var(--rule);background:none;font:inherit;font-size:.72rem;color:var(--sub);padding:.35rem 0 .2rem;cursor:pointer;text-align:center}
+.pg2-card>.pg2-fold{border-top:none;margin-top:.3rem}
+.an2-h{display:flex;align-items:center;gap:.45rem;margin-bottom:.35rem}
+.an2-h i{flex:0 0 auto;width:1.65rem;height:1.65rem;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 11%,#fff);color:var(--c);font-style:normal}.an2-h i svg{width:15px;height:15px}
+.an2-h b{font-size:.84rem;flex:1}.an2-h small{font-size:.66rem;color:#9A9184}
+.an2-steps{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem}
+.an2-steps span{background:var(--sheet);border:1px solid var(--rule);border-radius:9px;padding:.08rem .55rem;font-size:.8rem}
+.an2-steps em{font-style:normal;color:#C9C0B0;font-size:.8rem}
+.an2-tools{display:flex;flex-wrap:wrap;gap:.3rem}
+.an2-tools span{display:inline-flex;align-items:center;gap:.3rem;background:var(--sheet);border:1px solid var(--rule);border-radius:999px;padding:.06rem .65rem .06rem .45rem;font-size:.8rem}.an2-tools svg{width:12px;height:12px;color:var(--sub)}
+.an2-q{margin:0;padding:.1rem 0 .1rem .65rem;border-left:3px solid color-mix(in srgb,var(--c) 45%,#fff);font-size:.86rem;line-height:1.55;white-space:pre-wrap}
+.an2-e{display:block;width:100%;text-align:left;border:1px dashed #D9D1C2;border-radius:10px;padding:.35rem .55rem;background:none;font:inherit;font-size:.78rem;color:#9A9184;cursor:pointer}
+.sh2-sub{display:flex;align-items:center;gap:.3rem;font-size:.66rem;color:#9A9184;margin:.6rem .1rem .2rem}.sh2-sub svg{width:12px;height:12px}
+.sh2-o{display:flex;align-items:center;gap:.45rem;padding:.28rem 0;font-size:.8rem}.sh2-o+.sh2-o{border-top:1px solid var(--rule)}
+.sh2-o .t{flex:1;min-width:0}.sh2-o .t small{display:block;font-size:.7rem;color:var(--sub)}.sh2-o>small{font-size:.62rem;color:#9A9184;white-space:nowrap}
+.sh2-none,.sh2-more{font-size:.76rem;color:#9A9184;padding:.2rem .1rem}
+.sh2-go{display:inline-flex;align-items:center;margin-top:.45rem;border:none;background:none;padding:0;font:inherit;font-size:.76rem;color:#2F5DA8;cursor:pointer}
+.mm2-h{display:flex;align-items:center;gap:.45rem;width:100%;border:none;background:none;padding:.4rem .1rem;font:inherit;font-size:.84rem;font-weight:700;text-align:left;cursor:pointer;color:var(--ink)}
+.mm2-h+.mm2-h,.mm2-b+.mm2-h{border-top:1px solid var(--rule)}
+.mm2-h i{width:.42rem;height:.42rem;border-radius:50%;background:var(--c);flex:0 0 auto}
+.mm2-h .ar{margin-left:auto;color:#C9C0B0;font-weight:400;font-size:.8rem}
+.mm2-h.e{color:#9A9184;font-weight:400}.mm2-h.e i{background:#D9D1C2}.mm2-h.e small{font-size:.66rem;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.mm2-h.e small+.ar{margin-left:.3rem}
+.mm2-b{padding:0 .1rem .45rem 1.05rem;font-size:.82rem}
+/* r158 首脳 */
+.rv2{margin-top:.2rem}
+.rv-per{display:flex;background:#EDE8DE;border-radius:999px;padding:3px;gap:2px;margin:0 0 .5rem}
+.rv-per button{flex:1;border:none;background:none;border-radius:999px;padding:.18rem 0;font:inherit;font-size:.78rem;color:var(--sub);cursor:pointer;white-space:nowrap}
+.rv-per button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.rv-prev{background:#fff;border:1px solid var(--rule);border-radius:14px;margin:0 0 .5rem;overflow:hidden}
+.rv-prev.none{padding:.4rem .65rem;font-size:.76rem;color:#9A9184}
+.rv-pl{display:flex;align-items:center;gap:.45rem;width:100%;border:none;background:none;padding:.35rem .55rem;font:inherit;font-size:.78rem;cursor:pointer;text-align:left;color:var(--ink)}
+.rv-pl .l{color:var(--sub);flex:0 0 auto;white-space:nowrap}.rv-pl .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#9A9184}.rv-pl .ar{color:#C9C0B0}
+.rv-ring{flex:0 0 auto;position:relative;width:1.7rem;height:1.7rem}.rv-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.rv-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:.5rem;font-variant-numeric:tabular-nums}
+.rv-pb{padding:0 .55rem .35rem}
+.rv-card{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:.5rem .6rem .45rem;margin:0 0 .5rem}
+.rv-h{display:flex;align-items:baseline;gap:.35rem;margin-bottom:.3rem}.rv-h b{font-size:.92rem}.rv-h small{font-size:.68rem;color:#9A9184}.rv-h .status{margin-left:auto;font-size:.66rem;color:var(--ok)}
+.rv-card textarea#rv-c{width:100%;min-height:4.4rem;border:1px solid var(--rule);border-radius:12px;background:var(--sheet);padding:.4rem .5rem;font:inherit;font-size:.84rem;resize:vertical;box-sizing:border-box}
+.rv-cues{display:flex;gap:.25rem;flex-wrap:wrap;margin:.3rem 0 .1rem}
+.rv-cues button{border:1px dashed #CFC6B6;background:#fff;border-radius:999px;padding:0 .55rem;font:inherit;font-size:.66rem;color:var(--sub);cursor:pointer}
+.rv-sub{display:flex;align-items:center;gap:.3rem;font-size:.72rem;color:var(--sub);font-weight:700;margin:.55rem 0 .1rem}.rv-sub svg{width:13px;height:13px}
+.ro{padding:.3rem .1rem;border-bottom:1px solid var(--rule)}
+.ro.open{background:var(--sheet);border-radius:10px;padding:.35rem .4rem;border-bottom:none;margin:.1rem 0}
+.ro-r{display:flex;align-items:center;gap:.45rem;font-size:.84rem}
+.ro-ck{flex:0 0 auto;position:relative;width:1.2rem;height:1.2rem;cursor:pointer}
+.ro-ck input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.ro-ck span{position:absolute;inset:0;border-radius:50%;border:2px solid #CFC6B6;box-sizing:border-box}
+.ro-ck input:checked+span{background:var(--ok);border-color:var(--ok)}
+.ro-ck input:checked+span::after{content:"";position:absolute;left:.3rem;top:.12rem;width:.25rem;height:.5rem;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ro-t{flex:1;min-width:0;word-break:break-word}.ro.dn .ro-t{color:#9A9184}
+.ro-tg{flex:0 0 auto;border:none;background:none;color:#9A9184;font:inherit;font-size:.66rem;padding:0 .2rem;cursor:pointer;white-space:nowrap}
+.ro-nt{margin:.15rem 0 0 1.65rem;font-size:.74rem;color:var(--sub);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.ro-ed{display:block;margin:.3rem 0 0 1.65rem;width:calc(100% - 1.65rem);min-height:3.4rem;border:1px solid var(--rule);border-radius:10px;padding:.35rem .45rem;font:inherit;font-size:.78rem;background:#fff;resize:vertical;box-sizing:border-box}
+.ro-del{margin:.3rem 0 0 1.65rem;border:none;background:none;color:var(--shu);font:inherit;font-size:.7rem;padding:0;cursor:pointer}
+.rv-add{display:flex;align-items:center;gap:.45rem;padding:.3rem .1rem 0}
+.ro-ck0{flex:0 0 auto;width:1.2rem;height:1.2rem;border-radius:50%;border:2px dashed #CFC6B6;box-sizing:border-box}
+.rv-add input{flex:1;min-width:0;border:none;background:none;font:inherit;font-size:.84rem;padding:.2rem 0;outline:none}
+.rv-addb{flex:0 0 auto;border:1px solid var(--rule);background:#fff;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;color:var(--sub);padding:0;font-size:.95rem;line-height:1;cursor:pointer}
+.rv-hist{margin:0 0 .5rem}
+.rv-hl{display:flex;align-items:center;gap:.45rem;width:100%;border:1px dashed #D9D1C2;background:none;border-radius:12px;padding:.35rem .55rem;font:inherit;font-size:.76rem;color:var(--sub);cursor:pointer;text-align:left}
+.rv-hl svg{width:14px;height:14px}.rv-hl span{flex:1}
+.rv-he{background:#fff;border:1px solid var(--rule);border-radius:12px;margin-top:.35rem;padding:.35rem .55rem}
+.rv-he summary{display:flex;align-items:flex-start;gap:.5rem;cursor:pointer;list-style:none}.rv-he summary::-webkit-details-marker{display:none}
+.rv-he .dt{flex:0 0 auto;font-size:.68rem;font-weight:700;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:0 .4rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rv-he .tx{flex:1;min-width:0;font-size:.76rem;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+.rv-he[open] .tx{display:none}
+.rv-he .oc{flex:0 0 auto;font-size:.64rem;color:var(--ok)}
+.rv-hc{white-space:pre-wrap;font-size:.8rem;line-height:1.6;margin:.4rem 0}
+.rv-ho{display:flex;gap:.4rem;font-size:.8rem;padding:.15rem 0}.rv-ho.dn{color:#9A9184}.rv-ho small{display:block;font-size:.72rem;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -1255,7 +1387,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-11-29 r157";
+const APP_VERSION = "2026-11-29 r158";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -1392,6 +1524,7 @@ async function loadAll(){
     state.reviews = {}; state.reviewShas = {}; state.loadedMonths = new Set();
     const now = taskDay();
     await loadReviewMonth(now.slice(0, 7));
+    await loadReviewMonth(periodStart("季", now).slice(0, 7));          // 今の3ヶ月の分
     await loadReviewMonth(periodPrev("季", periodStart("季", now)).slice(0, 7)); // 3ヶ月の前回ぶんまで
     await loadReviewMonth(addDays(now.slice(0, 8) + "01", -1).slice(0, 7));
     await loadGov().catch(() => {});
@@ -2263,9 +2396,10 @@ function plotsHtml(n, row){
 }
 // 支配の棒:いちばん支配の深い省を満タンにして比べる
 function domBarHtml(d){
-  const mx = Math.max(0.0001, ...((state.gov && state.gov.ministries) || []).map(m => { const q = powerOf(m.tag); return q ? Number(q.dominance) || 0 : 0; }));
-  const w = d > 0 ? Math.max(5, Math.sqrt(d / mx) * 100) : 0;
-  return '<span class="dbar" title="支配 ' + fmtDom(d) + '"><i style="width:' + w.toFixed(1) + '%"></i></span>';
+  d = Math.max(0, Math.min(100, Number(d) || 0));
+  let h = "";
+  for (let i = 0; i < 5; i++) { const f = Math.max(0, Math.min(1, (d - i * 20) / 20)); h += "<i>" + (f > 0 ? '<span style="width:' + Math.max(f * 100, 8).toFixed(1) + '%"></span>' : "") + "</i>"; }
+  return '<span class="dbar dseg" title="支配 ' + fmtDom(d) + ' / 100">' + h + "</span>";
 }
 
 /* タスクの欄の絵 */
@@ -2472,36 +2606,58 @@ function treeHtml(m, kind){
       ks.map(node).join("") + "</details>";
   }).join("") + loose.map(node).join("") + "</div>";
 }
+// その周期の首脳を書いたか(会議か指令があれば書いた)
+function rvEntry(tag, kind, start){ return ((state.reviews[start.slice(0, 7)] || {})[rkey(tag, kind, start)]) || null; }
+const rvWritten = e => !!(e && (String(e.c || "").trim() || (e.orders || []).length));
+function shunouDue(tag){ const d = taskDay(); return PERIODS.map(x => x[0]).filter(k => !rvWritten(rvEntry(tag, k, periodStart(k, d)))); }
+const RV_IC = { flag: '<path d="M5 21V4h11l-2 4 2 4H5"/>', clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>' };
+const rvIc = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + RV_IC[k] + "</svg>";
+function rvRing(done, all){
+  const r = 15.5, L = 2 * Math.PI * r, f = all ? done / all : 0;
+  return '<span class="rv-ring" title="' + done + "/" + all + ' 実行"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="' + r + '" fill="none" stroke="#EEE9DF" stroke-width="4"/>' +
+    (f ? '<circle cx="18" cy="18" r="' + r + '" fill="none" stroke="#3D7A55" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + (L * f).toFixed(2) + " " + L.toFixed(2) + '"/>' : "") + "</svg><b>" + done + "/" + all + "</b></span>";
+}
 function reviewHtml(m){
   const today = taskDay(), kind = state.period;
   const start = periodStart(kind, today), prevStart = periodPrev(kind, start);
-  const cur = ((state.reviews[start.slice(0, 7)] || {})[rkey(m.tag, kind, start)]) || { c: "", orders: [] };
-  const prev = (state.reviews[prevStart.slice(0, 7)] || {})[rkey(m.tag, kind, prevStart)];
-  const orderLi = (o, month, key) => '<li class="' + (o.done ? "done" : "") + '"><input type="checkbox" data-check="' + esc(o.id) +
-    '" data-month="' + esc(month) + '" data-key="' + esc(key) + '"' + (o.done ? " checked" : "") + ' aria-label="実行できた"><span class="ot">' + esc(o.text) + "</span>" +
-    (key === rkey(m.tag, kind, start) ? '<button type="button" class="del" data-del="' + esc(o.id) + '">消す</button>' : "") + "</li>";
-  const prevBox = prev && (prev.orders || []).length
-    ? '<div class="prev"><h4>前回(' + esc(periodLabel(kind, prevStart)) + ")の作戦指令 " + prev.orders.filter(o => o.done).length + "/" + prev.orders.length + " 実行</h4>" +
-      '<ul class="orders">' + prev.orders.map(o => orderLi(o, prevStart.slice(0, 7), rkey(m.tag, kind, prevStart))).join("") + "</ul></div>"
-    : '<div class="prev"><h4>前回(' + esc(periodLabel(kind, prevStart)) + ")の作戦指令はありません</h4></div>";
+  const month = start.slice(0, 7), key = rkey(m.tag, kind, start), pmonth = prevStart.slice(0, 7), pkey = rkey(m.tag, kind, prevStart);
+  const cur = rvEntry(m.tag, kind, start) || { c: "", orders: [] }, prev = rvEntry(m.tag, kind, prevStart);
+  const due = new Set(shunouDue(m.tag));
+  // 指令の1行:チェック・名前・概要(押すと下に欄が開く。書いた概要は閉じても2行まで出る)
+  const orderRow = (o, mo, k, editable) => { const open = state.rvNote === o.id;
+    return '<div class="ro' + (o.done ? " dn" : "") + (open ? " open" : "") + '"><div class="ro-r"><label class="ro-ck"><input type="checkbox" data-check="' + esc(o.id) + '" data-month="' + esc(mo) + '" data-key="' + esc(k) + '"' + (o.done ? " checked" : "") + ' aria-label="実行できた"><span></span></label>' +
+      '<span class="ro-t">' + esc(o.text) + '</span><button type="button" class="ro-tg" data-onote-tog="' + esc(o.id) + '">' + (open ? "閉じる" : "概要 ▾") + "</button></div>" +
+      (open ? '<textarea class="ro-ed" data-onote="' + esc(o.id) + '" data-month="' + esc(mo) + '" data-key="' + esc(k) + '" placeholder="概要:なぜ・どうやって・どこまで">' + esc(o.note || "") + "</textarea>" +
+          (editable ? '<button type="button" class="ro-del" data-del="' + esc(o.id) + '">この指令を消す</button>' : "")
+        : (o.note ? '<p class="ro-nt">' + esc(o.note) + "</p>" : "")) + "</div>"; };
+  const po = prev ? (prev.orders || []) : [];
+  const prevBox = po.length
+    ? '<div class="rv-prev' + (state.rvPrev ? " open" : "") + '"><button type="button" class="rv-pl" data-rv-prev aria-expanded="' + !!state.rvPrev + '">' + rvRing(po.filter(o => o.done).length, po.length) +
+        '<span class="l">前回 ' + esc(periodLabel(kind, prevStart)) + '</span><span class="t">' + esc(po[0].text) + (po.length > 1 ? " ほか" + (po.length - 1) : "") + '</span><span class="ar">' + (state.rvPrev ? "▴" : "▾") + "</span></button>" +
+        (state.rvPrev ? '<div class="rv-pb">' + po.map(o => orderRow(o, pmonth, pkey, false)).join("") + "</div>" : "") + "</div>"
+    : '<div class="rv-prev none">前回(' + esc(periodLabel(kind, prevStart)) + ")の作戦指令はありません</div>";
   // これまでの内省(同じ周期)
   const hist = [];
   for (const entries of Object.values(state.reviews)) for (const e of Object.values(entries || {})) {
     if (e.tag === m.tag && e.period === kind && e.start < start) hist.push(e);
   }
   hist.sort((a, b) => a.start < b.start ? 1 : -1);
-  return '<div class="periods" role="group" aria-label="周期">' + PERIODS.map(([k, l]) =>
-      '<button type="button" data-period="' + k + '" aria-pressed="' + (k === kind) + '">' + l + "</button>").join("") + "</div>" +
+  const pl = PERIODS.find(x => x[0] === kind)[1];
+  return '<div class="rv-per" role="group" aria-label="周期">' + PERIODS.map(([k, l]) =>
+      '<button type="button" data-period="' + k + '" aria-pressed="' + (k === kind) + '">' + l + (due.has(k) ? '<i class="due" title="まだ書いていない"></i>' : "") + "</button>").join("") + "</div>" +
     prevBox +
-    '<div class="cur"><h4>' + esc(periodLabel(kind, start)) + "の作戦会議(C)</h4>" +
-    '<textarea id="rv-c" placeholder="前回の指令の結果をふまえて、うまくいったこと・いかなかったこと・次の方針">' + esc(cur.c || "") + "</textarea>" +
-    '<h4 style="margin-top:.7rem">作戦指令(A)</h4><ul class="orders">' + (cur.orders || []).map(o => orderLi(o, start.slice(0, 7), rkey(m.tag, kind, start))).join("") + "</ul>" +
-    '<div class="addrow"><input id="rv-new" type="text" placeholder="次にやること"><button type="button" class="btn sm" data-add>足す</button></div>' +
-    '<div style="margin-top:.7rem;display:flex;gap:.6rem;align-items:center"><button type="button" class="btn" data-save>保存する</button><span class="status" id="rv-status"></span></div></div>' +
-    '<div class="hist">' + (hist.length ? "<details><summary>これまでの" + esc(PERIODS.find(p => p[0] === kind)[1]) + "の内省 " + hist.length + "件</summary>" +
-      hist.map(e => '<div class="hentry"><div class="hd">' + esc(periodLabel(kind, e.start)) + "</div>" + (e.c ? "<p>" + esc(e.c) + "</p>" : "") +
-        ((e.orders || []).length ? '<ul class="orders">' + e.orders.map(o => '<li class="' + (o.done ? "done" : "") + '"><span>' + (o.done ? "✓" : "・") + '</span><span class="ot">' + esc(o.text) + "</span></li>").join("") + "</ul>" : "") + "</div>").join("") +
-      "</details>" : "") + '<button type="button" class="btn ghost sm" data-older style="margin-top:.5rem">もっと前を読む</button></div>';
+    '<div class="rv-card"><div class="rv-h"><b>' + esc(periodLabel(kind, start)) + '</b><small>の作戦会議</small><span class="status" id="rv-status"></span></div>' +
+      '<textarea id="rv-c" data-rv-c placeholder="前回の指令の結果をふまえて">' + esc(cur.c || "") + "</textarea>" +
+      '<div class="rv-cues">' + ["うまくいった", "いかなかった", "次の方針"].map(c => '<button type="button" data-rv-cue="' + c + '">＋ ' + c + "</button>").join("") + "</div>" +
+      '<div class="rv-sub">' + rvIc("flag") + "作戦指令</div>" + (cur.orders || []).map(o => orderRow(o, month, key, true)).join("") +
+      '<div class="rv-add"><span class="ro-ck0"></span><input id="rv-new" type="text" placeholder="次にやること" enterkeyhint="done"><button type="button" class="rv-addb" data-add aria-label="足す">＋</button></div></div>' +
+    '<div class="rv-hist"><button type="button" class="rv-hl" data-rv-hist aria-expanded="' + !!state.rvHist + '">' + rvIc("clock") + "<span>これまでの" + esc(pl) + " " + hist.length + "件</span>" + (state.rvHist ? "▴" : "›") + "</button>" +
+      (state.rvHist ? hist.map(e => { const os = e.orders || [];
+          return '<details class="rv-he"><summary><span class="dt">' + esc(periodLabel(kind, e.start)) + '</span><span class="tx">' + esc(String(e.c || "").replace(/\s+/g, " ").trim() || "(会議の記録なし)") + "</span>" +
+            (os.length ? '<span class="oc">' + os.filter(o => o.done).length + "/" + os.length + "</span>" : "") + "</summary>" +
+            (e.c ? '<p class="rv-hc">' + esc(e.c) + "</p>" : "") +
+            os.map(o => '<div class="rv-ho' + (o.done ? " dn" : "") + '"><span>' + (o.done ? "✓" : "・") + "</span><span>" + esc(o.text) + (o.note ? "<small>" + esc(o.note) + "</small>" : "") + "</span></div>").join("") + "</details>"; }).join("") +
+        '<button type="button" class="btn ghost sm" data-older style="margin-top:.5rem">もっと前を読む</button>' : "") + "</div>";
 }
 function currentMinistry(){
   if (state.open === ALL.tag) return ALL;
@@ -2550,7 +2706,7 @@ function renderDetail(){
   const head = '<button type="button" class="back" data-back>‹ 省の一覧</button>' +
     '<div class="mh2">' + minMark(m.tag, "lg") + '<div class="mh2-i"><div class="mh2-t"><h2>' + esc(m.name) + '</h2><a class="plan-go-h" href="' + TAIKEI_APP + "#sho=" + encodeURIComponent(m.name) + '">この省の計画 ↗</a></div>' +
       '<div class="mh2-v">' + domBarHtml(p ? Number(p.dominance) || 0 : 0) + plotsHtml(p ? p.territory : 0) + '<span class="mt-p' + (p && Number(p.power) ? "" : " z") + '">' + (p ? fmtPow(p.power) : "—") + "</span></div></div></div>" +
-    '<div class="mtabs" role="tablist">' + ["地図", "首脳"].concat(isDefense(m) ? ["安全保障"] : [], ["この省について"]).map(t => '<button type="button" role="tab" data-mtab="' + t + '" aria-selected="' + (t === tab) + '">' + t + "</button>").join("") + "</div>";
+    '<div class="mtabs" role="tablist">' + ["地図", "首脳"].concat(isDefense(m) ? ["安全保障"] : [], ["この省について"]).map(t => '<button type="button" role="tab" data-mtab="' + t + '" aria-selected="' + (t === tab) + '">' + t + (t === "首脳" && shunouDue(m.tag).length ? '<i class="due" title="まだ書いていない周期があります"></i>' : "") + "</button>").join("") + "</div>";
   const purposeBody = state.editPurpose
     ? '<textarea id="pp-text" placeholder="この省は何のためにあるか">' + esc(ptext) + '</textarea><div style="margin-top:.5rem;display:flex;gap:.5rem;align-items:center">' +
       '<button type="button" class="btn sm" data-pp-save>保存する</button><button type="button" class="btn ghost sm" data-pp-cancel>やめる</button><span class="status" id="pp-status"></span></div>'
@@ -2594,7 +2750,7 @@ function renderDetail(){
     '<span>省の一覧・国力の計算から外れます。結びついたタスクの記録は残ります。</span></div>';
   box.innerHTML = head +
     '<div class="mpane" data-pane="地図"' + (tab === "地図" ? "" : " hidden") + ">" + pageTreeHtml(m.tag) + "</div>" +
-    '<div class="mpane" data-pane="首脳"' + (tab === "首脳" ? "" : " hidden") + '><div class="sec" id="review"><h3>首脳</h3>' + reviewHtml(m) + "</div></div>" +
+    '<div class="mpane" data-pane="首脳"' + (tab === "首脳" ? "" : " hidden") + '><div class="sec rv2" id="review">' + reviewHtml(m) + "</div></div>" +
     (isDefense(m) ? '<div class="mpane" data-pane="安全保障"' + (tab === "安全保障" ? "" : " hidden") + ">" + secHtml() + "</div>" : "") +
     '<div class="mpane" data-pane="この省について"' + (tab === "この省について" ? "" : " hidden") + ">" + about + delMin + "</div>";
 }
@@ -4029,9 +4185,10 @@ function pageInline(sx){
     return hit ? '<a href="#" data-goto-page="' + hit.id + '">' + t + "</a>" : '<span class="wl-miss">' + t + "</span>"; });
   return h;
 }
-function renderPageBody(p){
+function renderPageBody(p, from, to){
   const lines = String(p.body || "").split("\n"), out = [];
   lines.forEach((ln, i) => {
+    if (from != null && (i < from || i >= to)) return;
     let m;
     if ((m = /^\{\{表:([\w-]+)\}\}$/.exec(ln.trim()))) { out.push(tableHtml(p, m[1])); return; }
     if ((m = /^\{\{アプリ:(\S+)\}\}$/.exec(ln.trim()))) { out.push(appHtml(p, m[1])); return; }
@@ -4499,10 +4656,10 @@ function renderPage(box, p){
     const kids = childrenOf(p.id);
     const panel = (title, right, body) => '<section class="panel"><div class="panel-h"><span>' + title + "</span><span class=\"ph-r\">" + right + '</span></div><div class="panel-b">' + body + "</div></section>";
     const empty = t => '<div class="panel-e">' + t + "</div>";
-    h += '<div class="pg-head"><span class="pk pk-' + p.kind + '">' + (isSW || isG ? esc(isG ? p.kind : p.label) : "ページ") + "</span>" +
+    if (isSW) h = '<div class="pb2-nav"><button type="button" class="back" data-page-back>‹ ' + esc(m ? m.name : "省") + "</button>" + tr.slice(0, -1).map(x => '<span>›</span><a href="#" data-goto-page="' + x.id + '">' + esc(x.label || x.title || "(無題)") + "</a>").join("") + "</div>";
+    else h += '<div class="pg-head"><span class="pk pk-' + p.kind + '">' + (isSW || isG ? esc(isG ? p.kind : p.label) : "ページ") + "</span>" +
       (isG ? "<h2>" + esc(p.label) + "</h2>" : p.title ? "<h2>" + esc(p.title) + "</h2>" : '<h2><button type="button" class="linkbtn big" data-page-edit>名前を付ける</button></h2>') +
       '<button type="button" class="btn ghost sm" data-page-edit>直す</button></div>' +
-      (isSW ? '<div class="stchips">' + PST.map(x => '<button type="button" data-page-status="' + x + '" aria-pressed="' + (stOf(p) === x) + '">' + x + "</button>").join("") + '<span class="st-gauge">' + gaugeHtml(p) + "</span></div>" : "") +
       (isG ? '<div class="gstat"><span class="pst st-' + esc(stOf(p)) + '">' + esc(stOf(p)) + "</span>" + gaugeHtml(p, true) + "<span>状態は中身から自動で決まります</span></div>" : "");
     if (isG) {
       // まとまり:中身(◯-1、◯-2…)を並べる
@@ -4521,7 +4678,7 @@ function renderPage(box, p){
       const condRows = (cs, pid) => (cs.length ? cs.map(c => '<div class="cond' + (condMet(c) ? " met" : "") + '">' + (c.type === "manual" ? '<input type="checkbox" data-cond-check="' + c.id + '"' + (c.done ? " checked" : "") + ">" : (condMet(c) ? "✓" : "○")) +
           '<span class="cd-t">' + esc(condText(c)) + "</span>" + condBadge(c) + (pg.condMore === c.id ? '<button type="button" class="del cd-del" data-cond-del="' + c.id + '">外す</button>' : "") + '<button type="button" class="tr2-more" data-cond-more="' + c.id + '" aria-expanded="' + (pg.condMore === c.id) + '" aria-label="操作">' + tkIc("dots") + "</button></div>").join("") : (pg.condForm === pid ? "" : empty("まだありません。何ができたらクリアか、を決めます。"))) +
         (pg.condForm === pid ? condFormHtml(p) : "");
-      const taskRow = t => { const id = esc(t.def.id), k = t.status === "要再設定" ? "fall" : t.status === "新規" ? "new" : "run", hd = activeHold(p, t.def.id, taskDay()), wait = t.waiting || !!hd;
+      const taskRow = (t, lead, cond, also) => { const id = esc(t.def.id), k = t.status === "要再設定" ? "fall" : t.status === "新規" ? "new" : "run", hd = activeHold(p, t.def.id, taskDay()), wait = t.waiting || !!hd;
         const busy = pg.renaming === t.def.id || pg.splitting === t.def.id || pg.holdForm === t.def.id, open = pg.tmore === t.def.id && !busy, tot = Math.round((t.total || 0) * 100) / 100;
         const hu = hd && hd.until && hd.until.task ? state.tasks.find(x => x.def.id === hd.until.task) : null;
         const holdTxt = hd ? "このページで待機中" + (hd.reason ? "(" + hd.reason + ")" : "") + (hd.to ? "・" + mdS(hd.to) + "まで" : hu ? "・「" + hu.def.name + "」が" + hd.until.status + "になったら" : "") : "";
@@ -4532,11 +4689,12 @@ function renderPage(box, p){
           tkAct('data-tunlink="' + id + '" title="このページとの結びつきを外す(ほかに結びつきが無ければ待機中になる)"', "unlink", "外す") +
           (t.def.celestial ? "" : tkAct('data-tsplit="' + id + '" title="水金地火木土天海の、別々のタスクに分ける"', "split", "天体に分ける")) +
           (k === "fall" ? "" : tkAct('data-ul-one="archive:' + id + '" title="行軍表に出なくなる。記録は残り、元に戻せる"', "archive", "アーカイブ")) +
+          (cond && cond.id ? tkAct('data-cond-del="' + esc(cond.id) + '" title="このタスクのクリア条件を外す(タスクは残る)"', "unlink", "条件を外す") : "") +
           tkAct('data-tdel="' + id + '"', "del", "削除", "del") + "</div>" +
           (multi ? '<div class="tr2-parts"><span>入れる区分</span><span class="tparts">' + parts.map((pp, i) => '<button type="button" class="tpart-b" data-tpart="' + id + ":" + pp.id + '" title="' + esc(pp.name || "") + '" aria-pressed="' + ((pp.taskIds || []).includes(t.def.id)) + '">' + (i + 1) + "</button>").join("") + "</span></div>" : "") + "</div>";
-        return '<div class="tr2 k-' + k + (wait ? " waiting" : "") + '"><div class="tr2-r">' +
+        return '<div class="tr2 k-' + k + (wait ? " waiting" : "") + '"><div class="tr2-r">' + (typeof lead === "string" ? lead : "") +
           (pg.renaming === t.def.id ? '<span class="tren"><input id="tren-in" value="' + esc(t.def.name) + '"><button type="button" class="btn sm" data-tren-save="' + id + '">保存</button><button type="button" class="linkbtn" data-tren-x>やめる</button></span>'
-            : '<span class="tr2-nm">' + (wait ? '<span class="tr2-wt">待機中</span>' : "") + tentaiNameHtml(t.def.name) + "</span>" +
+            : '<span class="tr2-nm">' + (wait ? '<span class="tr2-wt">待機中</span>' : "") + tentaiNameHtml(t.def.name) + (typeof also === "string" ? also : "") + "</span>" + (cond && cond.id ? condFlag(cond) : "") +
               '<span class="tr2-bd">' + (k === "fall" ? "要再設定" : t.streak + "日") + '</span><span class="tr2-tot">計' + tot + "</span>" +
               '<button type="button" class="tr2-more" data-tmore="' + id + '" aria-expanded="' + open + '" aria-label="操作">' + tkIc("dots") + "</button>") + "</div>" +
           (open ? acts : "") + "</div>" + (pg.splitting === t.def.id ? tentaiFormHtml(t) : "") + (pg.holdForm === t.def.id ? holdFormHtml(p, t, ts) : ""); };
@@ -4554,60 +4712,159 @@ function renderPage(box, p){
       const fallIds = ts.filter(t => t.status === "要再設定").map(t => esc(t.def.id)).join(",");
       const fallBar = fallIds ? '<div class="tr2-rb"><span class="t">要再設定 ' + fallIds.split(",").length + '件</span><span class="mt">まとめて</span><button type="button" class="tr2-pill blue" data-ul-many="rebuild:' + fallIds + '">' + tkIc("rebuild") + '立て直す</button><button type="button" class="tr2-pill line" data-ul-many="archive:' + fallIds + '">アーカイブ</button></div>' : "";
       const gateNote = st === "進行中" ? "" : '<div class="gate-note">' + (st === "作成中" ? "作成中のあいだ、この" + p.kind + "のタスクは行軍表に出ません。「進行中」にすると、その日から行軍表に出ます。" : "「" + st + "」なので、この" + p.kind + "のタスクは行軍表から外れています。") + "</div>";
-      if (!multi) {
-        const pp = parts[0], cs = pp.clear || [], met = cs.filter(condMet).length;
-        h += panel("主題", '<button type="button" class="linkbtn" data-part-add>+ 区分を足す</button><button type="button" class="linkbtn" data-page-edit>' + (pp.theme || pp.content ? "直す" : "+ 書く") + "</button>",
-          '<div class="frow"><span class="fl">主題</span>' + (pp.theme ? '<p>' + esc(pp.theme) + "</p>" : empty("未記入")) + "</div>" +
-          '<div class="frow"><span class="fl">タスク内容</span>' + (pp.content ? '<p>' + esc(pp.content) + "</p>" : empty("未記入")) + "</div>");
-        h += panel("クリア条件", (cs.length ? gaugeHtml(p) : "") + (pg.condForm ? "" : '<button type="button" class="linkbtn" data-cond-new="' + pp.id + '">+ 足す</button>'), condRows(cs, pp.id) +
-          (cs.length && met === cs.length && st !== "クリア" ? '<div style="margin-top:.5rem"><button type="button" class="btn" data-page-clear>クリアにする</button></div>' : "") +
-          '<p class="panel-e" style="margin:.4rem 0 0;font-size:.74rem">クリアすると、結びついたタスクの世代が上がります(行軍表の世代はここだけで上がります)。' + (p.kind === "STAGE" ? "クリアしたSTAGEは、その省の土地(領土)として残ります。進行中のあいだも、クリア条件を満たした割合だけ領土になります。省の支配の深さ(タスクの定着度)が0になると土地は失われ、その省へのRAIDを引き渡すと取り戻せます。" : "") + '</p>');
-        h += panel("タスク", (ts.length ? '<span class="ph-n">' + ts.length + "つ</span>" : "") + (pg.taskForm ? "" : '<button type="button" class="linkbtn" data-task-new>+ 作る</button>'),
-          gateNote + fallBar +
-          (ts.length ? '<div class="tasks tr2-list">' + tgRowsSho(ts, taskRow) + "</div>" : (pg.taskForm ? "" : empty("まだありません。"))) + (pg.taskForm ? taskFormHtml(p) : tFoot));
-      } else {
-        h += gateNote;
-        parts.forEach((pp, i) => {
-          const cs = pp.clear || [], mine = ts.filter(t => (pp.taskIds || []).includes(t.def.id)), done = cs.filter(condMet).length;
-          const edit = pg.partEdit === pp.id;
-          h += '<section class="part" style="--pc:' + PART_COLORS[pp.color % PART_COLORS.length][0] + ";--pb:" + PART_COLORS[pp.color % PART_COLORS.length][1] + '">' +
-            '<div class="part-h"><b>区分' + (i + 1) + (pp.name ? " " + esc(pp.name) : "") + "</b>" + (cs.length ? '<span class="gauge"><span class="gbar"><i style="width:' + (done / cs.length * 100) + '%"></i></span><b>' + done + "/" + cs.length + "</b>満たした</span>" : "") +
-            '<span class="ph-r"><button type="button" class="linkbtn" data-part-edit="' + pp.id + '">直す</button><button type="button" class="linkbtn" data-part-del="' + pp.id + '" style="color:var(--shu)">消す</button></span></div>' +
-            (edit ? '<div class="part-b"><div class="f"><label>区分の名前(任意)</label><input id="pe-name" value="' + esc(pp.name || "") + '"></div><div class="f"><label>主題</label><textarea id="pe-theme" style="min-height:3rem">' + esc(pp.theme || "") +
-                '</textarea></div><div class="f"><label>タスク内容</label><textarea id="pe-content" style="min-height:3rem">' + esc(pp.content || "") + '</textarea></div><div class="row-btns"><button type="button" class="btn sm" data-part-save="' + pp.id + '">保存</button><button type="button" class="btn ghost sm" data-part-cancel>やめる</button></div></div>'
-              : '<div class="part-b"><div class="frow"><span class="fl">主題</span>' + (pp.theme ? "<p>" + esc(pp.theme) + "</p>" : empty("未記入")) + '</div><div class="frow"><span class="fl">タスク内容</span>' + (pp.content ? "<p>" + esc(pp.content) + "</p>" : empty("未記入")) + "</div>" +
-                '<div class="frow"><span class="fl">クリア条件</span><div>' + condRows(cs, pp.id) + (pg.condForm === pp.id ? "" : '<button type="button" class="linkbtn" data-cond-new="' + pp.id + '">+ 条件を足す</button>') + "</div></div>" +
-                '<div class="frow"><span class="fl">タスク</span><div>' + (mine.length ? '<div class="tasks tr2-list">' + tgRowsSho(mine, taskRow) + "</div>" : empty("まだありません。")) +
-                (pg.taskForm === pp.id ? taskFormHtml(p) : '<button type="button" class="linkbtn" data-task-new="' + pp.id + '">+ この区分のタスクを作る</button>') + "</div></div></div>") + "</section>";
-        });
-        const loose = ts.filter(t => !parts.some(pp => (pp.taskIds || []).includes(t.def.id)));
-        h += '<div class="row-btns"><button type="button" class="btn ghost sm" data-part-add>+ 区分を足す</button></div>';
-        if (loose.length) h += panel("区分に入っていないタスク", "", '<div class="tasks tr2-list">' + tgRowsSho(loose, taskRow) + "</div>");
-        if (fallBar) h += fallBar;
-        h += tFoot;
-        const all = parts.flatMap(pp => pp.clear || []);
-        if (all.length && all.every(condMet) && st !== "クリア") h += '<div style="margin:.5rem 0"><button type="button" class="btn" data-page-clear>クリアにする</button></div>';
-      }
-      // タスク分析:4つの枠をいつも並べる
-      const an = p.analysis || {};
-      h += panel("タスク分析", "", '<div class="agrid">' + ANALYSIS.map(([k, l, q]) => '<div class="abox' + (an[k] ? "" : " empty") + '" data-an-edit="' + k + '"><span class="al">' + l + "</span>" +
-        (an[k] ? "<p>" + esc(an[k]) + "</p>" : '<p class="aq">' + q + "</p>") + "</div>").join("") + "</div>");
-      h += tjsPanel(p, ts);   // 手順書(手順録とのつながり)
+      h += unitViewHtml(p, { tag, m, st, parts, multi, ts, taskRow, condRows, linkSel, arch, gateNote });
     }
     const hasBody = String(p.body || "").trim();
-    if (isSW || isG) { if (hasBody) h += panelHtml("メモ", '<button type="button" class="linkbtn" data-page-edit>直す</button>', '<div class="pbody">' + renderPageBody(p) + "</div>"); }
+    if (isSW) {} else if (isG) { if (hasBody) h += panelHtml("メモ", '<button type="button" class="linkbtn" data-page-edit>直す</button>', '<div class="pbody">' + renderPageBody(p) + "</div>"); }
     else h += panelHtml("本文", '<button type="button" class="linkbtn" data-page-edit>' + (hasBody ? "直す" : "+ 書く") + "</button>", hasBody ? '<div class="pbody">' + renderPageBody(p) + "</div>" : emptyHtml("まだありません。見出し・箇条書き・表・アプリを置けます。"));
     const otherKids = kids.filter(k => !(isG && isUnit(k)));
     if (!isSW && !isG) h += panelHtml("この下のページ", '<button type="button" class="linkbtn" data-page-new="page" data-page-parent="' + p.id + '">+ 足す</button>',
       kids.length ? '<div class="dgrid">' + kids.map(k => k.kind === "page" ? docCard(k) : '<a href="#" class="dcard" data-goto-page="' + k.id + '"><b>' + esc(k.label) + " " + esc(k.title || "") + '</b><span class="dmeta">' + esc(stOf(k)) + "</span></a>").join("") + "</div>" : emptyHtml("まだありません。"));
-    else if (otherKids.filter(k => k.kind === "page").length) h += panelHtml("資料", "", '<div class="dgrid">' + otherKids.filter(k => k.kind === "page").map(docCard).join("") + "</div>");
-    // その他:この下に足す・リンク・消す
-    h += '<details class="pg-more"><summary>その他</summary><div class="pt-new">' +
+    else if (!isSW && otherKids.filter(k => k.kind === "page").length) h += panelHtml("資料", "", '<div class="dgrid">' + otherKids.filter(k => k.kind === "page").map(docCard).join("") + "</div>");
+    // その他:この下に足す・リンク・消す(STAGE1-1 などは、帯の ⋯ の中)
+    if (!isSW) h += '<details class="pg-more"><summary>その他</summary><div class="pt-new">' +
       '<button type="button" class="btn ghost sm" data-page-new="page" data-page-parent="' + p.id + '">この下にページを足す</button></div>' +
       '<div class="pg-foot"><span>このページのリンク</span><input readonly value="' + esc(pageUrl(p.id)) + '" onclick="this.select()"><button type="button" class="btn ghost sm" data-page-del style="border-color:var(--shu);color:var(--shu)">このページを消す</button></div></details>';
   }
   h += '<span class="status" id="pg-msg"></span>';
   box.innerHTML = h;
+}
+// クリア条件の旗:タスクの行の右に、目標(定着など)を小さく
+function condFlag(c){
+  const v = c.metric === "status" ? c.value : (c.metric === "streak" ? "連続" : "累計") + c.value;
+  return '<span class="cflag" title="クリア条件:' + esc(condText(c)) + '">' + rvIc("flag") + "<small>" + esc(v) + "</small></span>";
+}
+const PG_IC = { task: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>', an: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  memo: '<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/>', inv: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>', mot: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 1 2 2 2 2 2 0-3 1-5 2-7z"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', check: '<path d="M5 12l5 5 9-10"/>', plus: '<path d="M12 5v14M5 12h14"/>', proc: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/>' };
+const pgIc = (k, w) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (PG_IC[k] || RV_IC[k]) + "</svg>";
+const ST_DOT = { "作成中": "#B9AE98", "進行中": "#8EE0A8", "クリア": "#FFD66B", "中止": "#E7A99B" };
+// STAGE1-1 などのページ:帯 → 区分の札 → 主題 → 「タスク / 分析 / 首脳 / メモ・手順」の切り替え
+function unitViewHtml(p, o){
+  const { tag, m, st, parts, multi, ts, taskRow, condRows, linkSel, arch, gateNote } = o;
+  const allC = parts.flatMap(pp => pp.clear || []), metN = allC.filter(condMet).length;
+  pg.partSel = pg.partSel || {}; pg.sec = pg.sec || {};
+  const sel = parts.find(pp => pp.id === pg.partEdit) || parts.find(pp => pp.id === pg.partSel[p.id]) || parts[0];
+  const sec = pg.sec[p.id] || "task";
+  const dots = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>';
+  // 帯:省の色・記号・番号・名前・状態・クリア条件の数
+  let h = '<div class="pb2" style="--c:' + colorOf(tag) + '"><div class="pb2-t">' + minMark(tag, "pb2-mk") +
+      '<div class="pb2-tt"><span class="pb2-l">' + esc(p.label) + "</span>" + (p.title ? '<span class="pb2-n">' + esc(p.title) + "</span>" : '<button type="button" class="pb2-n pb2-name" data-page-edit>名前を付ける</button>') + "</div>" +
+      '<button type="button" class="pb2-more" data-pb-more aria-expanded="' + (pg.pbMore === p.id) + '" aria-label="直す・その他">' + dots + "</button></div>" +
+    '<div class="pb2-r"><button type="button" class="pb2-st" data-pb-st aria-expanded="' + (pg.pbSt === p.id) + '"><i style="background:' + (ST_DOT[st] || "#ccc") + '"></i>' + esc(st) + ' <span class="ar">▾</span></button>' +
+      (allC.length ? '<span class="pb2-cd">' + allC.slice(0, 24).map(c => "<i" + (condMet(c) ? ' class="on"' : "") + "></i>").join("") + '</span><span class="pb2-cnt">' + metN + "/" + allC.length + "</span>" : '<span class="pb2-cd"></span><span class="pb2-cnt none">条件なし</span>') + "</div>" +
+    (pg.pbSt === p.id ? '<div class="pb2-menu">' + PST.map(x => '<button type="button" data-page-status="' + x + '" aria-pressed="' + (st === x) + '">' + x + "</button>").join("") + "</div>" : "") +
+    (pg.pbMore === p.id ? '<div class="pb2-menu">' + '<button type="button" data-page-edit>' + pgIc("pen") + "名前・分析・メモを直す</button>" +
+      '<button type="button" data-part-add>' + pgIc("plus") + "区分を足す</button>" +
+      '<button type="button" data-page-new="page" data-page-parent="' + p.id + '">' + pgIc("memo") + "この下にページを足す</button>" +
+      '<button type="button" data-pb-link>' + pgIc("proc") + "このページのリンクをコピー</button>" +
+      '<button type="button" class="del" data-page-del>' + tkIc("del") + "このページを消す</button></div>" : "") + "</div>";
+  // 区分の札(区分が2つ以上のとき)
+  if (multi) h += '<div class="pg2-parts">' + parts.map(pp => { const cs = pp.clear || [], d = cs.filter(condMet).length, col = PART_COLORS[pp.color % PART_COLORS.length][1];
+      return '<button type="button" data-part-tab="' + esc(pp.id) + '" style="--pc:' + col + '" aria-pressed="' + (pp === sel) + '"><i></i>' + esc(pp.name || "区分" + (parts.indexOf(pp) + 1)) + (cs.length ? "<b>" + d + "/" + cs.length + "</b>" : "") + "</button>"; }).join("") +
+    '<button type="button" class="add" data-part-add aria-label="区分を足す">＋</button></div>';
+  // 主題(この区分の)
+  const pcol = multi ? PART_COLORS[sel.color % PART_COLORS.length][1] : colorOf(tag);
+  if (multi && pg.partEdit === sel.id) h += '<div class="pg2-card"><div class="f"><label>区分の名前(任意)</label><input id="pe-name" value="' + esc(sel.name || "") + '"></div><div class="f"><label>主題</label><textarea id="pe-theme" style="min-height:3rem">' + esc(sel.theme || "") +
+      '</textarea></div><div class="f"><label>タスク内容</label><textarea id="pe-content" style="min-height:3rem">' + esc(sel.content || "") + '</textarea></div><div class="row-btns"><button type="button" class="btn sm" data-part-save="' + sel.id + '">保存</button><button type="button" class="btn ghost sm" data-part-cancel>やめる</button>' +
+      '<button type="button" class="btn ghost sm" data-part-del="' + sel.id + '" style="margin-left:auto;border-color:var(--shu);color:var(--shu)">この区分を消す</button></div></div>';
+  else h += '<div class="pg2-theme" style="--pc:' + pcol + '"><span class="ic">' + pgIc("flag", 2.2) + "</span>" +
+      (sel.theme || sel.content ? '<div class="tx">' + (sel.theme ? "<p>" + esc(sel.theme) + "</p>" : "") + (sel.content ? "<small>" + esc(sel.content) + "</small>" : "") + "</div>"
+        : '<button type="button" class="tx empty" ' + (multi ? 'data-part-edit="' + esc(sel.id) + '"' : "data-page-edit") + ">＋ 主題・タスク内容を書く</button>") +
+      '<button type="button" class="ed" ' + (multi ? 'data-part-edit="' + esc(sel.id) + '"' : "data-page-edit") + ' aria-label="主題を直す">' + pgIc("pen") + "</button></div>";
+  // 切り替え
+  const SECS = [["task", "task", "タスク"], ["an", "an", "分析"], ["shunou", "crown", "首脳"], ["memo", "memo", "メモ・手順"]];
+  h += '<div class="pg2-sec" role="tablist">' + SECS.map(([k, ic, l]) => '<button type="button" role="tab" data-pg-sec="' + k + '" aria-selected="' + (sec === k) + '">' + pgIc(ic, 2.2) + l + "</button>").join("") + "</div>";
+  if (sec === "an") h += unitAnalysisHtml(p);
+  else if (sec === "shunou") h += unitShunouHtml(p, tag, m);
+  else if (sec === "memo") h += tjsPanel(p, ts) + unitMemoHtml(p);
+  else h += unitTasksHtml(p, { st, parts, multi, sel, ts, taskRow, condRows, linkSel, arch, gateNote, allC, metN });
+  return h;
+}
+// タスクとクリア条件を1つの一覧に:条件のあるタスク → 条件だけのもの → 条件のないタスク(たたむ)
+function unitTasksHtml(p, o){
+  const { st, parts, multi, sel, ts, taskRow, condRows, linkSel, arch, gateNote, allC, metN } = o;
+  const cs = sel.clear || [], mine = multi ? ts.filter(t => (sel.taskIds || []).includes(t.def.id)) : ts;
+  const ck = met => '<span class="ck2' + (met ? " on" : "") + '">' + (met ? pgIc("check", 3.4) : "") + "</span>";
+  const also = t => !multi ? "" : parts.filter(pp => pp !== sel && (pp.taskIds || []).includes(t.def.id)).map(pp => '<span class="also" style="--pc:' + PART_COLORS[pp.color % PART_COLORS.length][1] + '">' + esc((pp.name || "区分" + (parts.indexOf(pp) + 1)).slice(0, 4)) + "</span>").join("");
+  const used = new Set(), rows = [];
+  cs.forEach(c => {
+    const t = c.type !== "manual" && mine.find(x => x.def.name === c.task);
+    if (t && !used.has(t.def.id)) { used.add(t.def.id); rows.push(taskRow(t, ck(condMet(c)), c, also(t))); return; }
+    // 条件だけ(手で確かめるもの・この区分に無いタスク・見つからないタスク)
+    const miss = c.type !== "manual" && !state.tasks.find(x => x.def.name === c.task);
+    rows.push('<div class="tr2 cd2' + (miss ? " miss" : "") + (condMet(c) ? " met" : "") + '"><div class="tr2-r">' +
+      (c.type === "manual" ? '<label class="ck2 ck2i"><input type="checkbox" data-cond-check="' + esc(c.id) + '"' + (c.done ? " checked" : "") + '><span>' + pgIc("check", 3.4) + "</span></label>" : ck(condMet(c))) +
+      '<span class="tr2-nm">' + esc(c.type === "manual" ? c.text : c.task) + "</span>" + (c.type === "manual" ? "" : condFlag(c)) + condBadge(c).replace('class="cd-b', 'class="tr2-bd cd-b') +
+      '<button type="button" class="tr2-more" data-cond-more="' + esc(c.id) + '" aria-expanded="' + (pg.condMore === c.id) + '" aria-label="操作">' + tkIc("dots") + "</button></div>" +
+      (pg.condMore === c.id ? '<div class="tr2-acts"><p class="tr2-st">' + esc(condText(c)) + " " + esc(condNow(c)) + '</p><div class="tr2-grid">' + tkAct('data-cond-del="' + esc(c.id) + '"', "unlink", "条件を外す", "del") + "</div></div>" : "") + "</div>");
+  });
+  const rest = mine.filter(t => !used.has(t.def.id));
+  const loose = multi ? ts.filter(t => !parts.some(pp => (pp.taskIds || []).includes(t.def.id))) : [];
+  const key = p.id + "|" + sel.id; pg.noCond = pg.noCond || {};
+  const dot = '<span class="ck2 none"></span>';
+  const fallIds = mine.filter(t => t.status === "要再設定").map(t => esc(t.def.id)).join(",");
+  let h = '<div class="pg2-card"><div class="pg2-h"><b>タスク</b><small>' + mine.length + "</small>" +
+      (fallIds ? '<button type="button" class="mini red" data-ul-many="rebuild:' + fallIds + '" title="要再設定のタスクを、まとめて新規に立て直す">' + tkIc("rebuild") + "要再設定 " + fallIds.split(",").length + " 立て直す</button>" +
+        '<button type="button" class="mini line" data-ul-many="archive:' + fallIds + '" title="要再設定のタスクを、まとめてアーカイブにする">アーカイブ</button>' : "") +
+      '<button type="button" class="plus" data-pg-add aria-expanded="' + (pg.addMenu === key) + '" aria-label="足す">＋</button></div>' +
+    (pg.addMenu === key ? '<div class="pg2-addm"><button type="button" data-task-new="' + (multi ? esc(sel.id) : "") + '">タスクを作る</button>' + (linkSel ? "<button type=\"button\" data-tlink-open>すでにあるタスクを結びつける</button>" : "") +
+      '<button type="button" data-cond-new="' + esc(sel.id) + '">クリア条件を足す</button></div>' : "") +
+    gateNote +
+    (allC.length && metN === allC.length && st !== "クリア" ? '<div style="margin:.2rem 0 .5rem"><button type="button" class="btn" data-page-clear>クリアにする</button></div>' : "") +
+    (pg.condForm === sel.id ? condFormHtml(p) : "") +
+    ((multi ? pg.taskForm === sel.id : pg.taskForm) ? taskFormHtml(p) : "") +
+    (pg.linkOpen ? linkSel : "") +
+    '<div class="tasks tr2-list pg2-list">' + rows.join("") +
+      (rest.length ? (cs.length ? '<button type="button" class="pg2-fold" data-nocond="' + esc(key) + '" aria-expanded="' + !!pg.noCond[key] + '">クリア条件なし ' + rest.length + (pg.noCond[key] ? " ▴" : " ▾") + "</button>" : "") +
+        (!cs.length || pg.noCond[key] ? tgRowsSho(rest, t => taskRow(t, dot, null, also(t))) : "") : "") +
+      (!rows.length && !rest.length ? '<div class="panel-e">まだありません。＋ から、タスクやクリア条件を足せます。</div>' : "") + "</div>" +
+    (loose.length ? '<button type="button" class="pg2-fold" data-nocond="' + esc(p.id + "|loose") + '" aria-expanded="' + !!pg.noCond[p.id + "|loose"] + '">区分に入っていないタスク ' + loose.length + (pg.noCond[p.id + "|loose"] ? " ▴" : " ▾") + "</button>" +
+      (pg.noCond[p.id + "|loose"] ? '<div class="tasks tr2-list pg2-list">' + tgRowsSho(loose, t => taskRow(t, dot)) + "</div>" : "") : "") +
+    (arch.length ? '<button type="button" class="tr2-arb" data-tarch aria-expanded="' + !!pg.tarchOpen + '">' + tkIc("box") + "アーカイブ " + arch.length + "件</button>" +
+      (pg.tarchOpen ? '<div class="tr2-arl">' + arch.map(t => '<div class="tr2-ar"><span>' + tentaiNameHtml(t.def.name) + '</span><button type="button" class="linkbtn" data-ul-one="revive:' + esc(t.def.id) + '">元に戻す</button></div>').join("") + "</div>" : "") : "") +
+    "</div>";
+  return h;
+}
+// 分析:超分解は順番の札、設備投資は道具の札、モチベは言葉。押すと直す
+function unitAnalysisHtml(p){
+  const a = p.analysis || {}, col = colorOf(rootTag(p));
+  const card = (k, ic, l, q, body) => '<div class="pg2-card an2" style="--c:' + col + '"><div class="an2-h"><i>' + pgIc(ic) + "</i><b>" + l + '</b><button type="button" class="ed" data-an-edit="' + k + '" aria-label="' + l + 'を直す">' + pgIc("pen") + "</button></div>" +
+    (a[k] ? body(a[k]) : '<button type="button" class="an2-e" data-an-edit="' + k + '">＋ ' + q + "</button>") + "</div>";
+  const split = (v, re) => String(v).split(re).map(x => x.trim()).filter(Boolean);
+  return card("breakdown", "an", "超分解", "いちばん小さな動作まで分けると?", v => '<div class="an2-steps">' + split(v, /\n|、|→|＞|>/).map(x => "<span>" + esc(x) + "</span>").join("<em>›</em>") + "</div>") +
+    card("invest", "inv", "設備投資", "続けるために整える道具・環境は?", v => '<div class="an2-tools">' + split(v, /[,，、\/／\n]/).map(x => "<span>" + pgIc("inv") + esc(x) + "</span>").join("") + "</div>") +
+    card("motive", "mot", "モチベ", "やる理由・気持ちの支えは?", v => '<p class="an2-q">' + esc(v) + "</p>");
+}
+// 首脳:このページから首脳に頼むことと、この省のまだの作戦指令。首脳そのものは省の「首脳」で書く
+function unitShunouHtml(p, tag, m){
+  const a = p.analysis || {}, col = colorOf(tag), os = openOrders(tag).sort((x, y) => String(y.entry.start).localeCompare(String(x.entry.start)));
+  return '<div class="pg2-card an2" style="--c:' + col + '"><div class="an2-h"><i>' + rvIc("crown") + '</i><b>首脳に頼むこと</b><button type="button" class="ed" data-an-edit="support" aria-label="直す">' + pgIc("pen") + "</button></div>" +
+      (a.support ? '<p class="an2-q">' + esc(a.support) + "</p>" : '<button type="button" class="an2-e" data-an-edit="support">＋ 首脳(作戦会議)で手伝うことは?</button>') +
+      '<div class="sh2-sub">' + rvIc("flag") + esc(m ? m.name : "") + "のまだの作戦指令</div>" +
+      (os.length ? os.slice(0, 6).map(x => '<div class="sh2-o"><span class="ck2"></span><span class="t">' + esc(x.order.text) + (x.order.note ? "<small>" + esc(x.order.note) + "</small>" : "") + "</span><small>" + esc(periodLabel(x.entry.period, x.entry.start)) + "</small></div>").join("") +
+          (os.length > 6 ? '<div class="sh2-more">ほか ' + (os.length - 6) + "</div>" : "") : '<div class="sh2-none">ありません</div>') +
+      '<button type="button" class="sh2-go" data-go-shunou>' + esc(m ? m.name : "省") + "の首脳を開く ›" + (shunouDue(tag).length ? '<i class="due"></i>' : "") + "</button></div>";
+}
+// メモ:いちばん上の見出しごとの目次にして、押した見出しだけ開く。中身のない見出しは1行にまとめる
+function unitMemoHtml(p){
+  const body = String(p.body || ""), lines = body.split("\n"), col = colorOf(rootTag(p));
+  const head = '<div class="an2-h"><i>' + pgIc("memo") + "</i><b>メモ</b>";
+  if (!body.trim()) return '<div class="pg2-card an2" style="--c:' + col + '">' + head + '<button type="button" class="ed" data-page-edit aria-label="メモを書く">' + pgIc("pen") + '</button></div><button type="button" class="an2-e" data-page-edit>＋ メモを書く</button></div>';
+  const lv = lines.map(l => { const mm = /^(#{1,3}) \S/.exec(l); return mm ? mm[1].length : 0; }), top = Math.min(9, ...lv.filter(Boolean));
+  if (top === 9) return '<div class="pg2-card an2" style="--c:' + col + '">' + head + '<button type="button" class="ed" data-page-edit aria-label="メモを直す">' + pgIc("pen") + '</button></div><div class="pbody">' + renderPageBody(p) + "</div></div>";
+  const secs = [], firstH = lv.findIndex(x => x === top);
+  if (firstH > 0 && lines.slice(0, firstH).some(l => l.trim())) secs.push({ title: "", from: 0, to: firstH });
+  lv.forEach((x, i) => { if (x === top) secs.push({ title: lines[i].replace(/^#{1,3}\s*/, ""), from: i + 1, to: lines.length }); });
+  for (let i = 0; i < secs.length - 1; i++) if (secs[i].title || i === 0) secs[i].to = secs[i + 1].from - (secs[i + 1].title ? 1 : 0);
+  const full = x => lines.slice(x.from, x.to).some(l => l.trim() && !/^#{1,3}\s/.test(l));
+  pg.memoOpen = pg.memoOpen || {};
+  const filled = secs.filter(full), empty = secs.filter(x => !full(x) && x.title);
+  return '<div class="pg2-card an2 mm2" style="--c:' + col + '">' + head + "<small>見出し " + secs.filter(x => x.title).length + '</small><button type="button" class="ed" data-page-edit aria-label="メモを直す">' + pgIc("pen") + "</button></div>" +
+    filled.map(x => { const k = p.id + "|" + x.from, open = !!pg.memoOpen[k];
+      return '<button type="button" class="mm2-h" data-memo-sec="' + esc(k) + '" aria-expanded="' + open + '"><i></i>' + esc(x.title || "はじめ") + '<span class="ar">' + (open ? "▴" : "▾") + "</span></button>" +
+        (open ? '<div class="mm2-b pbody">' + renderPageBody(p, x.from, x.to) + "</div>" : ""); }).join("") +
+    (empty.length ? '<button type="button" class="mm2-h e" data-page-edit><i></i>まだ書いていない見出し ' + empty.length + '<small>' + esc(empty.map(x => x.title).slice(0, 4).join("・") + (empty.length > 4 ? "…" : "")) + '</small><span class="ar">›</span></button>' : "") + "</div>";
 }
 // クリア条件をまとめて足す画面:種類で欄を切り替える。タスクはチェックで複数選べ、手で確かめるものは1行に1つ
 function condFormHtml(p){
@@ -4755,6 +5012,22 @@ function bindPages(){
   box.addEventListener("click", async e => {
     const q = sx => e.target.closest(sx); let b;
     if ((b = q("[data-goto-page]"))) { e.preventDefault(); openPage(b.dataset.gotoPage); return; }
+    if (pg.open) {
+      const pid = pg.open;
+      if (q("[data-pb-more]")) { pg.pbMore = pg.pbMore === pid ? null : pid; pg.pbSt = null; renderDetail(); return; }
+      if (q("[data-pb-st]")) { pg.pbSt = pg.pbSt === pid ? null : pid; pg.pbMore = null; renderDetail(); return; }
+      if (q("[data-page-status]") || q("[data-page-edit]") || q("[data-part-add]") || q("[data-page-new]")) { pg.pbSt = null; pg.pbMore = null; }
+      if (q("[data-pb-link]")) { pg.pbMore = null; const ok = await copyText(pageUrl(pid)); renderDetail(); msg(ok ? "このページのリンクをコピーしました" : "コピーできませんでした"); return; }
+      if ((b = q("[data-part-tab]"))) { pg.partSel = pg.partSel || {}; pg.partSel[pid] = b.dataset.partTab; pg.partEdit = null; pg.addMenu = null; renderDetail(); return; }
+      if ((b = q("[data-pg-sec]"))) { pg.sec = pg.sec || {}; pg.sec[pid] = b.dataset.pgSec; renderDetail(); return; }
+      if (q("[data-pg-add]")) { const pu = pageById(pid); if (!pu) return; const ps = partsOf(pu), sl = ps.find(z => z.id === pg.partEdit) || ps.find(z => z.id === (pg.partSel || {})[pid]) || ps[0], k = pid + "|" + sl.id;
+        pg.addMenu = pg.addMenu === k ? null : k; renderDetail(); return; }
+      if (q("[data-task-new]") || q("[data-cond-new]") || q("[data-tlink-open]")) pg.addMenu = null;
+      if ((b = q("[data-nocond]"))) { pg.noCond = pg.noCond || {}; pg.noCond[b.dataset.nocond] = !pg.noCond[b.dataset.nocond]; renderDetail(); return; }
+      if ((b = q("[data-memo-sec]"))) { pg.memoOpen = pg.memoOpen || {}; pg.memoOpen[b.dataset.memoSec] = !pg.memoOpen[b.dataset.memoSec]; renderDetail(); return; }
+      if (q("[data-go-shunou]")) { pg.open = null; pg.edit = false; state.mtab = "首脳"; try { localStorage.setItem("sho-mtab", "首脳"); } catch (err) {}
+        history.replaceState && history.replaceState(null, "", location.pathname); renderDetail(); const d0 = document.getElementById("detail"); if (d0 && d0.scrollIntoView) d0.scrollIntoView({ block: "start" }); return; }
+    }
     if ((b = q("[data-cond-more]"))) { pg.condMore = pg.condMore === b.dataset.condMore ? null : b.dataset.condMore; renderDetail(); return; }
     if ((b = q("[data-pile]"))) { pg.pileOpen = pg.pileOpen || {}; pg.pileOpen[b.dataset.pile] = !pg.pileOpen[b.dataset.pile]; renderDetail(); return; }
     if ((b = q("[data-tmore]"))) { pg.tmore = pg.tmore === b.dataset.tmore ? null : b.dataset.tmore; renderDetail(); return; }
@@ -5181,13 +5454,13 @@ function fromHash(){ const m = /^#page=(.+)$/.exec(location.hash || ""); if (m &
   if (history.replaceState) history.replaceState(null, "", location.pathname); window.scrollTo && window.scrollTo(0, 0); }
 
 /* ───── 保存 ───── */
-async function commitReview(month, mutate){
+async function commitReview(month, mutate, quiet){
   const path = P.reviews + "/" + month + ".json";
   const before = JSON.stringify(state.reviews[month] || {});
   mutate();
   const bo = JSON.parse(before), af = state.reviews[month] || {};
   Object.keys(af).forEach(k => { if (JSON.stringify(af[k]) !== JSON.stringify(bo[k]) && af[k] && af[k].tag) logPlan([af[k].tag], "首脳を書いた", k, ""); });
-  render();
+  if (!quiet) render();
   for (let i = 0; i < 3; i++) {
     try {
       state.reviewShas[month] = await writeJson(path, state.reviews[month] || {}, state.reviewShas[month] || null);
@@ -5197,7 +5470,7 @@ async function commitReview(month, mutate){
       if ((e.status === 409 || e.status === 422) && i < 2) {
         const fresh = await readJson(path);
         state.reviews[month] = fresh.data || {}; state.reviewShas[month] = fresh.sha;
-        mutate(); render(); continue;
+        mutate(); if (!quiet) render(); continue;
       }
       const s = document.getElementById("rv-status"); if (s) { s.textContent = e.message || "保存できませんでした"; s.classList.add("err"); }
       return false;
@@ -5304,6 +5577,19 @@ function bind(){
     });
   };
   document.getElementById("detail").addEventListener("change", onCheck);
+  // 作戦会議と指令の概要は、欄を離れたら自動で保存する(画面は描き直さない)
+  document.getElementById("detail").addEventListener("change", async e => {
+    const st = t => { const s0 = document.getElementById("rv-status"); if (s0) { s0.textContent = t; s0.classList.remove("err"); } };
+    const ta = e.target.closest("[data-rv-c]");
+    if (ta) { const m = currentMinistry(); if (!m) return; const kind = state.period, start = periodStart(kind, taskDay()), month = start.slice(0, 7), key = rkey(m.tag, kind, start);
+      if (await commitReview(month, () => { const en = entryFor(month, key, m.tag, kind, start); en.c = ta.value; en.updatedAt = new Date().toISOString(); }, true)) st("保存しました"); return; }
+    const on = e.target.closest("[data-onote]");
+    if (on) { const { month, key } = on.dataset, id = on.dataset.onote;
+      if (await commitReview(month, () => { const en = (state.reviews[month] || {})[key]; const o = en && (en.orders || []).find(x => x.id === id); if (o) { o.note = on.value.trim(); en.updatedAt = new Date().toISOString(); } }, true)) st("保存しました"); }
+  });
+  document.getElementById("detail").addEventListener("keydown", e => {
+    if (e.target.id === "rv-new" && e.key === "Enter" && !e.isComposing) { e.preventDefault(); const b = document.querySelector("#review [data-add]"); if (b) b.click(); }
+  });
   document.getElementById("orders").addEventListener("change", async e => {
     const c = e.target.closest("[data-cc-check]");
     if (!c) return onCheck(e);
@@ -5346,7 +5632,16 @@ function bind(){
       return;
     }
     const pb = e.target.closest("[data-period]");
-    if (pb) { state.period = pb.dataset.period; renderDetail(); document.getElementById("review").scrollIntoView({ block: "nearest" }); return; }
+    if (pb) { state.period = pb.dataset.period; state.rvNote = null; renderDetail(); return; }
+    if (e.target.closest("[data-rv-prev]")) { state.rvPrev = !state.rvPrev; renderDetail(); return; }
+    if (e.target.closest("[data-rv-hist]")) { state.rvHist = !state.rvHist; renderDetail(); return; }
+    const nt = e.target.closest("[data-onote-tog]");
+    if (nt) { state.rvNote = state.rvNote === nt.dataset.onoteTog ? null : nt.dataset.onoteTog; renderDetail();
+      const ta = document.querySelector('[data-onote="' + (window.CSS && CSS.escape ? CSS.escape(nt.dataset.onoteTog) : nt.dataset.onoteTog) + '"]'); if (ta) ta.focus(); return; }
+    const cue = e.target.closest("[data-rv-cue]");
+    if (cue) { const ta = document.getElementById("rv-c"); if (!ta) return;
+      const at = ta.selectionStart != null ? ta.selectionStart : ta.value.length, head = ta.value.slice(0, at), ins = (head && !head.endsWith("\n") ? "\n" : "") + "【" + cue.dataset.rvCue + "】\n";
+      ta.value = head + ins + ta.value.slice(at); ta.focus(); const pos = (head + ins).length; try { ta.setSelectionRange(pos, pos); } catch (err) {} return; }
     const m = currentMinistry(); if (!m) return;
     const kind = state.period, start = periodStart(kind, taskDay()), month = start.slice(0, 7), key = rkey(m.tag, kind, start);
     if (e.target.closest("[data-add]")) {
