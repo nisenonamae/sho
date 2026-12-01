@@ -1346,6 +1346,33 @@ body.hy-full .hy-legacy{display:none}
 .pw2-g>div{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:.35rem .5rem;display:flex;flex-direction:column;gap:.15rem}
 .pw2-g b{font-size:1rem;font-variant-numeric:tabular-nums}
 .pw2-f{margin:.5rem 0 0;font-size:.68rem;color:#9A9184}
+/* 領土・支配の中身(この省について) */
+.ld-bar{display:flex;height:16px;border-radius:5px;overflow:hidden;background:#EFEAE0;margin:.2rem 0}
+.ld-bar i{display:block;height:100%;min-width:0}
+.ld-bar .held{background:var(--mc)}
+.ld-bar .lost{background:repeating-linear-gradient(135deg,#E3DCCD 0 3px,#F3EFE6 3px 6px)}
+.ld-bar .wave{background:var(--mc);filter:brightness(.7)}
+.ld-bar .prog{background-color:var(--mc);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.75) 0 3px,transparent 3px 6px)}
+.ld-bar i+i{border-left:2px solid #fff}
+.ld-leg{display:flex;flex-wrap:wrap;gap:.15rem .7rem;font-size:.68rem;color:var(--sub);margin:.15rem 0 .2rem}.ld-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.25rem;vertical-align:-1px}
+.ld-why{font-size:.78rem;line-height:1.6;background:var(--sheet);border-radius:10px;padding:.4rem .55rem;margin:.4rem 0 .2rem}
+.ld-why .ng{color:var(--shu);font-weight:700}.ld-why .ok{color:#3D7A55;font-weight:700}
+.ld-sec{display:flex;justify-content:space-between;font-size:.72rem;color:var(--sub);font-weight:700;margin:.6rem 0 .15rem}.ld-sec b{color:var(--ink)}
+.ld-row{display:grid;grid-template-columns:1.25rem 1fr auto;gap:.4rem;align-items:center;font-size:.8rem;padding:.15rem 0}
+.ld-st{width:1.15rem;height:1.15rem;border-radius:50%;display:grid;place-items:center;font-size:.66rem;color:#fff;font-weight:700}
+.ld-st.ok{background:#3D7A55}.ld-st.ng{background:var(--shu)}.ld-st.new{border:1.5px dashed var(--mc);color:var(--mc)}.ld-st.stg{background:var(--mc)}.ld-st.rest{background:#B9B1A4}
+.ld-row .r{font-size:.72rem;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}.ld-row .r b{color:var(--ink)}.ld-row .r.ng{color:var(--shu)}
+.ld-dots{display:inline-flex;gap:3px;vertical-align:middle;margin:0 .2rem}.ld-dots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--mc)}.ld-dots i.f{background:var(--mc)}
+.dm-ax{position:relative;height:26px;margin:1rem 0 .05rem}
+.dm-ax .ln{position:absolute;left:0;right:0;top:12px;height:2px;background:#ECE7DE}
+.dm-ax .dt{position:absolute;top:7px;width:11px;height:11px;border-radius:50%;background:#3D7A55;border:2px solid #fff;transform:translateX(-5px)}
+.dm-ax .av{position:absolute;top:0;width:2px;height:26px;background:var(--ink)}.dm-ax .avl{position:absolute;top:-14px;font-size:.64rem;font-weight:700;transform:translateX(-50%);white-space:nowrap}
+.dm-tk{position:relative;height:1.1em;font-size:.6rem;color:var(--sub)}.dm-tk span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.pw-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.3rem;align-items:center;text-align:center}
+.pw-flow div{background:var(--sheet);border-radius:10px;padding:.3rem .2rem;font-size:.68rem;color:var(--sub)}.pw-flow div b{display:block;font-size:.98rem;color:var(--ink);font-variant-numeric:tabular-nums}.pw-flow span{color:var(--sub);font-weight:700}
+.ld-fold>summary{list-style:none;cursor:pointer}.ld-fold>summary::-webkit-details-marker{display:none}
+.pw-eq{font-size:.76rem;color:var(--sub);text-align:center;margin:.35rem 0 0}.pw-eq b{color:var(--ink)}
+
 /* 国の計算の帯(国力 = 国の領土 × 国の支配 ÷ 100) */
 .nat{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:.5rem .65rem .55rem;margin:0 0 .7rem}
 .nat-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1rem .4rem;font-variant-numeric:tabular-nums}
@@ -1531,7 +1558,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-01 r165";
+const APP_VERSION = "2026-12-01 r166";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -1753,6 +1780,51 @@ function natTopHtml(){
     (b.lt > 0 ? "" : '<p class="nat-e">まだ土地がありません。STAGEのクリア条件を進めると、領土の帯に省の色で積もります(クリア中は斜線)。</p>') + "</div>";
 }
 // 省のタイルの細い線:国の領土のうち、この省の分(クリア中は斜線)
+/* この省の領土・支配・国力への入り方。数の横に「なぜその数か」と「どうすれば戻るか」を一文で出す */
+function natMinHtml(m){
+  const N = natOf(), x = N && N.ministries[m.tag], d = x && x.detail; if (!d) return "";
+  const f1 = v => (Math.round((+v || 0) * 10) / 10).toString(), pc = v => Math.round((+v || 0) * 100) + "%";
+  const stTot = d.stage_total + d.stage_keep, taken = stTot + d.wave_land + d.wave_prog, lost = d.stage_total - d.stage_held + d.stage_keep;
+  const lostAmt = Math.max(0, d.stage_total * (1 - d.h)), held = d.stage_held + d.wave_land, land = held + d.wave_prog;
+  const W = v => taken > 0 ? (v / taken * 100).toFixed(2) : 0;
+  const bar = '<div class="ld-bar">' + (d.stage_held > 0 ? '<i class="held" style="width:' + W(d.stage_held) + '%"></i>' : "") + (lostAmt > 0 ? '<i class="lost" style="width:' + W(lostAmt) + '%"></i>' : "") +
+    (d.wave_land > 0 ? '<i class="wave" style="width:' + W(d.wave_land) + '%"></i>' : "") + (d.wave_prog > 0 ? '<i class="prog" style="width:' + W(d.wave_prog) + '%"></i>' : "") + "</div>";
+  const leg = '<div class="ld-leg">' + (d.stage_held > 0 ? '<span><i style="background:var(--mc)"></i>拡大で取って守れている</span>' : "") + (lostAmt > 0 ? '<span><i style="background:repeating-linear-gradient(135deg,#E3DCCD 0 3px,#F3EFE6 3px 6px)"></i>守れていない</span>' : "") +
+    (d.wave_land > 0 ? '<span><i style="background:var(--mc);filter:brightness(.7)"></i>維持の土地</span>' : "") + (d.wave_prog > 0 ? '<span><i style="background-color:var(--mc);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.75) 0 3px,transparent 3px 6px)"></i>立ち上げ中</span>' : "") + "</div>";
+  const fallen = d.waves.filter(w => w.status === "要再設定"), newbies = d.waves.filter(w => w.status === "新規"), alive = d.waves.filter(w => !["要再設定", "新規", "休止中", "達成済み", "アーカイブ", "実験終了"].includes(w.status));
+  const why = [];
+  if (d.stage_total > 0) {
+    why.push("拡大で <b>" + f1(d.stage_total) + "</b> 取ったうち、<b>" + f1(d.stage_total * d.h) + "</b> を守れています。");
+    if (!d.waves.length || (!alive.length && !fallen.length && !newbies.length)) why.push('<span class="ng">この省には維持(WAVE)のタスクが無いので、取った土地を守れません。</span>維持のタスクを作ると守れます。');
+    else if (d.h < 0.999) why.push((fallen.length ? '<span class="ng">' + fallen.slice(0, 2).map(w => "「" + esc(w.name) + "」").join("") + (fallen.length > 2 ? "など " + fallen.length + "つ" : "") + "が要再設定に落ちた</span>ので、" : "維持のタスクがまだ立ち上げ中なので、") +
+      "維持が <b>" + pc(d.h) + "</b> しか効いていません。" + (fallen.length ? "<b>立て直して進行中に戻すと、" + f1(lostAmt) + " が戻ります。</b>" : "<b>立ち上げると守れる分が増えます。</b>"));
+    else why.push('<span class="ok">維持がすべて効いています。</span>');
+  }
+  if (d.stage_keep > 0) why.push("作って残るSTAGEの <b>" + f1(d.stage_keep) + "</b> は、維持しなくてもそのまま数えます。");
+  if (d.waves.length) why.push("維持のタスクは、立ち上げるたびに土地が増えます" + (newbies.length ? "(" + newbies.slice(0, 2).map(w => "「" + esc(w.name) + "」はあと" + Math.max(1, 3 - (w.done || 0)) + "回で確定").join("、") + ")" : "") + "。落ちたタスクの土地は消えます。");
+  if (!taken) why.push("まだ土地がありません。拡大(STAGE)のタスクをやるか、維持(WAVE)のタスクを立ち上げると増えます。");
+  const md = s => s ? s.slice(5).replace("-", "/") : "";
+  const stL = d.stages.filter(t => t.land > 0), stRest = d.stages.length - Math.min(5, stL.length);
+  const stg = d.stages.length ? '<div class="ld-sec"><span>拡大(STAGE)</span><b>やるたびに土地が増える</b></div>' + stL.slice(0, 5).map(t => { const r = (t.recent || [])[t.recent.length - 1];
+      return '<div class="ld-row"><span class="ld-st stg">＋</span><span>' + esc(t.name || "") + (t.keep ? '<small style="color:var(--sub)"> 作って残る</small>' : "") + '</span><span class="r">' + (r ? md(r.date) + " <b>+" + f1(r.gain) + "</b>" + (r.qty != null ? "(量" + Math.round(r.qty) + "・質" + Math.round(r.qual) + ")" : "") + "・" : "") + "計 " + f1(t.land) + "</span></div>"; }).join("") + (stRest > 0 ? '<div class="ld-row"><span></span><span style="color:var(--sub);font-size:.74rem">ほか ' + stRest + "つ(まだやっていない・少ないもの)</span><span></span></div>" : "") : "";
+  const stIc = st => st === "要再設定" ? '<span class="ld-st ng">✕</span>' : st === "新規" ? '<span class="ld-st new">・</span>' : ["休止中", "達成済み", "アーカイブ", "実験終了"].includes(st) ? '<span class="ld-st rest">‖</span>' : '<span class="ld-st ok">✓</span>';
+  const wRow = w => '<div class="ld-row">' + stIc(w.status) + "<span>" + esc(w.name || "") + "</span>" +
+      (w.status === "要再設定" ? '<span class="r ng">要再設定 → 土地を失った</span>' : w.status === "新規" ? '<span class="r">立ち上げ中<span class="ld-dots">' + [0, 1, 2].map(i => '<i class="' + (i < (w.done || 0) ? "f" : "") + '"></i>').join("") + "</span>あと" + Math.max(1, 3 - (w.done || 0)) + "回</span>" : '<span class="r">' + esc(w.status) + "</span>") + "</div>";
+  const wav = d.waves.length ? '<div class="ld-sec"><span>維持(WAVE)</span><b>維持の効き ' + pc(d.h) + "</b></div>" + d.waves.filter(w => !["要再設定", "アーカイブ", "実験終了"].includes(w.status)).map(wRow).join("") +
+    (fallen.length ? '<details class="ld-fold"><summary class="ld-row"><span class="ld-st ng">✕</span><span>要再設定 ' + fallen.length + 'つ</span><span class="r ng">土地を失った ▾</span></summary>' + fallen.map(wRow).join("") + "</details>" : "") : "";
+  const landCard = '<div class="ld-card"><div class="pw2-r"><span class="pw2-l">この省の領土</span><div class="pw2-v"><b>' + f1(land) + "</b>" + (taken > land + 0.05 ? "<small>/ 取った土地 " + f1(taken) + "</small>" : "") + "</div></div>" + bar + leg + '<div class="ld-why">' + why.join("") + "</div>" + stg + wav + "</div>";
+  // 支配:治めているタスクの定着度を 0〜100 の線に。1つの世代で 20 まで
+  const sc = d.scores || [], cap = x.cap || 100, avg = cap ? x.dominance * 100 / cap : 0;
+  const domCard = '<div class="pw2-r" style="margin-top:.8rem"><span class="pw2-l">この省の支配</span><div class="pw2-v"><b>' + f1(x.dominance) + "</b><small>/ 上限 " + f1(cap) + "</small></div></div>" +
+    (sc.length ? '<div class="dm-ax"><span class="ln"></span>' + sc.map(t => '<span class="dt" title="' + esc(t.name || "") + " " + f1(t.score) + '" style="left:' + Math.min(100, t.score) + '%"></span>').join("") + '<span class="av" style="left:' + Math.min(100, avg) + '%"></span><span class="avl" style="left:' + Math.min(100, avg) + '%">平均</span></div>' +
+      '<div class="dm-tk">' + [0, 20, 40, 60, 80, 100].map(v => '<span style="left:' + v + '%;' + (v === 0 ? "transform:none" : v === 100 ? "transform:translateX(-100%)" : "") + '">' + (v === 0 ? "0" : v === 100 ? "100" : "世代" + v / 20) + "</span>").join("") + "</div>" : "") +
+    '<div class="ld-why">' + (sc.length ? "治めているタスク <b>" + sc.length + "つ</b> の定着度の平均です。立ち上げ中・落ちたタスクは入りません。1つの世代の中では 20 まで、<span class=\"ok\">世代を上げると次の段へ進みます。</span>"
+      : "治めているタスク(進行中より上の維持のタスク)がまだありません。維持のタスクを3回やって進行中にすると、支配が出ます。") + "</div>";
+  const tot = N.power || 0;
+  const flow = '<div class="pw2-r" style="margin-top:.8rem"><span class="pw2-l">国力への入り方</span></div><div class="pw-flow"><div>この省の領土<b>' + f1(land) + '</b></div><span>×</span><div>重要度<b>' + f1(x.weight) + '</b></div><span>×</span><div>国の支配<b>' + f1(N.dominance) + "</b></div></div>" +
+    '<p class="pw-eq">÷ 100 = <b>' + f1(x.power) + "</b>" + (tot > 0 ? "(国力の " + Math.round(x.power / tot * 100) + "%)" : "") + "。国の支配は、全部の省の治めているタスクの平均" + (N.date ? "(" + esc(String(N.date).slice(5).replace("-", "/")) + "の毎朝の計算)" : "") + "。</p>";
+  return landCard + domCard + flow;
+}
 function natShareHtml(tag){
   const N = natOf(); if (!N) return "";
   const { lt } = natParts(N), x = N.ministries[tag] || {};
@@ -2988,7 +3060,7 @@ function renderDetail(){
   // 国力の数字:支配(0〜100、20ずつの段)・領土・重要度・国力。毎朝の計算の値
   const pw = powerOf(m.tag), num = (v, d) => v == null || v === "" ? "—" : (Number(v) || 0).toFixed(d);
   const dv = pw ? Math.max(0, Math.min(100, Number(pw.dominance) || 0)) : 0, dstep = Math.min(5, Math.floor(dv / 20) + 1);
-  const powBody = pw ? '<div class="pw2">' +
+  const powBody = natOf() && natOf().ministries[m.tag] && natOf().ministries[m.tag].detail ? '<div class="pw2" style="--mc:' + colorOf(m.tag) + '">' + natMinHtml(m) + "</div>" : pw ? '<div class="pw2">' +
       '<div class="pw2-r"><span class="pw2-l">この省の支配</span><div class="pw2-v"><b>' + num(pw.dominance, 3) + '</b><small>/ 100</small></div>' + domBarHtml(dv).replace('class="dbar dseg"', 'class="dbar dseg big"') +
         '<small class="pw2-n">' + (dv >= 100 ? "5段目まで満タン" : dstep + "段目(" + ((dstep - 1) * 20) + "〜" + (dstep * 20) + ")。1段は世代1つ分の上限") + "</small></div>" +
       '<div class="pw2-g"><div><span class="pw2-l">この省の領土</span><b>' + num(pw.territory, 3) + "</b>" + plotsHtml(pw.territory || 0, true) + "</div>" +
@@ -5017,6 +5089,7 @@ function unitViewHtml(p, o){
       '<button type="button" data-part-add>' + pgIc("plus") + "区分を足す</button>" +
       '<button type="button" data-page-new="page" data-page-parent="' + p.id + '">' + pgIc("memo") + "この下にページを足す</button>" +
       '<button type="button" data-pb-link>' + pgIc("proc") + "このページのリンクをコピー</button>" +
+      (String(p.label || "").replace(/\s/g, "").toUpperCase().startsWith("STAGE") ? '<button type="button" data-pb-keep>' + pgIc("task") + (p.keep ? "「作って残る」をやめる" : "作って残るSTAGEにする(維持しなくても土地が残る)") + "</button>" : "") +
       '<button type="button" class="del" data-page-del>' + tkIc("del") + "このページを消す</button></div>" : "") + "</div>";
   // 区分の札(区分が2つ以上のとき)
   if (multi) h += '<div class="pg2-parts">' + parts.map(pp => { const cs = pp.clear || [], d = cs.filter(condMet).length, col = PART_COLORS[pp.color % PART_COLORS.length][1];
@@ -5276,6 +5349,7 @@ function bindPages(){
       if (q("[data-pb-more]")) { pg.pbMore = pg.pbMore === pid ? null : pid; pg.pbSt = null; renderDetail(); return; }
       if (q("[data-pb-st]")) { pg.pbSt = pg.pbSt === pid ? null : pid; pg.pbMore = null; renderDetail(); return; }
       if (q("[data-page-status]") || q("[data-page-edit]") || q("[data-part-add]") || q("[data-page-new]")) { pg.pbSt = null; pg.pbMore = null; }
+      if (q("[data-pb-keep]")) { pg.pbMore = null; const on = !pageById(pid).keep; await savePages(doc => { const x = doc.pages.find(y => y.id === pid); if (x) { if (on) x.keep = true; else delete x.keep; } }); renderDetail(); msg(on ? "作って残るSTAGEにしました。明日の朝の計算から、維持しなくても土地が残ります" : "作って残るをやめました"); return; }
       if (q("[data-pb-link]")) { pg.pbMore = null; const ok = await copyText(pageUrl(pid)); renderDetail(); msg(ok ? "このページのリンクをコピーしました" : "コピーできませんでした"); return; }
       if ((b = q("[data-part-tab]"))) { pg.partSel = pg.partSel || {}; pg.partSel[pid] = b.dataset.partTab; pg.partEdit = null; pg.addMenu = null; renderDetail(); return; }
       if ((b = q("[data-pg-sec]"))) { pg.sec = pg.sec || {}; pg.sec[pid] = b.dataset.pgSec; renderDetail(); return; }
