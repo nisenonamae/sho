@@ -1401,6 +1401,12 @@ body.hy-full .hy-legacy{display:none}
 .mmark.xs{width:1.15rem;height:1.15rem;border-radius:4px}.mmark.xs svg{width:74%;height:74%}.mmark.xs b{font-size:.6rem}
 .mmark.xxs{width:.9rem;height:.9rem;border-radius:3px}.mmark.xxs svg{width:76%;height:76%}.mmark.xxs b{font-size:.5rem}
 .tv-bar{display:flex;align-items:center;gap:.35rem;margin:0 0 .5rem}
+.bg{display:flex;flex-direction:column;gap:.65rem;margin-top:.5rem}
+.bg-card{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:.6rem .75rem .65rem}
+.bg-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .5rem;margin-bottom:.3rem}.bg-h b{font-size:.9rem;font-weight:800}.bg-h small{font-size:.7rem;color:var(--sub)}
+.bg-svg{display:block;width:100%;height:auto}
+.bg-note{font-size:.74rem;color:var(--sub);margin-top:.3rem;line-height:1.5}.bg-note b{color:var(--ink)}
+.bg-leg{display:flex;flex-wrap:wrap;gap:.15rem .7rem;font-size:.68rem;color:var(--sub);margin-top:.25rem}.bg-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:.25rem;vertical-align:-1px}
 .tv-sw{display:flex;background:#EDE8DE;border-radius:999px;padding:3px;gap:2px;flex:1;min-width:0}
 .tv-sw button{flex:1;display:flex;align-items:center;justify-content:center;gap:.2rem;border:none;background:none;border-radius:999px;height:1.85rem;color:var(--sub);font:inherit;font-size:.72rem;padding:0;cursor:pointer;min-width:0}
 .tv-sw button svg{width:16px;height:16px;flex:0 0 auto}
@@ -1566,7 +1572,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-01 r167";
+const APP_VERSION = "2026-12-02 r168";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -1930,15 +1936,145 @@ function evalRate(tag, from, to){
   state.tasks.filter(t => (t.def.ministries || []).includes(tag)).forEach(t => (t.days || []).forEach(r => { if (r.date >= from && r.date <= to) { n++; if (E.DONE.has(r.check)) ok++; } }));
   return n ? ok / n : null;
 }
-const TV_IC = { list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/>',
+const TV_IC = { big: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/>',
   line: '<path d="M3 17l5-6 4 3 5-7 4 4"/>', ud: '<path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/>', map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>', rec: '<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/>' };
-const TV = [["list", "一覧"], ["line", "折れ線"], ["ud", "上がり幅"], ["map", "地図"], ["rec", "記録"]];
+const TV = [["big", "大局"], ["list", "一覧"], ["line", "折れ線"], ["ud", "上がり幅"], ["map", "地図"], ["rec", "記録"]];
 const TPER3 = ["1週間", "1か月", "3か月"];
 // その日の、ある省の時勢(熱量。焦燥+純粋+安心)
 function tideNet(tag, day){ let v = 0; for (const e of tide.doc.entries) { if (e.deleted || e.type === "cancel") continue; const sh = shareOf(e, tag); if (sh) v += net(tideAt(e, day)) * sh; } return v; }
 const tideSeries = (tag, n) => { const t0 = taskDay(), out = []; for (let i = n - 1; i >= 0; i--) out.push(tideNet(tag, addDays(t0, -i))); return out; };
 const tvIc = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TV_IC[k] + "</svg>";
 const sgn1 = x => (x > 0 ? "+" : "") + x.toFixed(1);
+/* r168 時勢の大局:国全体がどこから来て、どこへ向かっているか */
+function bigHist(){   // 日付 → {省: 重要度}
+  const out = {}; ((state.stats && state.stats.ministry_history) || []).forEach(x => { if (x.weight == null) return; (out[x.date] = out[x.date] || {})[x.tag] = +x.weight; });
+  const dates = Object.keys(out).sort(); return { dates, at: out };
+}
+const bgSvg = (W, H) => '<svg class="bg-svg" viewBox="0 0 ' + W + " " + H + '">';
+const bgGlyph = (tag, x, y, sz) => { const g = MIN_GLYPH[tag] || ""; return '<g transform="translate(' + x.toFixed(1) + "," + y.toFixed(1) + ')"><rect width="' + sz + '" height="' + sz + '" rx="' + (sz * 0.28).toFixed(1) + '" fill="' + colorOf(tag) + '"/><svg x="' + (sz * 0.19).toFixed(1) + '" y="' + (sz * 0.19).toFixed(1) + '" width="' + (sz * 0.62).toFixed(1) + '" height="' + (sz * 0.62).toFixed(1) + '" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + g + "</svg></g>"; };
+const bgCard = (t, s, body) => '<div class="bg-card"><div class="bg-h"><b>' + t + "</b>" + (s ? "<small>" + s + "</small>" : "") + "</div>" + body + "</div>";
+const bgMd = s => { const [, m, d] = String(s).split("-"); return (+m) + "/" + (+d); };
+// 省の並び:依存の記録(一緒に動きやすい省ほど近く)から、ばねの力で自動で決める。前の並びとなるべく同じ向きにそろえる
+function bigLayout(tags){
+  const auto = state.depsAuto || {}, W = {}, key = (a, b) => a < b ? a + "|" + b : b + "|" + a;
+  (auto.pairs || []).forEach(p => { if (tags.includes(p.from) && tags.includes(p.to)) W[key(p.from, p.to)] = Math.max(W[key(p.from, p.to)] || 0, Math.abs(+p.value || 0)); });
+  const n = tags.length, P = tags.map((t, i) => [Math.cos(i / n * 2 * Math.PI), Math.sin(i / n * 2 * Math.PI)]);
+  for (let it = 0; it < 400; it++) { const F = P.map(() => [0, 0]);
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const dx = P[j][0] - P[i][0], dy = P[j][1] - P[i][1], dd = Math.hypot(dx, dy) || 1e-3, w = W[key(tags[i], tags[j])] || 0;
+      const rep = 0.03 / (dd * dd), att = w * 1.2 * dd, f = att - rep; F[i][0] += f * dx / dd; F[i][1] += f * dy / dd; F[j][0] -= f * dx / dd; F[j][1] -= f * dy / dd; }
+    for (let i = 0; i < n; i++) { F[i][0] -= P[i][0] * 0.05; F[i][1] -= P[i][1] * 0.05; const step = 0.08 * (1 - it / 400); P[i][0] += Math.max(-step, Math.min(step, F[i][0])); P[i][1] += Math.max(-step, Math.min(step, F[i][1])); } }
+  const mx = P.reduce((a, p) => a + p[0], 0) / n, my = P.reduce((a, p) => a + p[1], 0) / n; P.forEach(p => { p[0] -= mx; p[1] -= my; const r = Math.hypot(p[0], p[1]) || 1, k = Math.sqrt(r) / r; p[0] *= k; p[1] *= k; });
+  let prev = null; try { prev = JSON.parse(localStorage.getItem("sho-biglayout") || "null"); } catch (e) {}
+  if (prev) { let best = 0, bs = -1e9; for (let a = 0; a < 360; a += 10) for (const fl of [1, -1]) { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); let sc = 0;
+      tags.forEach((t, i) => { const q = prev[t]; if (!q) return; const x = P[i][0] * c - fl * P[i][1] * s, y = P[i][0] * s + fl * P[i][1] * c; sc += x * q[0] + y * q[1]; }); if (sc > bs) { bs = sc; best = [c, s, fl]; } }
+    if (best) P.forEach(p => { const [c, s, fl] = best, x = p[0] * c - fl * p[1] * s, y = p[0] * s + fl * p[1] * c; p[0] = x; p[1] = y; }); }
+  const out = {}; tags.forEach((t, i) => out[t] = P[i]); try { localStorage.setItem("sho-biglayout", JSON.stringify(out)); } catch (e) {}
+  return out;
+}
+// G 国の地形図(重心つき)
+function bigTerrain(H){
+  const tags = liveMinistries().map(m => m.tag), pos = bigLayout(tags), last = H.dates[H.dates.length - 1], cur = H.at[last] || {};
+  const xs = tags.map(t => pos[t][0]), ys = tags.map(t => pos[t][1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const W = 340, Hh = 250, X = v => 30 + (v - x0) / (x1 - x0 || 1) * (W - 60), Y = v => 26 + (v - y0) / (y1 - y0 || 1) * (Hh - 62);
+  const wv = tags.map(t => cur[t] || 0), wmin = Math.min(...wv), wmax = Math.max(...wv);
+  let g = bgSvg(W, Hh) + '<rect width="' + W + '" height="' + Hh + '" rx="12" fill="#F7F4EC"/>';
+  tags.forEach(t => { const h = ((cur[t] || 0) - wmin) / (wmax - wmin || 1), k = 1 + Math.round(h * 6);
+    for (let i = k; i >= 1; i--) g += '<ellipse cx="' + X(pos[t][0]).toFixed(1) + '" cy="' + Y(pos[t][1]).toFixed(1) + '" rx="' + (i * 6.5).toFixed(1) + '" ry="' + (i * 5.2).toFixed(1) + '" fill="#C9B58F" fill-opacity=".07" stroke="#B9A77F" stroke-opacity=".35" stroke-width=".8"/>'; });
+  const trail = H.dates.slice(-60).filter((d, i, a) => i % 3 === (a.length - 1) % 3).map(d => { const at = H.at[d] || {}, vs = tags.map(t => at[t] || 0), mn = Math.min(...vs); let sx = 0, sy = 0, sw = 0;
+    tags.forEach((t, i) => { const w = vs[i] - mn; sx += w * X(pos[t][0]); sy += w * Y(pos[t][1]); sw += w; }); return sw > 0 ? [sx / sw, sy / sw] : [W / 2, Hh / 2]; });
+  tags.forEach(t => g += bgGlyph(t, X(pos[t][0]) - 9, Y(pos[t][1]) - 9, 18));
+  if (trail.length > 1) { g += '<polyline points="' + trail.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ") + '" fill="none" stroke="#B5432F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="' + trail[0][0].toFixed(1) + '" cy="' + trail[0][1].toFixed(1) + '" r="3.5" fill="#fff" stroke="#B5432F" stroke-width="1.6"/>';
+    g += '<text x="' + (trail[0][0] - 6).toFixed(1) + '" y="' + (trail[0][1] + 16).toFixed(1) + '" font-size="8" fill="#9A9084" text-anchor="end">2か月前</text>'; }
+  const p = trail[trail.length - 1]; g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="6" fill="#B5432F"/><text x="' + (p[0] + 9).toFixed(1) + '" y="' + (p[1] - 7).toFixed(1) + '" font-size="9" font-weight="800" fill="#B5432F">いまの重心</text>';
+  g += '<text x="12" y="' + (Hh - 8) + '" font-size="8" fill="#9A9084">近くにある省 = 一緒に動きやすい省(依存の記録から自動で配置) ・ 山の高さ = 重要度</text></svg>';
+  return bgCard("国の地形図", "国の関心の重心が、どこからどこへ移ってきたか", g);
+}
+// B 時代区分:重要度がいちばん伸びていた省で、これまでを「◯◯の時代」に区切る
+function bigEras(H){
+  const d = H.dates; if (d.length < 10) return "";
+  const lead = d.map((day, i) => { if (i < 7) return null; const a = H.at[d[i - 7]] || {}, b = H.at[day] || {}; let bt = null, bv = 0.05;
+    Object.keys(b).forEach(t => { const v = (b[t] || 0) - (a[t] || 0); if (v > bv) { bv = v; bt = t; } }); return bt; });
+  const segs = []; lead.forEach((t, i) => { if (i < 7) return; const k = t || "凪", s = segs[segs.length - 1]; if (s && s.k === k) s.to = d[i]; else segs.push({ k, from: d[i], to: d[i] }); });
+  const merged = []; segs.forEach(s => { const len = (Date.parse(s.to) - Date.parse(s.from)) / 864e5 + 1, m = merged[merged.length - 1]; if (m && (len < 3 || m.k === s.k)) m.to = s.to; else merged.push(Object.assign({}, s)); });
+  const t0 = Date.parse(d[7]), t1 = Date.parse(d[d.length - 1]) + 864e5, W = 340, X = s => 6 + (Date.parse(s) - t0) / (t1 - t0) * (W - 12);
+  let g = bgSvg(W, 78);
+  merged.forEach(s => { const a = X(s.from), b = X(s.to) + (W - 12) / ((t1 - t0) / 864e5), c = s.k === "凪" ? "#CFC6B6" : colorOf(s.k), lab = s.k === "凪" ? "凪" : s.k + "の時代";
+    g += '<rect x="' + a.toFixed(1) + '" y="24" width="' + Math.max(2, b - a - 2).toFixed(1) + '" height="30" rx="8" fill="' + c + '" opacity="' + (s.k === "凪" ? ".6" : ".9") + '"/>' +
+      (b - a > lab.length * 9 ? '<text x="' + ((a + b) / 2).toFixed(1) + '" y="43" font-size="9.5" font-weight="800" text-anchor="middle" fill="' + (s.k === "凪" ? "#6E665C" : "#fff") + '">' + esc(lab) + "</text>" : s.k !== "凪" && b - a > 18 ? '<svg x="' + ((a + b) / 2 - 7).toFixed(1) + '" y="32" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + (MIN_GLYPH[s.k] || "") + "</svg>" : "") +
+      '<text x="' + a.toFixed(1) + '" y="18" font-size="8" fill="#9A9084">' + bgMd(s.from) + "</text>"; });
+  g += "</svg>";
+  const notes = merged.filter(s => s.k !== "凪").slice(-3).map(s => { const e = (tide.doc.entries || []).filter(e => !e.deleted && e.type !== "cancel" && shareOf(e, s.k) > 0 && e.date <= s.to).pop();
+    return '<div class="bg-note">' + bgMd(s.from) + "〜 <b>" + esc(s.k) + "の時代</b>" + (e && e.note ? " ・ きっかけ「" + esc(e.note) + "」" : "") + "</div>"; }).join("");
+  return bgCard("時代区分", "重要度がいちばん伸びていた省で、これまでを区切る", g + notes);
+}
+// C 国の気候:国全体の熱量と、焦り↔純粋の季節。点線は重要度の物価(重要度の合計の膨らみ)
+function bigClimate(H){
+  const days = H.dates.slice(-90); if (days.length < 7) return "";
+  const heat = [], mix = [], price = [];
+  days.forEach(day => { let f = 0, p = 0; (tide.doc.entries || []).forEach(e => { if (e.deleted || e.type === "cancel") return; const a = tideAt(e, day); f += a.焦燥; p += a.純粋; });
+    heat.push(f + p); mix.push(f + p > 1e-6 ? f / (f + p) : null); const at = H.at[day] || {}; price.push(Object.values(at).reduce((a, x) => a + x, 0)); });
+  const W = 340, Hh = 160, X = i => 8 + i * (W - 40) / (days.length - 1), hm = Math.max(0.01, ...heat), Y = v => 128 - v / hm * 110, p0 = price[0] || 1, pr = price.map(v => v / p0), plo = Math.min(...pr), phi = Math.max(...pr), Yp = v => 128 - (v - plo) / (phi - plo || 1) * 110;
+  let g = bgSvg(W, Hh);
+  days.forEach((d, i) => { if (i === days.length - 1) return; const m = mix[i]; if (m == null) return; const c = "rgb(" + [Math.round(70 + 135 * m), Math.round(130 - 45 * m), Math.round(190 - 130 * m)].join(",") + ")";
+    g += '<rect x="' + X(i).toFixed(1) + '" y="10" width="' + (X(i + 1) - X(i) + .5).toFixed(1) + '" height="118" fill="' + c + '" opacity=".16"/>'; });
+  g += '<polyline points="' + heat.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ") + '" fill="none" stroke="#26221E" stroke-width="2.2" stroke-linejoin="round"/>';
+  g += '<polyline points="' + pr.map((v, i) => X(i).toFixed(1) + "," + Yp(v).toFixed(1)).join(" ") + '" fill="none" stroke="#B07D2A" stroke-width="1.6" stroke-dasharray="4 3"/>';
+  g += '<text x="8" y="146" font-size="8.5" fill="#9A9084">' + bgMd(days[0]) + '</text><text x="' + (W - 32) + '" y="146" font-size="8.5" fill="#9A9084" text-anchor="end">' + bgMd(days[days.length - 1]) + "</text></svg>";
+  const any = heat.some(v => v > 1e-6);
+  return bgCard("国の気候", "全部の時勢を合わせた国の熱量と、気持ちの色", g + '<div class="bg-leg"><span><i style="background:#26221E"></i>国全体の熱量</span><span><i style="background:#B07D2A"></i>重要度の物価</span><span><i style="background:#4682BE55"></i>純粋の季節</span><span><i style="background:#CD553C55"></i>焦りの季節</span></div>' + (any ? "" : '<div class="bg-note">この期間に効いている時勢はありません。時勢を書くと、熱量の線と季節の色が出ます。</div>'));
+}
+// D 国のかたち:重要度のレーダー。1か月前(点線)と重ねる
+function bigShape(H){
+  const d = H.dates; if (d.length < 2) return ""; const now = H.at[d[d.length - 1]] || {}, ago = H.at[d[Math.max(0, d.length - 31)]] || {};
+  const tags = Object.keys(now).sort((a, b) => now[b] - now[a]).slice(0, 10), mx = Math.max(...tags.map(t => Math.max(now[t] || 0, ago[t] || 0))) || 1, n = tags.length, W = 340, Hh = 230, cx = W / 2, cy = 112, R = 82;
+  const pt = (t, i, v) => [cx + R * v / mx * Math.cos(-Math.PI / 2 + i * 2 * Math.PI / n), cy + R * v / mx * Math.sin(-Math.PI / 2 + i * 2 * Math.PI / n)];
+  let g = bgSvg(W, Hh); [0.25, 0.5, 0.75, 1].forEach(k => g += '<polygon points="' + tags.map((t, i) => pt(t, i, mx * k).map(v => v.toFixed(1)).join(",")).join(" ") + '" fill="none" stroke="#F0EBE1"/>');
+  g += '<polygon points="' + tags.map((t, i) => pt(t, i, ago[t] || 0).map(v => v.toFixed(1)).join(",")).join(" ") + '" fill="#9A9084" fill-opacity=".14" stroke="#9A9084" stroke-dasharray="3 3"/>';
+  g += '<polygon points="' + tags.map((t, i) => pt(t, i, now[t] || 0).map(v => v.toFixed(1)).join(",")).join(" ") + '" fill="#2F6E8A" fill-opacity=".18" stroke="#2F6E8A" stroke-width="2"/>';
+  tags.forEach((t, i) => { const [x, y] = pt(t, i, mx * 1.17); g += bgGlyph(t, x - 9, y - 9, 18); });
+  return bgCard("国のかたち", "省の重要度の形。点線が1か月前", g + '</svg><div class="bg-leg"><span><i style="background:#2F6E8A"></i>いま</span><span><i style="background:#9A9084"></i>1か月前</span></div>');
+}
+// E 勢力図の変化:1か月前といまの順位を線で結ぶ
+function bigSlope(H){
+  const d = H.dates; if (d.length < 2) return ""; const now = H.at[d[d.length - 1]] || {}, ago = H.at[d[Math.max(0, d.length - 31)]] || {};
+  const tags = Object.keys(now).sort((a, b) => now[b] - now[a]).slice(0, 8), A = tags.slice().sort((a, b) => (ago[b] || 0) - (ago[a] || 0)), W = 340, Y = r => 30 + r * 26;
+  let g = bgSvg(W, 30 + tags.length * 26) + '<text x="62" y="12" font-size="9" fill="#9A9084" text-anchor="middle">1か月前</text><text x="280" y="12" font-size="9" fill="#9A9084" text-anchor="middle">いま</text>';
+  tags.forEach(t => { const a = A.indexOf(t), b = tags.indexOf(t), dv = (now[t] || 0) - (ago[t] || 0); g += '<line x1="80" x2="262" y1="' + Y(a) + '" y2="' + Y(b) + '" stroke="' + colorOf(t) + '" stroke-width="' + (2 + Math.min(6, Math.abs(dv) * 3)).toFixed(1) + '" opacity=".75" stroke-linecap="round"/>'; });
+  tags.forEach(t => { const a = A.indexOf(t), b = tags.indexOf(t), dv = (now[t] || 0) - (ago[t] || 0);
+    g += '<text x="44" y="' + (Y(a) + 4) + '" font-size="9" text-anchor="end" fill="#6E665C">' + (a + 1) + "位</text>" + bgGlyph(t, 52, Y(a) - 10, 20) + bgGlyph(t, 266, Y(b) - 10, 20) +
+      '<text x="292" y="' + (Y(b) + 4) + '" font-size="9.5" font-weight="800" fill="' + (dv > 0.005 ? "#3D7A55" : dv < -0.005 ? "#B5432F" : "#9A9084") + '">' + (Math.abs(dv) < 0.005 ? "±0" : (dv > 0 ? "+" : "") + dv.toFixed(1)) + "</text>"; });
+  return bgCard("勢力図の変化", "1か月で重要度の順位がどう入れ替わったか", g + "</svg>");
+}
+// H 王座の変遷:重要度の首位
+function bigThrone(H){
+  const d = H.dates; if (d.length < 2) return ""; const top = d.map(day => { const at = H.at[day] || {}; return Object.keys(at).sort((a, b) => at[b] - at[a])[0]; });
+  const segs = []; top.forEach((t, i) => { const s = segs[segs.length - 1]; if (s && s.t === t) s.to = i; else segs.push({ t, from: i, to: i }); });
+  const W = 340, X = i => 6 + i * (W - 12) / d.length; let g = bgSvg(W, 92) + '<path d="M6 22 l6 -10 l6 6 l6 -10 l6 10 l6 -6 l6 10 z" fill="#E0A63A"/><text x="52" y="22" font-size="9" font-weight="800" fill="#26221E">重要度の首位</text>';
+  segs.forEach(s => { const a = X(s.from), b = X(s.to + 1); g += '<rect x="' + a.toFixed(1) + '" y="32" width="' + Math.max(1.5, b - a - 1.5).toFixed(1) + '" height="26" rx="6" fill="' + colorOf(s.t) + '"/>' + (b - a > 22 ? bgGlyph(s.t, (a + b) / 2 - 8, 37, 16) : ""); });
+  let lx = -99; segs.forEach(s => { const x = X(s.from); if (x - lx < 30) return; lx = x; g += '<text x="' + x.toFixed(1) + '" y="72" font-size="8" fill="#9A9084">' + bgMd(d[s.from]) + "</text>"; });
+  const cur = segs[segs.length - 1], n = segs.filter(s => s.t === cur.t).length;
+  g += '<text x="6" y="88" font-size="9" fill="#4A433B">いまの王:' + esc(cur.t) + "省(在位 " + (cur.to - cur.from + 1) + "日・通算 " + n + "回目)</text></svg>";
+  return bgCard("王座の変遷", "重要度がいちばん高かった省を王として", g);
+}
+// I 時勢の風向き:この1か月に書いた時勢の量を、省ごとの花びらに。点線は前の1か月
+function bigRose(){
+  const t0 = taskDay(), a = addDays(t0, -30), b = addDays(t0, -60), now = {}, prev = {};
+  (tide.doc.entries || []).forEach(e => { if (e.deleted || e.type === "cancel") return; const w = Math.abs(+e.heat || 1); tideShares(e).forEach(x => { if (e.date > a) now[x.tag] = (now[x.tag] || 0) + w * x.share; else if (e.date > b) prev[x.tag] = (prev[x.tag] || 0) + w * x.share; }); });
+  const tags = liveMinistries().map(m => m.tag), mx = Math.max(0, ...tags.map(t => Math.max(now[t] || 0, prev[t] || 0)));
+  if (!mx) return bgCard("時勢の風向き", "この1か月、どこに気持ちが向いたか", '<div class="bg-note">この2か月に書いた時勢はありません。時勢を書くと、気持ちが向いた先が花びらで出ます。</div>');
+  const W = 340, Hh = 230, cx = W / 2, cy = 112, R = 84, n = tags.length; let g = bgSvg(W, Hh);
+  [0.33, 0.66, 1].forEach(k => g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R * k) + '" fill="none" stroke="#F0EBE1"/>');
+  tags.forEach((t, i) => { const a0 = -Math.PI / 2 + (i - 0.4) * 2 * Math.PI / n, a1 = -Math.PI / 2 + (i + 0.4) * 2 * Math.PI / n;
+    [[prev[t] || 0, true], [now[t] || 0, false]].forEach(([v, dash]) => { if (!v) return; const r = Math.sqrt(v / mx) * R;
+      g += '<path d="M' + cx + "," + cy + " L" + (cx + r * Math.cos(a0)).toFixed(1) + "," + (cy + r * Math.sin(a0)).toFixed(1) + " A" + r.toFixed(1) + "," + r.toFixed(1) + " 0 0 1 " + (cx + r * Math.cos(a1)).toFixed(1) + "," + (cy + r * Math.sin(a1)).toFixed(1) + 'Z" fill="' + colorOf(t) + '" fill-opacity="' + (dash ? 0 : 0.85) + '" stroke="' + (dash ? colorOf(t) : "#fff") + '"' + (dash ? ' stroke-dasharray="3 2"' : "") + ' stroke-width="1.2"/>'; });
+    const am = -Math.PI / 2 + i * 2 * Math.PI / n; g += bgGlyph(t, cx + (R + 14) * Math.cos(am) - 8, cy + (R + 14) * Math.sin(am) - 8, 16); });
+  return bgCard("時勢の風向き", "この1か月に書いた時勢の量。点線が前の1か月", g + "</svg>" + (Object.keys(now).length ? "" : '<div class="bg-note">この1か月に書いた時勢はありません(点線は前の1か月)。</div>'));
+}
+function tideBigHtml(){
+  const H = bigHist(); if (H.dates.length < 2) return '<div class="empty">重要度の記録がたまると出ます。</div>';
+  return '<div class="bg">' + bigTerrain(H) + bigEras(H) + bigThrone(H) + bigSlope(H) + bigShape(H) + bigClimate(H) + bigRose() + "</div>";
+}
+
 function tideViewHtml(){
   if (!TPER3.includes(tide.period)) tide.period = "1か月";
   const ms = liveMinistries(), N = TPERIODS[tide.period] + 1, view = tide.view || "list";
@@ -1951,12 +2087,13 @@ function tideViewHtml(){
   const rows = ms.map(m => { const sr = tideSeries(m.tag, N); return { m, sr, ch: sr[sr.length - 1] - sr[0], now: sr[sr.length - 1] }; });
   const live = rows.filter(r => r.sr.some(v => Math.abs(v) > 0.01));
   const quiet = list => list.length ? '<div class="tv-quiet"><span>' + (view === "list" ? "" : "動きなし") + "</span>" + list.map(r => '<button type="button" data-tsel="' + esc(r.m.tag) + '">' + minMark(r.m.tag, "xs") + "</button>").join("") + "</div>" : "";
-  if (view === "list") h += weightListHtml(N);
+  if (view === "big") h += tideBigHtml();
+  else if (view === "list") h += weightListHtml(N);
   else if (view === "line") h += tideLineHtml(live, N) + quiet(rows.filter(r => !live.includes(r)));
   else if (view === "ud") h += tideUdHtml(rows.filter(r => Math.abs(r.ch) > 0.01)) + quiet(rows.filter(r => Math.abs(r.ch) <= 0.01));
   else if (view === "map") h += tideMapHtml(rows);
   else h += tideRecHtml(ms);
-  if (view !== "list" && view !== "rec" && tide.sel) { const r = rows.find(x => x.m.tag === tide.sel); if (r) h += tideCardHtml(r); }
+  if (view !== "list" && view !== "rec" && view !== "big" && tide.sel) { const r = rows.find(x => x.m.tag === tide.sel); if (r) h += tideCardHtml(r); }
   h += tide.help ? '<p class="panel-e tv-help">時勢は、省への今の気持ち(気になってきた・安心してきた)の記録です。重要度は毎朝、依存の図と時勢から計算され、時勢の分は目標へ毎日1割ずつ近づきます。重要度は国力(領土 × 支配 × 重要度 ÷ 100)に掛かります。時勢は打ち消すまで薄れないので、気持ちが変わったら記録から打ち消してください。</p>' : "";
   return h;
 }
