@@ -375,7 +375,7 @@ a.pk-STAGE b{color:var(--stage)}a.pk-WAVE b{color:var(--wave)}
 .papp iframe{width:100%;height:440px;border:none;border-top:1px solid var(--rule)}
 .pg-foot{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin-top:1.2rem;font-size:.8rem;color:var(--sub)}
 .pg-foot input{flex:1;min-width:10rem;font-size:.78rem}
-.syncbar{display:flex;gap:.6rem;align-items:center;margin:0 0 .8rem;flex-wrap:wrap}
+.syncbar{display:flex;gap:.6rem;align-items:center;justify-content:flex-end;margin:0 0 .8rem;flex-wrap:wrap}
 .syncbar[hidden],#min-form[hidden]{display:none}
 /* 一覧 */
 .mlist{list-style:none;margin:0;padding:0}
@@ -1471,7 +1471,7 @@ body.hy-full .hy-legacy{display:none}
     <header class="head"><h1>省</h1><div class="date" id="stamp">—</div></header>
     <div id="notices"></div>
     <div id="min-form"></div>
-    <div class="syncbar"><button type="button" class="btn ghost sm" id="add-ministry">省を足す</button><span class="lvsw" role="tablist"><button type="button" data-lv="一覧">一覧</button><button type="button" data-lv="依存の図">依存の図</button><button type="button" data-lv="時勢">時勢</button><button type="button" data-lv="偉業">偉業</button></span><span class="status" id="sync-status"></span></div>
+    <div class="syncbar"><span class="lvsw" role="tablist"><button type="button" data-lv="一覧">一覧</button><button type="button" data-lv="依存の図">依存の図</button><button type="button" data-lv="時勢">時勢</button><button type="button" data-lv="偉業">偉業</button></span><span class="status" id="sync-status"></span></div>
     <div id="list"></div>
     <div id="detail" hidden></div>
   </section>
@@ -1514,7 +1514,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-11-29 r163";
+const APP_VERSION = "2026-12-01 r164";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -5149,7 +5149,7 @@ function bindMins(){
     const st = document.getElementById("order-status"); if (st) st.textContent = "";
     clearTimeout(state.orderTimer); state.orderTimer = setTimeout(flushOrder, 1500);
   }, true);
-  document.getElementById("add-ministry").addEventListener("click", () => { mins.form = !mins.form; renderMinForm(); });
+  // 「省を足す」はなくした(省を作るときは記号もいるので、Claude に頼む)
   document.getElementById("min-form").addEventListener("input", e => {
     if (e.target.id === "mf-name") { const t = document.getElementById("mf-tag"); if (!t.dataset.touched) t.value = e.target.value.replace(/省$/, ""); }
     if (e.target.id === "mf-tag") e.target.dataset.touched = "1";
