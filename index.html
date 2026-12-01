@@ -1346,6 +1346,22 @@ body.hy-full .hy-legacy{display:none}
 .pw2-g>div{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:.35rem .5rem;display:flex;flex-direction:column;gap:.15rem}
 .pw2-g b{font-size:1rem;font-variant-numeric:tabular-nums}
 .pw2-f{margin:.5rem 0 0;font-size:.68rem;color:#9A9184}
+/* 国の計算の帯(国力 = 国の領土 × 国の支配 ÷ 100) */
+.nat{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:.5rem .65rem .55rem;margin:0 0 .7rem}
+.nat-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1rem .4rem;font-variant-numeric:tabular-nums}
+.nat-h .pw{font-size:1.45rem;font-weight:700}.nat-h .eqs{font-size:.76rem;color:var(--sub)}.nat-h .eqs b{color:var(--ink)}
+.nat-row{display:grid;grid-template-columns:2.4rem 1fr;align-items:center;gap:.4rem;margin-top:.3rem}
+.nat-row>span{font-size:.72rem;color:var(--sub)}
+.nbar{display:flex;height:12px;border-radius:4px;overflow:hidden;background:#EFEAE0}
+.nbar i{display:block;height:100%;border-right:1.5px solid #fff;min-width:0}.nbar i:last-child{border-right:none}
+.nbar i.prog,.mt-sh i.prog{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.75) 0 3px,transparent 3px 6px)}
+.nbar.dim i{opacity:.22!important}.nbar.dim i.me{opacity:1!important}
+.nat-e{font-size:.72rem;color:var(--sub);margin:.3rem 0 0}
+.mt-sh{display:flex;width:100%;height:4px;border-radius:2px;background:#ECE7DE;overflow:hidden}.mt-sh i{display:block;height:100%;background-color:var(--mc)}
+.mt-f.nf{flex-direction:column;align-items:stretch;gap:.25rem}.mt-f.nf .mt-p{text-align:center}
+.pw3-s{display:flex;justify-content:space-between;font-size:.74rem;color:var(--sub);margin:.55rem 0 .15rem}.pw3-s b{color:var(--ink)}
+.pw3-h{font-size:.8rem;font-weight:700;margin:.7rem 0 0}
+
 /* r160 時勢・依存の図 */
 .mmark.xs{width:1.15rem;height:1.15rem;border-radius:4px}.mmark.xs svg{width:74%;height:74%}.mmark.xs b{font-size:.6rem}
 .mmark.xxs{width:.9rem;height:.9rem;border-radius:3px}.mmark.xxs svg{width:76%;height:76%}.mmark.xxs b{font-size:.5rem}
@@ -1471,6 +1487,7 @@ body.hy-full .hy-legacy{display:none}
     <header class="head"><h1>省</h1><div class="date" id="stamp">—</div></header>
     <div id="notices"></div>
     <div id="min-form"></div>
+    <div id="nat-top"></div>
     <div class="syncbar"><span class="lvsw" role="tablist"><button type="button" data-lv="一覧">一覧</button><button type="button" data-lv="依存の図">依存の図</button><button type="button" data-lv="時勢">時勢</button><button type="button" data-lv="偉業">偉業</button></span><span class="status" id="sync-status"></span></div>
     <div id="list"></div>
     <div id="detail" hidden></div>
@@ -1514,7 +1531,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-01 r164";
+const APP_VERSION = "2026-12-01 r165";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -1711,6 +1728,36 @@ function renderNotice(msg){ document.getElementById("notices").innerHTML = msg ?
 // 支配・国力は小数3桁で出す(計算も小数3桁で記録する)
 const fmtDom = v => (Number(v) || 0).toFixed(3);
 const fmtPow = v => (Number(v) || 0).toFixed(3);
+/* 国の計算(毎朝の計算が stats.json の national に書く)。国力 = 国の領土(省ごとの 土地 × 重要度 の合計)× 国の支配 ÷ 100 */
+const natOf = () => (state.stats && state.stats.national && state.stats.national.ministries) ? state.stats.national : null;
+function natParts(N){
+  const ms = Object.entries(N.ministries).map(([t, v]) => Object.assign({ tag: t }, v));
+  const L = ms.filter(x => (x.held_v || 0) + (x.partial_v || 0) > 0).sort((a, b) => (b.land || 0) - (a.land || 0));
+  const lt = L.reduce((a, x) => a + (x.held_v || 0) + (x.partial_v || 0), 0);
+  const D = ms.filter(x => (x.share || 0) > 0).sort((a, b) => b.share - a.share);
+  return { L, lt, D };
+}
+// 2本の帯。me を渡すと、その省だけ濃くする
+function natBarsHtml(N, me){
+  const { L, lt, D } = natParts(N), dim = me ? " dim" : "";
+  const land = '<div class="nbar' + dim + '">' + (lt > 0 ? L.map(x => (x.held_v > 0 ? '<i class="' + (x.tag === me ? "me" : "") + '" style="width:' + (x.held_v / lt * 100).toFixed(2) + "%;background-color:" + colorOf(x.tag) + '"></i>' : "") +
+    (x.partial_v > 0 ? '<i class="prog' + (x.tag === me ? " me" : "") + '" style="width:' + (x.partial_v / lt * 100).toFixed(2) + "%;background-color:" + colorOf(x.tag) + '"></i>' : "")).join("") : "") + "</div>";
+  const dom = '<div class="nbar' + dim + '">' + D.map(x => '<i class="' + (x.tag === me ? "me" : "") + '" style="width:' + (x.share * 100).toFixed(2) + "%;background-color:" + colorOf(x.tag) + ";opacity:" + (0.35 + 0.65 * Math.min(1, (x.dominance || 0) / 100)).toFixed(2) + '"></i>').join("") + "</div>";
+  return { land, dom, lt };
+}
+function natTopHtml(){
+  const N = natOf(); if (!N) return "";
+  const b = natBarsHtml(N), f = v => (Number(v) || 0).toFixed(1);
+  return '<div class="nat"><div class="nat-h"><span class="pw">' + f(N.power) + '</span><span class="eqs">= 領土 <b>' + f(N.territory) + "</b> × 支配 <b>" + f(N.dominance) + "</b> ÷ 100</span></div>" +
+    '<div class="nat-row"><span>領土</span>' + b.land + "</div>" + '<div class="nat-row"><span>支配</span>' + b.dom + "</div>" +
+    (b.lt > 0 ? "" : '<p class="nat-e">まだ土地がありません。STAGEのクリア条件を進めると、領土の帯に省の色で積もります(クリア中は斜線)。</p>') + "</div>";
+}
+// 省のタイルの細い線:国の領土のうち、この省の分(クリア中は斜線)
+function natShareHtml(tag){
+  const N = natOf(); if (!N) return "";
+  const { lt } = natParts(N), x = N.ministries[tag] || {};
+  return '<span class="mt-sh" title="国の領土のうち">' + (lt > 0 ? (x.held_v > 0 ? '<i style="width:' + (x.held_v / lt * 100).toFixed(2) + '%"></i>' : "") + (x.partial_v > 0 ? '<i class="prog" style="width:' + (x.partial_v / lt * 100).toFixed(2) + '%"></i>' : "") : "") + "</span>";
+}
 function powerOf(tag){
   const ml = (state.stats && state.stats.ministry_latest) || [];
   const m = ml.find(x => x.tag === tag || x.ministry === tag);
@@ -2737,6 +2784,7 @@ function weightChartHtml(){
 function renderList(){
   if (state.listView === "重要度") { state.listView = "時勢"; tide.view = "list"; }
   const lv = state.listView || "一覧";
+  const nt = document.getElementById("nat-top"); if (nt) { nt.innerHTML = natTopHtml(); nt.hidden = !!state.open; }
   document.querySelectorAll(".lvsw [data-lv]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lv === lv)));
   if (lv !== "一覧" && state.gov) {
     const box = document.getElementById("list");
@@ -2748,12 +2796,13 @@ function renderList(){
   box.hidden = !!state.open;
   const term = currentTerm(), sl = (term ? term.slogan : slogans()[slogans().length - 1]) || null, openAll = openOrders(ALL.tag).length + openEmergencies().length;
   box.innerHTML = '<div class="mtiles' + (state.reorder ? " reorder" : "") + '">' + orderedMinistries(ms).map((m, i, arr) => {
-    const p = powerOf(m.tag), open = openOrders(m.tag).length, pw = p ? Number(p.power) || 0 : 0;
+    const p = powerOf(m.tag), open = openOrders(m.tag).length, N = natOf(), nx = N && N.ministries[m.tag];
+    const pw = nx ? Number(nx.power) || 0 : p ? Number(p.power) || 0 : 0;
     return '<div class="mtile-w" style="--mc:' + colorOf(m.tag) + '">' +
       '<button type="button" class="mtile" data-open="' + esc(m.tag) + '" aria-label="' + esc(m.name) + '">' + minMark(m.tag, "lg") +
       (open ? '<span class="badge mt-badge">' + open + "</span>" : "") +
       domBarHtml(p ? Number(p.dominance) || 0 : 0) +
-      '<span class="mt-f">' + plotsHtml(p ? p.territory : 0) + '<span class="mt-p' + (pw ? "" : " z") + '">' + (p ? fmtPow(pw) : "—") + "</span></span></button>" +
+      (natOf() ? '<span class="mt-f nf">' + natShareHtml(m.tag) : '<span class="mt-f">' + plotsHtml(p ? p.territory : 0)) + '<span class="mt-p' + (pw ? "" : " z") + '">' + (p || nx ? fmtPow(pw) : "—") + "</span></span></button>" +
       (state.reorder ? '<span class="mv"><button type="button" data-mv="' + esc(m.tag) + ':-1"' + (i ? "" : " disabled") + ' aria-label="前へ">◀</button>' +
         '<button type="button" data-mv="' + esc(m.tag) + ':1"' + (i < arr.length - 1 ? "" : " disabled") + ' aria-label="後へ">▶</button></span>' : "") + "</div>";
   }).join("") + "</div>" +
@@ -2877,8 +2926,8 @@ function renderAll(box){
 function renderDetail(){
   const box = document.getElementById("detail");
   const m = currentMinistry();
-  const sb = document.querySelector(".syncbar"), mf = document.getElementById("min-form");
-  if (sb) sb.hidden = !!m; if (mf) mf.hidden = !!m;
+  const sb = document.querySelector(".syncbar"), mf = document.getElementById("min-form"), nt = document.getElementById("nat-top");
+  if (sb) sb.hidden = !!m; if (mf) mf.hidden = !!m; if (nt) nt.hidden = !!m;
   box.hidden = !m;
   if (!m) { box.innerHTML = ""; return; }
   if (m === ALL) { renderStaff(box); return; }
@@ -2897,7 +2946,8 @@ function renderDetail(){
   const nowW = nowOf(pages().filter(x => x.parent === "m:" + m.tag && x.kind === "WAVE").sort(byLabel));
   const head = '<button type="button" class="back" data-back>‹ 省の一覧</button>' +
     '<div class="mh2">' + minMark(m.tag, "lg") + '<div class="mh2-i"><div class="mh2-t"><h2>' + esc(m.name) + '</h2><a class="plan-go-h" href="' + TAIKEI_APP + "#sho=" + encodeURIComponent(m.name) + '">この省の計画 ↗</a></div>' +
-      '<div class="mh2-v">' + domBarHtml(p ? Number(p.dominance) || 0 : 0) + plotsHtml(p ? p.territory : 0) + '<span class="mt-p' + (p && Number(p.power) ? "" : " z") + '">' + (p ? fmtPow(p.power) : "—") + "</span></div></div></div>" +
+      (() => { const nx = natOf() && natOf().ministries[m.tag], v = nx ? nx.power : p ? p.power : null;
+        return '<div class="mh2-v">' + domBarHtml(p ? Number(p.dominance) || 0 : 0) + (nx ? "" : plotsHtml(p ? p.territory : 0)) + '<span class="mt-p' + (Number(v) ? "" : " z") + '">' + (v != null ? fmtPow(v) : "—") + "</span></div></div></div>"; })() +
     '<div class="mtabs" role="tablist">' + ["地図", "首脳"].concat(isDefense(m) ? ["安全保障"] : [], ["この省について"]).map(t => '<button type="button" role="tab" data-mtab="' + t + '" aria-selected="' + (t === tab) + '">' + t + (t === "首脳" && shunouDue(m.tag).length ? '<i class="due" title="まだ書いていない周期があります"></i>' : "") + "</button>").join("") + "</div>";
   const purposeBody = state.editPurpose
     ? '<textarea id="pp-text" placeholder="この省は何のためにあるか">' + esc(ptext) + '</textarea><div style="margin-top:.5rem;display:flex;gap:.5rem;align-items:center">' +
@@ -2939,12 +2989,18 @@ function renderDetail(){
   const pw = powerOf(m.tag), num = (v, d) => v == null || v === "" ? "—" : (Number(v) || 0).toFixed(d);
   const dv = pw ? Math.max(0, Math.min(100, Number(pw.dominance) || 0)) : 0, dstep = Math.min(5, Math.floor(dv / 20) + 1);
   const powBody = pw ? '<div class="pw2">' +
-      '<div class="pw2-r"><span class="pw2-l">支配</span><div class="pw2-v"><b>' + num(pw.dominance, 3) + '</b><small>/ 100</small></div>' + domBarHtml(dv).replace('class="dbar dseg"', 'class="dbar dseg big"') +
+      '<div class="pw2-r"><span class="pw2-l">この省の支配</span><div class="pw2-v"><b>' + num(pw.dominance, 3) + '</b><small>/ 100</small></div>' + domBarHtml(dv).replace('class="dbar dseg"', 'class="dbar dseg big"') +
         '<small class="pw2-n">' + (dv >= 100 ? "5段目まで満タン" : dstep + "段目(" + ((dstep - 1) * 20) + "〜" + (dstep * 20) + ")。1段は世代1つ分の上限") + "</small></div>" +
-      '<div class="pw2-g"><div><span class="pw2-l">領土</span><b>' + num(pw.territory, 3) + "</b>" + plotsHtml(pw.territory || 0, true) + "</div>" +
+      '<div class="pw2-g"><div><span class="pw2-l">この省の領土</span><b>' + num(pw.territory, 3) + "</b>" + plotsHtml(pw.territory || 0, true) + "</div>" +
         '<div><span class="pw2-l">重要度</span><b>' + num(pw.weight, 3) + "</b></div>" +
-        '<div><span class="pw2-l">国力</span><b>' + num(pw.power, 3) + "</b></div></div>" +
-      '<p class="pw2-f">国力 = 領土 × 支配 × 重要度 ÷ 100' + (pw.date ? "(" + esc(String(pw.date).slice(5).replace("-", "/")) + "の毎朝の計算)" : "") + "</p></div>"
+        '<div><span class="pw2-l">この省の国力</span><b>' + num(pw.power, 3) + "</b></div></div>" +
+      (() => { const N = natOf(); if (!N) return '<p class="pw2-f">国力 = 領土 × 支配 × 重要度 ÷ 100' + (pw.date ? "(" + esc(String(pw.date).slice(5).replace("-", "/")) + "の毎朝の計算)" : "") + "</p>";
+        const b = natBarsHtml(N, m.tag), x = N.ministries[m.tag] || {}, { lt } = natParts(N);
+        return '<div class="pw3-h">国の計算での' + esc(m.name) + "</div>" +
+          '<div class="pw3-s"><span>国の領土のうち</span><b>' + (lt > 0 ? Math.round(((x.held_v || 0) + (x.partial_v || 0)) / lt * 100) : 0) + "%</b></div>" + b.land +
+          '<div class="pw3-s"><span>国の支配を作るタスクのうち</span><b>' + Math.round((x.share || 0) * 100) + "%</b></div>" + b.dom +
+          '<p class="pw2-f">この省の国力 = 領土 × 重要度 × 国の支配 ÷ 100 = ' + num(x.held + x.partial, 3) + " × " + num(x.weight, 3) + " × " + num(N.dominance, 3) + " ÷ 100 = " + num(x.power, 3) +
+          "。国力は、全部の省の土地に国の支配をまとめて掛けたもの" + (N.date ? "(" + esc(String(N.date).slice(5).replace("-", "/")) + "の毎朝の計算)" : "") + "</p>"; })() + "</div>"
     : emptyHtml("国力の記録は、毎朝の計算(App daily)が動くと出ます。");
   const about = panelHtml("国力", "", powBody) + panelHtml("目的", state.editPurpose ? "" : '<button type="button" class="linkbtn" data-pp-edit>' + (ptext ? "直す" : "+ 書く") + "</button>", purposeBody, "purpose-box") +
     panelHtml("依存度", mins.edit === m.tag ? "" : '<button type="button" class="linkbtn" data-min-edit="' + esc(m.tag) + '">' + "名前を直す" + "</button>", depBody) +
