@@ -1354,6 +1354,14 @@ body.hy-full .hy-legacy{display:none}
 .ld-bar .wave{background:var(--mc);filter:brightness(.7)}
 .ld-bar .prog{background-color:var(--mc);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.75) 0 3px,transparent 3px 6px)}
 .ld-bar i+i{border-left:2px solid #fff}
+.ld-bar .inh{background:var(--mc);filter:brightness(.82) saturate(.8);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 2px,transparent 2px 7px)}
+.ld-st.inh{border:1.5px solid var(--mc);color:var(--mc);background:#fff}
+.ld-mini{display:block;height:5px;border-radius:3px;margin-top:.15rem;background:repeating-linear-gradient(135deg,#E3DCCD 0 3px,#F3EFE6 3px 6px);overflow:hidden}.ld-mini i{display:block;height:100%;background:var(--mc);filter:brightness(.82) saturate(.8)}
+.ld-evo{display:inline-block;font-size:.66rem;font-weight:700;color:var(--mc);border:1.3px solid var(--mc);border-radius:8px;padding:0 .3rem;margin-left:.3rem;vertical-align:1px}
+.ld-pr{display:grid;grid-template-columns:5.6rem 1fr 3.4rem;gap:.4rem;align-items:center;font-size:.76rem;margin:.22rem 0}
+.ld-pr .lb small{display:block;color:var(--sub);font-size:.64rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ld-pr .pb{height:9px;border-radius:4px;background:#EFEAE0;overflow:hidden}.ld-pr .pb i{display:block;height:100%;background:var(--mc)}.ld-pr .pb i.old{background:#CBBFA8}.ld-pr .pb i.exp{background:repeating-linear-gradient(135deg,var(--mc) 0 3px,transparent 3px 6px);opacity:.6}
+.ld-pr .n{text-align:right;font-variant-numeric:tabular-nums}.ld-pr .n small{display:block;color:var(--sub);font-size:.6rem;line-height:1.1}
 .ld-leg{display:flex;flex-wrap:wrap;gap:.15rem .7rem;font-size:.68rem;color:var(--sub);margin:.15rem 0 .2rem}.ld-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.25rem;vertical-align:-1px}
 .ld-why{font-size:.78rem;line-height:1.6;background:var(--sheet);border-radius:10px;padding:.4rem .55rem;margin:.4rem 0 .2rem}
 .ld-why .ng{color:var(--shu);font-weight:700}.ld-why .ok{color:#3D7A55;font-weight:700}
@@ -1558,7 +1566,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-01 r166";
+const APP_VERSION = "2026-12-01 r167";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -1783,42 +1791,65 @@ function natTopHtml(){
 /* この省の領土・支配・国力への入り方。数の横に「なぜその数か」と「どうすれば戻るか」を一文で出す */
 function natMinHtml(m){
   const N = natOf(), x = N && N.ministries[m.tag], d = x && x.detail; if (!d) return "";
-  const f1 = v => (Math.round((+v || 0) * 10) / 10).toString(), pc = v => Math.round((+v || 0) * 100) + "%";
-  const stTot = d.stage_total + d.stage_keep, taken = stTot + d.wave_land + d.wave_prog, lost = d.stage_total - d.stage_held + d.stage_keep;
-  const lostAmt = Math.max(0, d.stage_total * (1 - d.h)), held = d.stage_held + d.wave_land, land = held + d.wave_prog;
+  const f1 = v => (Math.round((+v || 0) * 10) / 10).toString(), pc = v => Math.round((+v || 0) * 100) + "%", md = s => s ? s.slice(5).replace("-", "/") : "";
+  const iT = +d.inherit_total || 0, iH = +d.inherit_held || 0, h = +d.h || 0;
+  const stTot = d.stage_total + d.stage_keep, taken = stTot + iT + d.wave_land + d.wave_prog;
+  const lostAmt = Math.max(0, d.stage_total * (1 - h)) + Math.max(0, iT - iH), held = d.stage_held + iH + d.wave_land, land = held + d.wave_prog;
   const W = v => taken > 0 ? (v / taken * 100).toFixed(2) : 0;
-  const bar = '<div class="ld-bar">' + (d.stage_held > 0 ? '<i class="held" style="width:' + W(d.stage_held) + '%"></i>' : "") + (lostAmt > 0 ? '<i class="lost" style="width:' + W(lostAmt) + '%"></i>' : "") +
-    (d.wave_land > 0 ? '<i class="wave" style="width:' + W(d.wave_land) + '%"></i>' : "") + (d.wave_prog > 0 ? '<i class="prog" style="width:' + W(d.wave_prog) + '%"></i>' : "") + "</div>";
-  const leg = '<div class="ld-leg">' + (d.stage_held > 0 ? '<span><i style="background:var(--mc)"></i>拡大で取って守れている</span>' : "") + (lostAmt > 0 ? '<span><i style="background:repeating-linear-gradient(135deg,#E3DCCD 0 3px,#F3EFE6 3px 6px)"></i>守れていない</span>' : "") +
-    (d.wave_land > 0 ? '<span><i style="background:var(--mc);filter:brightness(.7)"></i>維持の土地</span>' : "") + (d.wave_prog > 0 ? '<span><i style="background-color:var(--mc);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.75) 0 3px,transparent 3px 6px)"></i>立ち上げ中</span>' : "") + "</div>";
-  const fallen = d.waves.filter(w => w.status === "要再設定"), newbies = d.waves.filter(w => w.status === "新規"), alive = d.waves.filter(w => !["要再設定", "新規", "休止中", "達成済み", "アーカイブ", "実験終了"].includes(w.status));
-  const why = [];
-  if (d.stage_total > 0) {
-    why.push("拡大で <b>" + f1(d.stage_total) + "</b> 取ったうち、<b>" + f1(d.stage_total * d.h) + "</b> を守れています。");
-    if (!d.waves.length || (!alive.length && !fallen.length && !newbies.length)) why.push('<span class="ng">この省には維持(WAVE)のタスクが無いので、取った土地を守れません。</span>維持のタスクを作ると守れます。');
-    else if (d.h < 0.999) why.push((fallen.length ? '<span class="ng">' + fallen.slice(0, 2).map(w => "「" + esc(w.name) + "」").join("") + (fallen.length > 2 ? "など " + fallen.length + "つ" : "") + "が要再設定に落ちた</span>ので、" : "維持のタスクがまだ立ち上げ中なので、") +
-      "維持が <b>" + pc(d.h) + "</b> しか効いていません。" + (fallen.length ? "<b>立て直して進行中に戻すと、" + f1(lostAmt) + " が戻ります。</b>" : "<b>立ち上げると守れる分が増えます。</b>"));
+  const seg = (v, c) => v > 0 ? '<i class="' + c + '" style="width:' + W(v) + '%"></i>' : "";
+  const bar = '<div class="ld-bar">' + seg(d.stage_held, "held") + seg(iH, "inh") + seg(lostAmt, "lost") + seg(d.wave_land, "wave") + seg(d.wave_prog, "prog") + "</div>";
+  const lg = (v, st, t) => v > 0 ? '<span><i style="' + st + '"></i>' + t + "</span>" : "";
+  const leg = '<div class="ld-leg">' + lg(d.stage_held, "background:var(--mc)", "拡大で取って守れている") + lg(iH, "background:var(--mc);filter:brightness(.82) saturate(.8);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 2px,transparent 2px 7px)", "引き継いで守れている") +
+    lg(lostAmt, "background:repeating-linear-gradient(135deg,#E3DCCD 0 3px,#F3EFE6 3px 6px)", "守れていない") + lg(d.wave_land, "background:var(--mc);filter:brightness(.7)", "維持の土地") +
+    lg(d.wave_prog, "background-color:var(--mc);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.75) 0 3px,transparent 3px 6px)", "立ち上げ中") + "</div>";
+  const waves = d.waves || [], waiting = waves.filter(w => w.status === "待機中"), live = waves.filter(w => w.status !== "待機中");
+  const fallen = live.filter(w => w.status === "要再設定"), newbies = live.filter(w => w.status === "新規"), alive = live.filter(w => !["要再設定", "新規", "休止中", "達成済み", "アーカイブ", "実験終了"].includes(w.status));
+  const why = [], held2 = [];
+  if (d.stage_total > 0) held2.push("拡大で <b>" + f1(d.stage_total) + "</b> 取ったうち <b>" + f1(d.stage_total * h) + "</b>");
+  if (iT > 0) held2.push("前の WAVE から引き継いだ <b>" + f1(iT) + "</b> のうち <b>" + f1(iH) + "</b>");
+  if (held2.length) {
+    why.push(held2.join("、") + " を守れています。");
+    if (!alive.length && !fallen.length && !newbies.length) why.push('<span class="ng">今動いている維持(WAVE)のタスクが無いので、取った土地を守れません。</span>維持のタスクを動かすと守れます。');
+    else if (h < 0.999) why.push((fallen.length ? '<span class="ng">' + fallen.slice(0, 2).map(w => "「" + esc(w.name) + "」").join("") + (fallen.length > 2 ? "など " + fallen.length + "つ" : "") + "が要再設定に落ちた</span>ので、" : "維持のタスクがまだ立ち上げ中なので、") +
+      "維持が <b>" + pc(h) + "</b> しか効いていません。" + (fallen.length ? "<b>立て直して進行中に戻すと、" + f1(lostAmt) + " が戻ります。</b>" : "<b>立ち上げると守れる分が増えます。</b>"));
     else why.push('<span class="ok">維持がすべて効いています。</span>');
   }
   if (d.stage_keep > 0) why.push("作って残るSTAGEの <b>" + f1(d.stage_keep) + "</b> は、維持しなくてもそのまま数えます。");
-  if (d.waves.length) why.push("維持のタスクは、立ち上げるたびに土地が増えます" + (newbies.length ? "(" + newbies.slice(0, 2).map(w => "「" + esc(w.name) + "」はあと" + Math.max(1, 3 - (w.done || 0)) + "回で確定").join("、") + ")" : "") + "。落ちたタスクの土地は消えます。");
+  if (live.length) why.push("維持のタスクは、立ち上げるたびに土地が増えます" + (newbies.length ? "(" + newbies.slice(0, 2).map(w => "「" + esc(w.name) + "」はあと" + Math.max(1, 3 - (w.done || 0)) + "回で確定").join("、") + ")" : "") + "。落ちたタスクの土地は消えます。");
   if (!taken) why.push("まだ土地がありません。拡大(STAGE)のタスクをやるか、維持(WAVE)のタスクを立ち上げると増えます。");
-  const md = s => s ? s.slice(5).replace("-", "/") : "";
+  // 拡大:STAGE ごとの「1回で取れる土地」
+  const pgs = (d.pages || []).filter(p => p.per_run != null || p.expect != null), pv = p => p.per_run != null ? p.per_run : p.expect, pmax = Math.max(0.0001, ...pgs.map(pv));
+  const cur = pgs.filter(p => p.status === "進行中" && p.per_run != null), prevC = pgs.filter(p => p.status === "クリア" && p.per_run != null);
+  const lastC = prevC[prevC.length - 1], nowP = cur[cur.length - 1];
+  const per = pgs.length ? '<div class="ld-sec"><span>拡大(STAGE)</span><b>1回で取れる土地</b></div>' + pgs.map(p => '<div class="ld-pr"><span class="lb">' + esc(p.label) + "<small>" + esc(p.status || "") + (p.title ? "・" + esc(p.title) : "") + '</small></span><span class="pb"><i class="' + (p.status === "クリア" ? "old" : p.per_run == null ? "exp" : "") + '" style="width:' + (pv(p) / pmax * 100).toFixed(1) + '%"></i></span><span class="n"><b>' + f1(pv(p)) + "</b>" + (p.per_run == null ? "<small>見込み</small>" : "<small>" + p.runs + "回</small>") + "</span></div>").join("") +
+    (lastC && nowP && lastC.per_run > 0 ? '<div class="ld-why">今の STAGE(' + esc(nowP.label) + ")は、1回で前の STAGE(" + esc(lastC.label) + ")の <b>" + (nowP.per_run / lastC.per_run).toFixed(1) + "倍</b> の土地が取れます。" + (nowP.per_run >= lastC.per_run ? "規模が広がった分です。" : "") + "</div>"
+      : '<div class="ld-why">1回で取れる土地は、タスクの重さ(時間・きつさ・価値)と、その日の量・質で決まります。次の STAGE で重いことをやるほど、1回の土地が大きくなります。</div>') : "";
   const stL = d.stages.filter(t => t.land > 0), stRest = d.stages.length - Math.min(5, stL.length);
-  const stg = d.stages.length ? '<div class="ld-sec"><span>拡大(STAGE)</span><b>やるたびに土地が増える</b></div>' + stL.slice(0, 5).map(t => { const r = (t.recent || [])[t.recent.length - 1];
+  const stg = d.stages.length ? (per || '<div class="ld-sec"><span>拡大(STAGE)</span><b>やるたびに土地が増える</b></div>') + stL.slice(0, 5).map(t => { const r = (t.recent || [])[t.recent.length - 1];
       return '<div class="ld-row"><span class="ld-st stg">＋</span><span>' + esc(t.name || "") + (t.keep ? '<small style="color:var(--sub)"> 作って残る</small>' : "") + '</span><span class="r">' + (r ? md(r.date) + " <b>+" + f1(r.gain) + "</b>" + (r.qty != null ? "(量" + Math.round(r.qty) + "・質" + Math.round(r.qual) + ")" : "") + "・" : "") + "計 " + f1(t.land) + "</span></div>"; }).join("") + (stRest > 0 ? '<div class="ld-row"><span></span><span style="color:var(--sub);font-size:.74rem">ほか ' + stRest + "つ(まだやっていない・少ないもの)</span><span></span></div>" : "") : "";
-  const stIc = st => st === "要再設定" ? '<span class="ld-st ng">✕</span>' : st === "新規" ? '<span class="ld-st new">・</span>' : ["休止中", "達成済み", "アーカイブ", "実験終了"].includes(st) ? '<span class="ld-st rest">‖</span>' : '<span class="ld-st ok">✓</span>';
-  const wRow = w => '<div class="ld-row">' + stIc(w.status) + "<span>" + esc(w.name || "") + "</span>" +
-      (w.status === "要再設定" ? '<span class="r ng">要再設定 → 土地を失った</span>' : w.status === "新規" ? '<span class="r">立ち上げ中<span class="ld-dots">' + [0, 1, 2].map(i => '<i class="' + (i < (w.done || 0) ? "f" : "") + '"></i>').join("") + "</span>あと" + Math.max(1, 3 - (w.done || 0)) + "回</span>" : '<span class="r">' + esc(w.status) + "</span>") + "</div>";
-  const wav = d.waves.length ? '<div class="ld-sec"><span>維持(WAVE)</span><b>維持の効き ' + pc(d.h) + "</b></div>" + d.waves.filter(w => !["要再設定", "アーカイブ", "実験終了"].includes(w.status)).map(wRow).join("") +
-    (fallen.length ? '<details class="ld-fold"><summary class="ld-row"><span class="ld-st ng">✕</span><span>要再設定 ' + fallen.length + 'つ</span><span class="r ng">土地を失った ▾</span></summary>' + fallen.map(wRow).join("") + "</details>" : "") : "";
-  const landCard = '<div class="ld-card"><div class="pw2-r"><span class="pw2-l">この省の領土</span><div class="pw2-v"><b>' + f1(land) + "</b>" + (taken > land + 0.05 ? "<small>/ 取った土地 " + f1(taken) + "</small>" : "") + "</div></div>" + bar + leg + '<div class="ld-why">' + why.join("") + "</div>" + stg + wav + "</div>";
+  // 引き継いだ土地:クリアした WAVE ごと
+  const inh = (d.inherits || []).length ? '<div class="ld-sec"><span>引き継いだ土地</span><b>今の維持の効き ' + pc(h) + " で守る</b></div>" + d.inherits.map(v => '<div class="ld-row"><span class="ld-st inh">↻</span><span>' + esc(v.label || "") + (v.title ? " " + esc(v.title) : "") +
+      '<span class="ld-mini"><i style="width:' + Math.min(100, h * 100).toFixed(1) + '%"></i></span></span><span class="r">' + md(v.date) + " クリア<br><b>" + f1(v.land * h) + "</b> / " + f1(v.land) + "</span></div>").join("") +
+    '<div class="ld-why">クリアした WAVE の土地は、次の WAVE のやり方で守れている分だけ残ります。<b>今の維持のタスクが落ちると減ります。</b></div>' : "";
+  // 維持:進化の倍率
+  const evoTag = w => w.evo && Math.abs(w.evo - 1) > 0.005 ? '<span class="ld-evo">×' + (Math.round(w.evo * 100) / 100) + "</span>" : "";
+  const evoTxt = w => { const l = w.evoLast; return l && l.from && l.to ? "・" + esc(l.from) + "→" + esc(l.to) : ""; };
+  const stIc = st => st === "要再設定" ? '<span class="ld-st ng">✕</span>' : st === "新規" ? '<span class="ld-st new">・</span>' : ["休止中", "達成済み", "アーカイブ", "実験終了", "待機中"].includes(st) ? '<span class="ld-st rest">‖</span>' : '<span class="ld-st ok">✓</span>';
+  const wRow = w => '<div class="ld-row">' + stIc(w.status) + "<span>" + esc(w.name || "") + evoTag(w) + "</span>" +
+      (w.status === "要再設定" ? '<span class="r ng">要再設定 → 土地を失った</span>' : w.status === "新規" ? '<span class="r">立ち上げ中<span class="ld-dots">' + [0, 1, 2].map(i => '<i class="' + (i < (w.done || 0) ? "f" : "") + '"></i>').join("") + "</span>あと" + Math.max(1, 3 - (w.done || 0)) + "回</span>"
+        : w.status === "待機中" ? '<span class="r">' + esc(w.was || "") + "のまま待機中</span>" : '<span class="r">' + esc(w.status) + evoTxt(w) + "</span>") + "</div>";
+  const evoW = live.filter(w => w.evo && Math.abs(w.evo - 1) > 0.005);
+  const wav = waves.length ? '<div class="ld-sec"><span>維持(WAVE)</span><b>維持の効き ' + pc(h) + "</b></div>" + live.filter(w => !["要再設定", "アーカイブ", "実験終了"].includes(w.status)).map(wRow).join("") +
+    (fallen.length ? '<details class="ld-fold"><summary class="ld-row"><span class="ld-st ng">✕</span><span>要再設定 ' + fallen.length + 'つ</span><span class="r ng">土地を失った ▾</span></summary>' + fallen.map(wRow).join("") + "</details>" : "") +
+    (waiting.length ? '<details class="ld-fold"><summary class="ld-row"><span class="ld-st rest">‖</span><span>待機中 ' + waiting.length + 'つ</span><span class="r">やっていないので土地なし ▾</span></summary>' + waiting.map(wRow).join("") + "</details>" : "") +
+    (evoW.length ? '<div class="ld-why">' + evoW.slice(0, 2).map(w => "「" + esc(w.name) + "」は想定を" + (w.evoLast && w.evoLast.from ? " " + esc(w.evoLast.from) + " から " + esc(w.evoLast.to) + " に" : "") + (w.evo >= 1 ? "上げた" : "下げた") + "ので、守っている土地が <b>" + (Math.round(w.evo * 100) / 100) + "倍</b>").join("、") + " になっています。</div>" : "") : "";
+  const landCard = '<div class="ld-card"><div class="pw2-r"><span class="pw2-l">この省の領土</span><div class="pw2-v"><b>' + f1(land) + "</b>" + (taken > land + 0.05 ? "<small>/ 取った土地 " + f1(taken) + "</small>" : "") + "</div></div>" + bar + leg + '<div class="ld-why">' + why.join("") + "</div>" + stg + inh + wav + "</div>";
   // 支配:治めているタスクの定着度を 0〜100 の線に。1つの世代で 20 まで
   const sc = d.scores || [], cap = x.cap || 100, avg = cap ? x.dominance * 100 / cap : 0;
-  const domCard = '<div class="pw2-r" style="margin-top:.8rem"><span class="pw2-l">この省の支配</span><div class="pw2-v"><b>' + f1(x.dominance) + "</b><small>/ 上限 " + f1(cap) + "</small></div></div>" +
+  const domCard = '<div class="pw2-r" style="margin-top:.8rem"><span class="pw2-l">この省の支配</span><div class="pw2-v"><b>' + f1(x.dominance) + "</b></div></div>" +
     (sc.length ? '<div class="dm-ax"><span class="ln"></span>' + sc.map(t => '<span class="dt" title="' + esc(t.name || "") + " " + f1(t.score) + '" style="left:' + Math.min(100, t.score) + '%"></span>').join("") + '<span class="av" style="left:' + Math.min(100, avg) + '%"></span><span class="avl" style="left:' + Math.min(100, avg) + '%">平均</span></div>' +
       '<div class="dm-tk">' + [0, 20, 40, 60, 80, 100].map(v => '<span style="left:' + v + '%;' + (v === 0 ? "transform:none" : v === 100 ? "transform:translateX(-100%)" : "") + '">' + (v === 0 ? "0" : v === 100 ? "100" : "世代" + v / 20) + "</span>").join("") + "</div>" : "") +
-    '<div class="ld-why">' + (sc.length ? "治めているタスク <b>" + sc.length + "つ</b> の定着度の平均です。立ち上げ中・落ちたタスクは入りません。1つの世代の中では 20 まで、<span class=\"ok\">世代を上げると次の段へ進みます。</span>"
+    '<div class="ld-why">' + (sc.length ? "治めているタスク <b>" + sc.length + "つ</b> の定着度の平均です。待機中・立ち上げ中・落ちたタスクは入りません。1つの世代の中では 20 まで、<span class=\"ok\">世代を上げると次の段へ進みます。</span>"
       : "治めているタスク(進行中より上の維持のタスク)がまだありません。維持のタスクを3回やって進行中にすると、支配が出ます。") + "</div>";
   const tot = N.power || 0;
   const flow = '<div class="pw2-r" style="margin-top:.8rem"><span class="pw2-l">国力への入り方</span></div><div class="pw-flow"><div>この省の領土<b>' + f1(land) + '</b></div><span>×</span><div>重要度<b>' + f1(x.weight) + '</b></div><span>×</span><div>国の支配<b>' + f1(N.dominance) + "</b></div></div>" +
