@@ -1572,7 +1572,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-02 r168";
+const APP_VERSION = "2026-12-02 r169";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -1694,6 +1694,39 @@ async function readMonths(dir, list){
 
 /* ───── 読み込み ───── */
 function status(text, err){ const s = document.getElementById("conn-status"); s.textContent = text; s.classList.toggle("err", !!err); }
+/* 前回の中身は IndexedDB に残す(localStorage は同じ場所のほかの自作アプリと容量を取り合い、いっぱいだと黙って残せないため)。
+   開いたらまずこれを出し、同期は裏で進める */
+const IDB = (() => { let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open("sho-cache", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }));
+  const tx = (mode, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction("kv", mode), q = fn(t.objectStore("kv")); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }));
+  return { get: k => Promise.race([tx("readonly", st => st.get(k)), new Promise(r => setTimeout(() => r(null), 2000))]).then(v => v ? JSON.parse(v) : null).catch(() => null),
+           set: (k, v) => tx("readwrite", st => st.put(JSON.stringify(v), k)).then(() => true).catch(() => false) }; })();
+function cachePayload(){
+  return { gov: state.gov, stats: state.stats, reviews: state.reviews, reviewShas: state.reviewShas, notes: state.notes, notesSha: state.notesSha,
+    defs: state.defs, overlay: state.overlay, overlaySha: state.overlaySha, logs: state.logs, applogs: state.applogs,
+    pages: pg.doc, pagesSha: pg.sha, tide: tide.doc, tideSha: tide.sha, amb: amb.doc, ambSha: amb.sha, staff: staff.doc, staffSha: staff.sha, sec: sec.doc, secSha: sec.sha,
+    mins: mins.doc, minsSha: mins.sha, tideState: state.tideState, depsAuto: state.depsAuto,
+    govc: { cons: gov.cons, consSha: gov.consSha, amend: gov.amend, amendSha: gov.amendSha, council: gov.council, councilSha: gov.councilSha, archive: gov.archive } };
+}
+let cacheTimer = null;
+function cacheSave(){ clearTimeout(cacheTimer); cacheTimer = setTimeout(async () => { if (await IDB.set(KEY_CACHE, cachePayload())) { try { localStorage.removeItem(KEY_CACHE); } catch (e) {} } }, 400); }
+function applyCache(c){
+  if (!c || state.fresh) return false;
+  if (c.gov) state.gov = c.gov; if (c.stats) state.stats = c.stats; state.reviews = c.reviews || {}; state.reviewShas = c.reviewShas || {};
+  state.notes = c.notes || { purposes: {} }; if (c.notesSha) state.notesSha = c.notesSha;
+  Object.keys(state.reviews).forEach(m => state.loadedMonths.add(m));
+  if (c.defs) { state.defs = c.defs; state.overlay = c.overlay || { tasks: {}, newTasks: [] }; state.overlaySha = c.overlaySha || null; state.logs = c.logs || {}; state.applogs = c.applogs || {}; }
+  if (c.pages) { pg.doc = c.pages; pg.sha = c.pagesSha || null; }
+  if (c.tide) { tide.doc = c.tide; tide.sha = c.tideSha || null; }
+  if (c.amb) { amb.doc = c.amb; amb.sha = c.ambSha || null; }
+  if (c.staff) { staff.doc = c.staff; staff.sha = c.staffSha || null; }
+  if (c.sec) { sec.doc = c.sec; sec.sha = c.secSha || null; }
+  if (c.mins) { mins.doc = c.mins; mins.sha = c.minsSha || null; }
+  if (c.tideState) state.tideState = c.tideState; if (c.depsAuto) state.depsAuto = c.depsAuto;
+  if (c.govc) { Object.assign(gov, c.govc); }
+  try { if (typeof mergeMins === "function" && mins.doc) mergeMins(); if (state.defs && pg.doc) computeTasks(); } catch (e) {}
+  return true;
+}
 async function loadAll(){
   if (!state.conn || !state.conn.token) { showView("settings"); return false; }
   status("読み込んでいます…");
@@ -1703,28 +1736,27 @@ async function loadAll(){
     state.notes = (nt.data && nt.data.purposes) ? nt.data : { purposes: {} }; state.notesSha = nt.sha;
     state.gov = g.data; state.stats = st.data || null; state.defs = d.data;
     state.overlay = o.data || { tasks: {}, newTasks: [] }; state.overlaySha = o.sha || null;
-    try { await loadSec(); } catch (e) {}
-    state.logs = await readMonths(P.log, lf);
-    state.applogs = await readMonths(P.applog, af);
-    state.reviews = {}; state.reviewShas = {}; state.loadedMonths = new Set();
-    const now = taskDay();
-    await loadReviewMonth(now.slice(0, 7));
-    await loadReviewMonth(periodStart("季", now).slice(0, 7));          // 今の3ヶ月の分
-    await loadReviewMonth(periodPrev("季", periodStart("季", now)).slice(0, 7)); // 3ヶ月の前回ぶんまで
-    await loadReviewMonth(addDays(now.slice(0, 8) + "01", -1).slice(0, 7));
-    await loadGov().catch(() => {});
-    await loadStaff().catch(() => {});
-    if (!pgQ.pending.length) await loadPages().catch(() => {});
-    await loadMins().catch(() => {});
-    await loadTide().catch(() => {});
-    await loadAmb().catch(() => {});
-    state.tideState = ((await readJson("roadmap/gov/tide_state.json").catch(() => ({}))) || {}).data || null;
+    state.fresh = true;     // ここからは読み込んだ中身(あとから前回の中身で上書きしない)
+    // 残りは同時に読む(1つずつ待たない)
+    const now = taskDay(), months = [now.slice(0, 7), periodStart("季", now).slice(0, 7), periodPrev("季", periodStart("季", now)).slice(0, 7), addDays(now.slice(0, 8) + "01", -1).slice(0, 7)];
+    const revs = {}, revShas = {};
+    await Promise.all([
+      loadSec().catch(() => {}),
+      readMonths(P.log, lf).then(v => { state.logs = v; }),
+      readMonths(P.applog, af).then(v => { state.applogs = v; }),
+      Promise.all(Array.from(new Set(months)).map(m => readJson(P.reviews + "/" + m + ".json").then(r => { revs[m] = r.data || {}; revShas[m] = r.sha; }))),
+      loadGov().catch(() => {}), loadStaff().catch(() => {}),
+      pgQ.pending.length ? Promise.resolve() : loadPages().catch(() => {}),
+      loadMins().catch(() => {}), loadTide().catch(() => {}), loadAmb().catch(() => {}),
+      readJson("roadmap/gov/tide_state.json").catch(() => ({})).then(r => { state.tideState = (r || {}).data || null; }),
+      readJson("roadmap/gov/deps_auto.json").catch(() => ({})).then(r => { state.depsAuto = (r || {}).data || null; }),
+    ]);
+    state.reviews = revs; state.reviewShas = revShas; state.loadedMonths = new Set(Object.keys(revs));
     try { const dr = JSON.parse(localStorage.getItem(KEY_DRAFT) || "null"); if (dr && !staff.draft && !currentTerm()) staff.draft = dr; } catch (err) {}
-    state.depsAuto = ((await readJson("roadmap/gov/deps_auto.json").catch(() => ({}))) || {}).data || null;
     setTimeout(fromHash, 0);      // 「#page=…」のリンクで開かれたら、そのページへ
     renderPlaces();
     computeTasks();
-    lsSet(KEY_CACHE, { gov: state.gov, stats: state.stats, reviews: state.reviews, reviewShas: state.reviewShas, notes: state.notes });
+    cacheSave();
     status("読み込みました");
     render();
     return true;
@@ -5965,7 +5997,7 @@ async function commitReview(month, mutate, quiet){
   for (let i = 0; i < 3; i++) {
     try {
       state.reviewShas[month] = await writeJson(path, state.reviews[month] || {}, state.reviewShas[month] || null);
-      lsSet(KEY_CACHE, { gov: state.gov, stats: state.stats, reviews: state.reviews, reviewShas: state.reviewShas });
+      cacheSave();
       return true;
     } catch (e) {
       if ((e.status === 409 || e.status === 422) && i < 2) {
@@ -5991,7 +6023,7 @@ async function saveNotes(mutate){
     try {
       mutate(state.notes);
       state.notesSha = await writeJson(NOTES, state.notes, state.notesSha);
-      lsSet(KEY_CACHE, { gov: state.gov, stats: state.stats, reviews: state.reviews, reviewShas: state.reviewShas, notes: state.notes });
+      cacheSave();
       return true;
     } catch (e) {
       if ((e.status === 409 || e.status === 422) && i < 2) {
@@ -6010,7 +6042,7 @@ async function savePurpose(tag, text){
     try {
       state.notes.purposes = Object.assign({}, state.notes.purposes, { [tag]: text });
       state.notesSha = await writeJson(NOTES, state.notes, state.notesSha);
-      lsSet(KEY_CACHE, { gov: state.gov, stats: state.stats, reviews: state.reviews, reviewShas: state.reviewShas, notes: state.notes });
+      cacheSave();
       return true;
     } catch (e) {
       if ((e.status === 409 || e.status === 422) && i < 2) {
@@ -6184,11 +6216,9 @@ function boot(){
   document.getElementById("c-repo").value = c ? c.repo : "notion-daily";
   document.getElementById("c-branch").value = c ? c.branch : "main";
   document.getElementById("c-token").value = c ? c.token : "";
-  const cache = lsGet(KEY_CACHE, null);
-  if (cache) { state.gov = cache.gov; state.stats = cache.stats; state.reviews = cache.reviews || {}; state.reviewShas = cache.reviewShas || {};
-               state.notes = cache.notes || { purposes: {} };
-               Object.keys(state.reviews).forEach(m => state.loadedMonths.add(m)); render(); }
-  if (c && c.token) { state.conn = c; loadAll(); } else showView("settings");
+  // 前回の中身をまず出す(前の版の localStorage も読む)。そのあと同期
+  if (applyCache(lsGet(KEY_CACHE, null))) render();
+  if (c && c.token) { state.conn = c; IDB.get(KEY_CACHE).then(v => { if (applyCache(v)) render(); }).finally(() => loadAll()); } else showView("settings");
 }
 /* ───────── 手順書(手順録とのつながり) ─────────
    手順書を作るのは手順録。省は notion-daily の roadmap/apps/tejunroku/data.json を読むだけ。
