@@ -1625,7 +1625,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-03 r174";
+const APP_VERSION = "2026-12-03 r175";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -1897,11 +1897,15 @@ function shikumiHtml(){
     '<path d="M30 18 v80" stroke="' + W + '" stroke-width="3"/><text x="24" y="60" text-anchor="middle" font-size="10.5" fill="' + W + '" transform="rotate(-90 24 60)">国の支配</text>' +
     '<text x="252" y="50" font-size="11" fill="var(--sub)">広さ × 深さ</text><text x="252" y="66" font-size="11" fill="var(--sub)">÷ 100</text></svg>';
   // 進化
-  const evo = '<svg viewBox="0 0 320 136" class="sk-svg"><g font-size="10.5" fill="var(--sub)"><text x="20" y="12">進化の前</text><text x="186" y="12">進化のあと</text></g>' +
-    '<rect x="20" y="40" width="60" height="60" rx="5" fill="' + S + '" opacity=".85"/><rect x="88" y="22" width="24" height="78" rx="5" fill="' + W + '" opacity=".85"/><text x="50" y="114" text-anchor="middle" font-size="10" fill="var(--sub)">重み 1</text><text x="100" y="114" text-anchor="middle" font-size="10" fill="var(--sub)">定着度 130</text>' +
-    '<path d="M128 62 h40" stroke="var(--ink)" stroke-width="2" marker-end="url(#ska)"/><defs><marker id="ska" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="var(--ink)"/></marker></defs>' +
-    '<rect x="186" y="22" width="78" height="78" rx="5" fill="' + S + '" opacity=".85"/><rect x="272" y="40" width="24" height="60" rx="5" fill="' + W + '" opacity=".85"/><text x="225" y="114" text-anchor="middle" font-size="10" fill="var(--sub)">重み ×1.3</text><text x="284" y="114" text-anchor="middle" font-size="10" fill="var(--sub)">100</text>' +
-    '<text x="160" y="132" text-anchor="middle" font-size="10.5" fill="var(--ink)">重みは出来の分だけ大きく、定着度は100前後から数え直し</text></svg>';
+  const evoP = (x0, lab, line, val) => '<text x="' + x0 + '" y="12" font-size="10.5" fill="var(--sub)">' + lab + '</text>' +
+    '<rect x="' + (x0 + 10) + '" y="' + (106 - val * 0.6) + '" width="40" height="' + (val * 0.6) + '" rx="5" fill="' + W + '" opacity=".85"/>' +
+    '<line x1="' + x0 + '" x2="' + (x0 + 110) + '" y1="' + (106 - line * 0.6) + '" y2="' + (106 - line * 0.6) + '" stroke="' + OK + '" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+    '<text x="' + (x0 + 56) + '" y="' + (103 - line * 0.6) + '" font-size="9.5" fill="' + OK + '">想定どおり ' + line + '</text>' +
+    '<text x="' + (x0 + 30) + '" y="120" text-anchor="middle" font-size="10" fill="var(--sub)">定着度 ' + val + '</text>';
+  const evo = '<svg viewBox="0 0 320 140" class="sk-svg">' + evoP(14, "進化の前(量はいつも65くらい)", 100, 130) +
+    '<path d="M138 62 h34" stroke="var(--ink)" stroke-width="2" marker-end="url(#ska)"/><defs><marker id="ska" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="var(--ink)"/></marker></defs>' +
+    evoP(186, "進化のあと(新しい想定で50 → ×1.3)", 130, 130) +
+    '<text x="160" y="136" text-anchor="middle" font-size="10.5" fill="var(--ink)">重みも定着度もそのまま。想定どおりの線だけが上がる</text></svg>';
   // 重要度:省の土地 × 重要度 を足して国の領土
   const imp = '<svg viewBox="0 0 320 124" class="sk-svg">' + [["英語", 7, 4.0], ["数学", 2, 3.5], ["健康", 3, 3.4]].map(([n, l, w], i) => { const y = 8 + i * 34; return '<text x="0" y="' + (y + 15) + '" font-size="11" fill="var(--ink)">' + n + '</text><rect x="34" y="' + (y + 3) + '" width="' + (l * 12) + '" height="16" rx="4" fill="' + S + '" opacity=".8"/><text x="' + (40 + l * 12) + '" y="' + (y + 15) + '" font-size="10.5" fill="var(--sub)">× 重要度 ' + w + '</text><rect x="' + (210) + '" y="' + (y + 3) + '" width="' + (l * w * 2.6) + '" height="16" rx="4" fill="' + S + '"/>'; }).join("") +
     '<path d="M196 4 v100" stroke="#E3DCCD" stroke-dasharray="3 3"/><text x="210" y="120" font-size="10.5" fill="var(--sub)">足すと国の領土</text><text x="34" y="120" font-size="10.5" fill="var(--sub)">省の土地</text></svg>';
@@ -1926,7 +1930,7 @@ function shikumiHtml(){
     card("2", "国の領土 = 省の土地 × 重要度", imp, "重要度は省ごとに、時勢(気持ちの記録)と依存(省どうしのつながり)から毎朝決まる。") +
     part("1回の働き") +
     card("3", "1回の出来", deki, "STAGE も WAVE も、同じ物差し。想定(50点)は、タスクを作るときに自分で決めたもの。") +
-    card("4", "重み", wt, "大きい仕事ほど、1回で取れる土地が大きい。") +
+    card("4", "重み", wt, "大きい仕事ほど、1回で取れる土地が大きい。重みは領土にだけ効き、進化しても変わらない。") +
     part("広さ(領土)") +
     card("5", "領土を広げる", land, "STAGE の土地は、やった日の重みで帳簿に残る。まだやっていない STAGE は「見込み」で出る。") +
     card("6", "領土を守る", keep, "") +
@@ -1934,7 +1938,7 @@ function shikumiHtml(){
     part("深さ(支配)") +
     card("8", "支配 = 定着度の平均", dom, "治めている WAVE(進行中・定着・熟達など)の定着度を、重み × 省の重要度 で重みづけして平均する。上限はない。") +
     card("9", "タスクの段階", ladder, "立て直すと新規に戻る。殿堂入りは、極めて毎日の記録をやめたもの(最後の定着度のまま数える)。") +
-    card("10", "進化(想定を上げる)", evo, "倍率 = 今の想定でやった回の出来の平均。定着度は新しい想定になった日から数え直す。") +
+    card("10", "進化(想定を上げる)", evo, "倍率 = 今の想定でやった回の出来の平均。量・質の付け方は今までどおり(新しい想定 = 50)で、その記録に倍率をかけて、最初の想定の物差しで数える。進化した瞬間の国力は変わらず、新しい想定を超え続けると上がる。") +
     part("減るとき") +
     card("11", "失うとき", rows([["✕", "var(--shu)", "WAVE が要再設定", "その WAVE の土地は0。維持の効きも下がる"], ["↓", W, "維持の効きが下がる", "守れない STAGE の土地が灰色のしまに"], ["‖", "var(--sub)", "待機中(ページが進行中でない)", "土地も維持の効きもなし"], ["◇", OK, "休止中・達成済み", "自分の土地は残す。維持の効きには数えない"], ["□", "var(--sub)", "アーカイブ", "WAVE の土地は0。STAGE で取った分は帳簿に残る"], ["↻", OK, "立て直す", "新規からやり直し。また守れるようになる"]]), "防衛省(ALERT・RAID)は国力に入らない。");
 }
@@ -2027,7 +2031,7 @@ function natMinHtml(m){
   const wav = waves.length ? '<div class="ld-sec"><span>維持(WAVE)</span><b>維持の効き ' + pc(h) + "</b></div>" + live.filter(w => !["要再設定", "アーカイブ", "実験終了"].includes(w.status)).map(wRow).join("") +
     (fallen.length ? '<details class="ld-fold"><summary class="ld-row"><span class="ld-st ng">✕</span><span>要再設定 ' + fallen.length + 'つ</span><span class="r ng">土地を失った ▾</span></summary>' + fallen.map(wRow).join("") + "</details>" : "") +
     (waiting.length ? '<details class="ld-fold"><summary class="ld-row"><span class="ld-st rest">‖</span><span>待機中 ' + waiting.length + 'つ</span><span class="r">やっていないので土地なし ▾</span></summary>' + waiting.map(wRow).join("") + "</details>" : "") +
-    (evoW.length ? '<div class="ld-why">' + evoW.slice(0, 2).map(w => "「" + esc(w.name) + "」は想定を" + (w.evoLast && w.evoLast.from ? " " + esc(w.evoLast.from) + " から " + esc(w.evoLast.to) + " に" : "") + (w.evo >= 1 ? "上げた" : "下げた") + "ので、守っている土地が <b>" + (Math.round(w.evo * 100) / 100) + "倍</b>").join("、") + " になっています。</div>" : "") : "";
+    (evoW.length ? '<div class="ld-why">' + evoW.slice(0, 2).map(w => "「" + esc(w.name) + "」は想定を" + (w.evoLast && w.evoLast.from ? " " + esc(w.evoLast.from) + " から " + esc(w.evoLast.to) + " に" : "") + (w.evo >= 1 ? "上げた" : "下げた") + "ので、記録を <b>×" + (Math.round(w.evo * 100) / 100) + "</b> して数えています(想定どおりの線が " + Math.round(w.evo * 100) + ")").join("、") + "。</div>" : "") : "";
   const landCard = '<div class="ld-card"><div class="pw2-r"><span class="pw2-l">この省の領土</span><div class="pw2-v"><b>' + f1(land) + "</b>" + (taken > land + 0.05 ? "<small>/ 取った土地 " + f1(taken) + "</small>" : "") + "</div></div>" + bar + leg + '<div class="ld-why">' + why.join("") + "</div>" + stg + inh + wav + "</div>";
   // 支配:治めているタスクの定着度(想定を果たせた割合。100 = 想定どおり、上限なし)を線に
   const sc = d.scores || [], cap = x.cap || 100, avg = cap ? x.dominance * 100 / cap : 0, axMax = Math.max(100, Math.ceil(Math.max(avg, ...sc.map(t => +t.score || 0)) / 20) * 20), ax = v => Math.min(100, v / axMax * 100);
@@ -5368,7 +5372,7 @@ function renderPage(box, p){
         return '<div class="tr2 k-' + k + (wait ? " waiting" : "") + '"><div class="tr2-r">' + (typeof lead === "string" ? lead : "") +
           (pg.renaming === t.def.id ? '<span class="tren"><input id="tren-in" value="' + esc(t.def.name) + '"><button type="button" class="btn sm" data-tren-save="' + id + '">保存</button><button type="button" class="linkbtn" data-tren-x>やめる</button></span>'
             : '<span class="tr2-nm">' + (wait ? '<span class="tr2-wt">待機中</span>' : "") + tentaiNameHtml(t.def.name) + (typeof also === "string" ? also : "") + "</span>" + (cond && cond.id ? condFlag(cond) : "") +
-              (holdOf(t.def.id) != null && k !== "fall" ? '<span class="tr2-hd" title="定着度:直近' + SETTLE_N + '回で想定を果たせた割合(100 = 想定どおり)">' + Math.round(holdOf(t.def.id)) + "</span>" : "") + '<span class="tr2-bd">' + (k === "fall" ? "要再設定" : t.streak + "日") + '</span><span class="tr2-tot">計' + tot + "</span>" +
+              (holdOf(t.def.id) != null && k !== "fall" ? '<span class="tr2-hd" title="定着度:直近' + SETTLE_N + '回の出来の平均(最初の想定どおり = 100。進化すると想定どおりの線が上がる)">' + Math.round(holdOf(t.def.id)) + "</span>" : "") + '<span class="tr2-bd">' + (k === "fall" ? "要再設定" : t.streak + "日") + '</span><span class="tr2-tot">計' + tot + "</span>" +
               '<button type="button" class="tr2-more" data-tmore="' + id + '" aria-expanded="' + open + '" aria-label="操作">' + tkIc("dots") + "</button>") + "</div>" +
           (open ? acts : "") + "</div>" + (pg.splitting === t.def.id ? tentaiFormHtml(t) : "") + (pg.holdForm === t.def.id ? holdFormHtml(p, t, ts) : ""); };
       const linkSel = (() => { const have = new Set(ts.map(t => t.def.id)), tg = rootTag(p);
