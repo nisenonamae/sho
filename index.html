@@ -1572,6 +1572,14 @@ body.hy-full .hy-legacy{display:none}
 .dep2s{display:flex;flex-wrap:wrap;gap:.3rem}
 .dep2{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:.1rem .55rem .1rem .2rem;font-size:.8rem}
 .dep2 b{font-variant-numeric:tabular-nums}.dep2.neg{border-color:#E3B4A8;color:var(--shu)}.dep2.uns{opacity:.55;border-style:dashed}
+.hole-ask{position:fixed;inset:0;z-index:90;background:rgba(30,26,22,.35);display:flex;align-items:flex-end;justify-content:center;padding:1rem}
+.hole-ask .ha-in{width:100%;max-width:440px;background:#fff;border-radius:18px;padding:.9rem .8rem .7rem;display:flex;flex-direction:column;gap:.5rem;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.hole-ask .ha-in>b{font-size:.92rem;margin:0 .2rem .2rem}
+.hole-ask [data-ha]{display:flex;align-items:center;gap:.65rem;text-align:left;border:1px solid #DCD5C7;background:#FBF9F4;border-radius:14px;padding:.6rem .7rem;font:inherit;color:#26221E;cursor:pointer}
+.hole-ask [data-ha] i{flex:0 0 auto;width:2.1rem;height:2.1rem;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800}
+.hole-ask .h0{background:#F4E4E0;color:#B5432F}.hole-ask .hx{background:#EDE8DE;color:#6E665C}
+.hole-ask [data-ha] span{display:flex;flex-direction:column}.hole-ask [data-ha] small{font-size:.74rem;color:#6E665C;line-height:1.45}
+.hole-ask .ha-x{justify-content:center;background:none;border:none;color:#6E665C;padding:.35rem}
 </style>
 </head>
 <body>
@@ -1625,7 +1633,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-03 r176";
+const APP_VERSION = "2026-12-03 r177";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -1940,7 +1948,7 @@ function shikumiHtml(){
     card("9", "タスクの段階", ladder, "立て直すと新規に戻る。殿堂入りは、極めて毎日の記録をやめたもの(最後の定着度のまま数える)。") +
     card("10", "進化(想定を上げる)", evo, "倍率 = 今の想定でやった回の出来の平均。量・質の付け方は今までどおり(新しい想定 = 50)で、その記録に倍率をかけて、最初の想定の物差しで数える。進化した瞬間の国力は変わらず、新しい想定を超え続けると上がる。") +
     part("減るとき") +
-    card("11", "失うとき", rows([["✕", "var(--shu)", "WAVE が要再設定", "その WAVE の土地は0。維持の効きも下がる"], ["↓", W, "維持の効きが下がる", "守れない STAGE の土地が灰色のしまに"], ["‖", "var(--sub)", "待機中(ページが進行中でない)", "土地も維持の効きもなし"], ["◇", OK, "休止中・達成済み", "自分の土地は残す。維持の効きには数えない"], ["□", "var(--sub)", "アーカイブ", "WAVE の土地は0。STAGE で取った分は帳簿に残る"], ["↻", OK, "立て直す", "新規からやり直し。また守れるようになる"]]), "防衛省(ALERT・RAID)は国力に入らない。");
+    card("11", "失うとき", rows([["✕", "var(--shu)", "WAVE が要再設定", "その WAVE の土地は0。維持の効きも下がる"], ["↓", W, "維持の効きが下がる", "守れない STAGE の土地が灰色のしまに"], ["‖", "var(--sub)", "待機中(ページが進行中でない)", "土地も維持の効きもなし"], ["◇", OK, "休止中・達成済み", "自分の土地は残す。休止で「いつか戻る」を選ぶと、再開するまで定着度0で残る"], ["□", "var(--sub)", "アーカイブ", "WAVE の土地は0。STAGE で取った分は帳簿に残る。WAVE は「代わりを立てる」を選ぶと、代わりが進行中になるまで定着度0で残る"], ["↻", OK, "立て直す", "新規からやり直し。また守れるようになる"]]), "防衛省(ALERT・RAID)は国力に入らない。");
 }
 function shikumiOpen(){
   let el = document.getElementById("shikumi");
@@ -2793,10 +2801,28 @@ function unlinkedBlockHtml(list, key, title, note, rowExtra){
     '<button type="button" class="btn sm ul-del" data-ul-del="' + esc(key) + '">選んだものを削除(<span data-ul-n="' + esc(key) + '">0</span>件)</button></div></div></details>';
 }
 // まとめてアーカイブにする / アーカイブから新規として戻す(状況の操作として、今日の日付で積む)
+// WAVE をアーカイブ・休止するとき:代わりが立つまで(再開するまで)定着度0として計算に残すか、外すかを選ぶ
+const isWaveDef = d => { const labs = ((d && d.waves) || []).map(w => String((w && w.label) || w || "").replace(/\s/g, "").toUpperCase()); return labs.some(l => l.startsWith("WAVE")) || !labs.some(l => l.startsWith("STAGE")); };
+function waveHoleAsk(kind, n){
+  return new Promise(res => {
+    const el = document.createElement("div"); el.className = "hole-ask";
+    const arch = kind === "archive", many = n > 1 ? "(WAVE " + n + "件)" : "";
+    el.innerHTML = '<div class="ha-in" role="dialog" aria-label="計算への残し方"><b>' + (arch ? "アーカイブする WAVE" : "休止する WAVE") + many + 'を、国力の計算でどう扱う?</b>' +
+      '<button type="button" data-ha="hole"><i class="h0">0</i><span><b>' + (arch ? "代わりを立てる" : "いつか戻る") + '</b><small>' + (arch ? "同じページの代わりのタスクが進行中になるまで、定着度0として残す" : "再開するまで、定着度0として残す") + '</small></span></button>' +
+      '<button type="button" data-ha="out"><i class="hx">−</i><span><b>' + (arch ? "もう要らない・実験だった" : "今は要らない") + '</b><small>支配と維持の効きの計算から外す</small></span></button>' +
+      '<button type="button" class="ha-x" data-ha="x">やめる</button></div>';
+    const done = v => { el.remove(); res(v); };
+    el.addEventListener("click", e => { const b = e.target.closest("[data-ha]"); if (b) done(b.dataset.ha === "x" ? null : b.dataset.ha); else if (e.target === el) done(null); });
+    document.body.appendChild(el);
+  });
+}
 async function bulkStatus(ids, kind){
   const ts = ids.map(id => state.tasks.find(x => x.def.id === id)).filter(Boolean); if (!ts.length) return false;
   const D = taskDay();
+  const waves = new Set(kind === "archive" ? ts.filter(t => isWaveDef(t.def)).map(t => t.def.id) : []);
+  const hole = waves.size ? await waveHoleAsk("archive", waves.size) : null; if (waves.size && !hole) return false;
   const ok = await overlayWrite(ov => { ts.forEach(t => { const o = ov.tasks[t.def.id] = Object.assign({}, ov.tasks[t.def.id] || {});
+    if (waves.has(t.def.id)) { if (hole === "hole") o.hole = { kind: "archive", date: D }; else delete o.hole; } else if (kind !== "archive") delete o.hole;
     o.events = (o.events || []).filter(x => x.date !== D).concat([kind === "archive" ? { date: D, status: "アーカイブ" } : { date: D, status: "新規", set: { miss: 0 } }]); }); });
   if (ok) ts.forEach(t => logPlan(t.def.ministries, kind === "archive" ? "タスクをアーカイブにした" : kind === "rebuild" ? "タスクを立て直した" : "タスクを戻した", t.def.id, t.def.name));
   return ok ? ts.length : false;
