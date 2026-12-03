@@ -1227,6 +1227,38 @@ body.hy-full .hy-legacy{display:none}
 .pb2-st i{width:.5rem;height:.5rem;border-radius:50%}.pb2-st .ar{opacity:.75;font-size:.66rem}
 .pb2-cd{display:flex;gap:3px;flex-wrap:wrap;flex:1;min-width:0}.pb2-cd i{width:.6rem;height:.6rem;border-radius:3px;background:rgba(255,255,255,.25)}.pb2-cd i.on{background:#FFD66B}
 .pb2-cnt{font-size:.76rem;font-weight:700;font-variant-numeric:tabular-nums}.pb2-cnt.none{font-weight:400;opacity:.75}
+/* r171 まとまり・その場で直す */
+.pb2-st.auto{cursor:default}
+.ug-dots{display:flex;gap:4px;flex:1;min-width:0;flex-wrap:wrap}.ug-dots i{width:.75rem;height:.75rem;border-radius:4px;background:rgba(255,255,255,.25)}.ug-dots i.on{background:#FFD66B}
+.ug{display:flex;flex-direction:column;gap:.45rem;margin:0 0 .6rem}
+.ugu{display:flex;align-items:center;gap:.6rem;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:.5rem .6rem;text-decoration:none;color:var(--ink)}
+.ugu .no{flex:0 0 auto;width:2.5rem;height:2.5rem;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:.84rem}
+.ugu .bd{flex:1;min-width:0;display:flex;flex-direction:column}.ugu .tt{font-weight:700;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ugu .tt.none{color:#A59C8E;font-weight:400}
+.ugu .mt{display:flex;gap:.7rem;margin-top:.15rem;font-size:.72rem;color:var(--sub);align-items:center}
+.ugu .mt>span{display:inline-flex;align-items:center;gap:.2rem}.ugu .mt svg{width:.85rem;height:.85rem}
+.ugu .cdots{display:inline-flex;gap:2px;flex-wrap:wrap}.ugu .cdots i{width:.5rem;height:.5rem;border-radius:2px;background:#E3DCCD}.ugu .cdots i.on{background:#3D8A5A}
+.ugu .wt{color:#B07A1E}
+.ugu .stp{flex:0 0 auto;display:inline-flex;align-items:center;gap:.25rem;font-size:.72rem;font-weight:700;border-radius:999px;padding:.05rem .55rem;background:#F1EEE7;color:#5A534A}.ugu .stp i{width:.45rem;height:.45rem;border-radius:50%}
+.ugadd{display:flex;align-items:center;justify-content:center;gap:.35rem;border:1.5px dashed #CFC6B5;border-radius:14px;padding:.65rem;color:var(--sub);font:inherit;font-weight:700;font-size:.86rem;background:transparent;cursor:pointer}.ugadd svg{width:16px;height:16px}
+.pb2-name-in{flex:1 1 100%;box-sizing:border-box;max-width:100%;min-width:0;border:none;border-radius:8px;background:rgba(255,255,255,.96);color:var(--ink);font:inherit;font-size:1rem;font-weight:700;padding:.25rem .5rem;outline:3px solid rgba(255,214,107,.85)}
+.pb2-menu2{margin-top:.5rem;background:#fff;color:var(--ink);border-radius:12px;padding:.25rem;display:flex;flex-direction:column}
+.pb2-menu2 button{display:flex;align-items:center;gap:.55rem;border:none;background:none;font:inherit;font-size:.86rem;padding:.5rem .55rem;border-radius:8px;text-align:left;color:var(--ink);cursor:pointer}
+.pb2-menu2 button:hover{background:#F6F3EC}.pb2-menu2 svg{width:17px;height:17px;color:var(--sub);flex:0 0 auto}
+.pb2-menu2 .tx{display:flex;flex-direction:column}.pb2-menu2 .tx small{color:var(--sub);font-size:.68rem}
+.pb2-menu2 .tg{margin-left:auto;flex:0 0 auto;width:2rem;height:1.15rem;border-radius:999px;background:#E3DCCD;position:relative}.pb2-menu2 .tg::after{content:"";position:absolute;left:2px;top:2px;width:.85rem;height:.85rem;border-radius:50%;background:#fff;transition:left .15s}
+.pb2-menu2 [aria-pressed="true"] .tg{background:#3D8A5A}.pb2-menu2 [aria-pressed="true"] .tg::after{left:calc(100% - .85rem - 2px)}
+.pb2-menu2 .sep{height:1px;background:#EEE9DF;margin:.2rem .3rem}
+.pb2-menu2 .del,.pb2-menu2 .del svg{color:var(--shu)}
+.th-ed{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:.55rem .6rem;margin:0 0 .5rem}
+.th-ed .row{display:flex;gap:.5rem;align-items:flex-start;margin-bottom:.4rem}
+.th-ed .ic{flex:0 0 auto;width:1.6rem;height:1.6rem;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--pc) 14%,#fff);color:var(--pc)}.th-ed .ic svg{width:1rem;height:1rem}
+.th-ed textarea,.th-ed input:not([type=hidden]),.an2-ed textarea,.me2 textarea{flex:1;min-width:0;box-sizing:border-box;border:1px solid #E3DCCD;border-radius:10px;padding:.4rem .55rem;font:inherit;font-size:.88rem;background:#FCFBF8;color:var(--ink)}
+.th-ed textarea{min-height:2.6rem;resize:vertical}
+.btns{display:flex;gap:.4rem;justify-content:flex-end;align-items:center;margin-top:.35rem}
+.sbtn{border:none;border-radius:999px;padding:.32rem .95rem;font:inherit;font-size:.8rem;font-weight:700;background:var(--ink);color:#fff;cursor:pointer}.sbtn.gh{background:#EDE8DE;color:#5A534A}.sbtn.dl{background:none;color:var(--shu);margin-right:auto;padding-left:.2rem}
+.an2-ed{margin-top:.35rem}.an2-ed textarea{width:100%;min-height:4rem;resize:vertical}
+.me2 textarea{width:100%;min-height:14rem;margin-top:.35rem;resize:vertical;font-size:.86rem;line-height:1.6}
+.me2-tools{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.4rem}.me2-tools button{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--rule);background:#fff;border-radius:999px;padding:.2rem .65rem;font:inherit;font-size:.74rem;color:var(--sub);cursor:pointer}.me2-tools svg{width:13px;height:13px}
 .pb2-menu{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
 .pb2-menu button{display:inline-flex;align-items:center;gap:.3rem;border:none;background:rgba(255,255,255,.92);color:var(--ink);border-radius:10px;padding:.2rem .6rem;font:inherit;font-size:.76rem;cursor:pointer}
 .pb2-menu button svg{width:14px;height:14px;color:var(--sub)}
@@ -1573,7 +1605,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-03 r170";
+const APP_VERSION = "2026-12-03 r171";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -5177,7 +5209,7 @@ function renderPage(box, p){
     '<div class="crumb">' + esc(m ? m.name : "") + tr.map(x => ' › <a href="#" data-goto-page="' + x.id + '">' + esc(x.label || x.title || "(無題)") + "</a>").join("") + "</div>";
   if (isAlert(p)) { renderAlert(box, p, h); return; }
   if (isRaid(p)) { renderRaid(box, p, h); return; }
-  if (pg.edit) {
+  if (pg.edit && !isSW && !isG) {
     h += '<div class="pg-edit"><div class="grid2">' + (isG ? "" : '<div class="f"><label>名前</label><input id="pg-title" value="' + esc(p.title) + '"></div>') +
       (isSW ? '<div class="f"><label>状態</label><select id="pg-status">' + PST.map(x => "<option" + (x === stOf(p) ? " selected" : "") + ">" + x + "</option>").join("") + "</select></div>" : "") + "</div>" +
       (isSW && partsOf(p).length > 1 ? '<p class="panel-e">主題・タスク内容は、区分ごとに直します。</p>' : "") +
@@ -5192,20 +5224,11 @@ function renderPage(box, p){
     const kids = childrenOf(p.id);
     const panel = (title, right, body) => '<section class="panel"><div class="panel-h"><span>' + title + "</span><span class=\"ph-r\">" + right + '</span></div><div class="panel-b">' + body + "</div></section>";
     const empty = t => '<div class="panel-e">' + t + "</div>";
-    if (isSW) h = '<div class="pb2-nav"><button type="button" class="back" data-page-back>‹ ' + esc(m ? m.name : "省") + "</button>" + tr.slice(0, -1).map(x => '<span>›</span><a href="#" data-goto-page="' + x.id + '">' + esc(x.label || x.title || "(無題)") + "</a>").join("") + "</div>";
+    if (isSW || isG) h = '<div class="pb2-nav"><button type="button" class="back" data-page-back>‹ ' + esc(m ? m.name : "省") + "</button>" + tr.slice(0, -1).map(x => '<span>›</span><a href="#" data-goto-page="' + x.id + '">' + esc(x.label || x.title || "(無題)") + "</a>").join("") + "</div>";
     else h += '<div class="pg-head"><span class="pk pk-' + p.kind + '">' + (isSW || isG ? esc(isG ? p.kind : p.label) : "ページ") + "</span>" +
       (isG ? "<h2>" + esc(p.label) + "</h2>" : p.title ? "<h2>" + esc(p.title) + "</h2>" : '<h2><button type="button" class="linkbtn big" data-page-edit>名前を付ける</button></h2>') +
-      '<button type="button" class="btn ghost sm" data-page-edit>直す</button></div>' +
-      (isG ? '<div class="gstat"><span class="pst st-' + esc(stOf(p)) + '">' + esc(stOf(p)) + "</span>" + gaugeHtml(p, true) + "<span>状態は中身から自動で決まります</span></div>" : "");
-    if (isG) {
-      // まとまり:中身(◯-1、◯-2…)を並べる
-      const units = childrenOf(p.id).filter(isUnit).sort(byLabel);
-      h += panelHtml("中身", '<button type="button" class="linkbtn" data-page-new="' + p.kind + '" data-page-parent="' + p.id + '">+ ' + esc(p.label) + "-" + (units.length + 1) + "を足す</button>",
-        units.length ? units.map(u => { const ts = tasksFor(tag, u.label, u.id), w = ts.filter(t => t.waiting).length;
-          return '<a href="#" class="unit" data-goto-page="' + u.id + '"><span class="u-lab">' + esc(u.label) + '</span><span class="u-tt">' + esc(u.title || (u.theme || "").split("\n")[0] || "") + "</span>" +
-            '<span class="pst st-' + esc(stOf(u)) + '">' + esc(stOf(u)) + '</span><span class="u-meta">' + gaugeHtml(u) + (ts.length ? "<span>タスク " + ts.length + (w ? "(待機中 " + w + ")" : "") + "</span>" : "") + "</span></a>"; }).join("")
-          : emptyHtml("まだありません。"));
-    }
+      '<button type="button" class="btn ghost sm" data-page-edit>直す</button></div>';
+    if (isG) h += groupViewHtml(p, tag);
     if (isSW) {
       const st = stOf(p);
       // 区分:主題・タスク内容・クリア条件・タスクが違うものを、STAGE1-1 の中で分ける
@@ -5251,14 +5274,14 @@ function renderPage(box, p){
       h += unitViewHtml(p, { tag, m, st, parts, multi, ts, taskRow, condRows, linkSel, arch, gateNote });
     }
     const hasBody = String(p.body || "").trim();
-    if (isSW) {} else if (isG) { if (hasBody) h += panelHtml("メモ", '<button type="button" class="linkbtn" data-page-edit>直す</button>', '<div class="pbody">' + renderPageBody(p) + "</div>"); }
+    if (isSW) {} else if (isG) { if (pg.edit) h += memoEditHtml(p); else if (hasBody) h += '<div class="pg2-card an2" style="--c:' + colorOf(tag) + '"><div class="an2-h"><i>' + pgIc("memo") + '</i><b>メモ</b><button type="button" class="ed" data-page-edit aria-label="メモを直す">' + pgIc("pen") + '</button></div><div class="pbody">' + renderPageBody(p) + "</div></div>"; }
     else h += panelHtml("本文", '<button type="button" class="linkbtn" data-page-edit>' + (hasBody ? "直す" : "+ 書く") + "</button>", hasBody ? '<div class="pbody">' + renderPageBody(p) + "</div>" : emptyHtml("まだありません。見出し・箇条書き・表・アプリを置けます。"));
     const otherKids = kids.filter(k => !(isG && isUnit(k)));
     if (!isSW && !isG) h += panelHtml("この下のページ", '<button type="button" class="linkbtn" data-page-new="page" data-page-parent="' + p.id + '">+ 足す</button>',
       kids.length ? '<div class="dgrid">' + kids.map(k => k.kind === "page" ? docCard(k) : '<a href="#" class="dcard" data-goto-page="' + k.id + '"><b>' + esc(k.label) + " " + esc(k.title || "") + '</b><span class="dmeta">' + esc(stOf(k)) + "</span></a>").join("") + "</div>" : emptyHtml("まだありません。"));
     else if (!isSW && otherKids.filter(k => k.kind === "page").length) h += panelHtml("資料", "", '<div class="dgrid">' + otherKids.filter(k => k.kind === "page").map(docCard).join("") + "</div>");
     // その他:この下に足す・リンク・消す(STAGE1-1 などは、帯の ⋯ の中)
-    if (!isSW) h += '<details class="pg-more"><summary>その他</summary><div class="pt-new">' +
+    if (!isSW && !isG) h += '<details class="pg-more"><summary>その他</summary><div class="pt-new">' +
       '<button type="button" class="btn ghost sm" data-page-new="page" data-page-parent="' + p.id + '">この下にページを足す</button></div>' +
       '<div class="pg-foot"><span>このページのリンク</span><input readonly value="' + esc(pageUrl(p.id)) + '" onclick="this.select()"><button type="button" class="btn ghost sm" data-page-del style="border-color:var(--shu);color:var(--shu)">このページを消す</button></div></details>';
   }
@@ -5275,46 +5298,91 @@ const PG_IC = { task: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d=
   pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', check: '<path d="M5 12l5 5 9-10"/>', plus: '<path d="M12 5v14M5 12h14"/>', proc: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/>' };
 const pgIc = (k, w) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (PG_IC[k] || RV_IC[k]) + "</svg>";
 const ST_DOT = { "作成中": "#B9AE98", "進行中": "#8EE0A8", "クリア": "#FFD66B", "中止": "#E7A99B" };
+
+/* ───── まとまり(STAGE1)・中身(STAGE1-1)の、その場で直す部品(r171) ───── */
+const pbNameHtml = p => pg.nameEdit === p.id ? '<input class="pb2-name-in" id="pb-name" value="' + esc(p.title || "") + '" placeholder="名前" autocomplete="off" enterkeyhint="done">'
+  : p.title ? '<span class="pb2-n">' + esc(p.title) + "</span>" : '<button type="button" class="pb2-n pb2-name" data-pb-rename>名前を付ける</button>';
+function pbMenu2(p){
+  const unit = isUnit(p), stg = String(p.label || "").replace(/\s/g, "").toUpperCase().startsWith("STAGE"), memo = String(p.body || "").trim();
+  return '<div class="pb2-menu2">' +
+    '<button type="button" data-pb-rename>' + tkIc("rename") + "名前を" + (p.title ? "直す" : "付ける") + "</button>" +
+    (unit ? '<button type="button" data-part-add>' + pgIc("plus") + "区分を足す</button>" : '<button type="button" data-page-edit>' + pgIc("pen") + "メモを" + (memo ? "直す" : "書く") + "</button>") +
+    '<button type="button" data-page-new="page" data-page-parent="' + p.id + '">' + pgIc("memo") + "この下にページを足す</button>" +
+    '<button type="button" data-pb-link>' + pgIc("proc") + "リンクをコピー</button>" +
+    (unit && stg ? '<button type="button" data-pb-keep aria-pressed="' + !!p.keep + '">' + pgIc("check") + '<span class="tx">作って残る<small>維持しなくても土地が残る</small></span><span class="tg"></span></button>' : "") +
+    '<div class="sep"></div><button type="button" class="del" data-page-del>' + tkIc("del") + "このページを消す</button></div>";
+}
+function themeEditHtml(sel, multi, pcol){
+  return '<div class="th-ed" style="--pc:' + pcol + '">' +
+    (multi ? '<div class="row"><span class="ic">' + pgIc("an", 2.2) + '</span><input id="pe-name" placeholder="区分の名前(なくてもよい)" value="' + esc(sel.name || "") + '"></div>' : '<input type="hidden" id="pe-name" value="' + esc(sel.name || "") + '">') +
+    '<div class="row"><span class="ic">' + rvIc("flag") + '</span><textarea id="pe-theme" placeholder="主題(なにを目指すか)">' + esc(sel.theme || "") + "</textarea></div>" +
+    '<div class="row"><span class="ic">' + pgIc("task", 2.2) + '</span><textarea id="pe-content" placeholder="やること(タスクの中身)">' + esc(sel.content || "") + "</textarea></div>" +
+    '<div class="btns">' + (multi ? '<button type="button" class="sbtn dl" data-part-del="' + esc(sel.id) + '">この区分を消す</button>' : "") +
+    '<button type="button" class="sbtn gh" data-part-cancel>やめる</button><button type="button" class="sbtn" data-part-save="' + esc(sel.id) + '">保存</button></div></div>';
+}
+const anEditHtml = (k, q, v) => '<div class="an2-ed"><textarea id="an-in" placeholder="' + esc(q) + '">' + esc(v || "") + '</textarea><div class="btns"><button type="button" class="sbtn gh" data-an-cancel>やめる</button><button type="button" class="sbtn" data-an-save="' + esc(k) + '">保存</button></div></div>';
+function memoEditHtml(p){
+  return '<div class="pg2-card an2 me2" style="--c:' + colorOf(rootTag(p)) + '"><div class="an2-h"><i>' + pgIc("memo") + '</i><b>メモ</b></div>' +
+    '<textarea id="pg-body" placeholder="# 見出し　- 箇条書き　- [ ] チェック　[[ページの名前]]　URL">' + esc(p.body || "") + "</textarea>" +
+    '<div class="me2-tools"><button type="button" data-page-addtable>' + pgIc("an") + '表を足す</button><button type="button" data-page-importtable>' + pgIc("proc") + '表を取り込む</button><button type="button" data-page-addapp>' + pgIc("plus") + 'アプリを置く</button>' +
+    '<input type="file" id="pg-import" accept=".csv,.tsv,.txt,.json,text/csv,application/json" hidden></div>' +
+    '<div class="btns"><button type="button" class="sbtn gh" data-page-cancel>やめる</button><button type="button" class="sbtn" data-page-save>保存</button></div></div>';
+}
+// まとまりのページ:帯 → 中身のカード → ＋
+function groupViewHtml(p, tag){
+  const col = colorOf(tag), units = childrenOf(p.id).filter(isUnit).sort(byLabel), st = stOf(p), done = units.filter(u => stOf(u) === "クリア").length;
+  const dots = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>';
+  let h = '<div class="pb2" style="--c:' + col + '"><div class="pb2-t">' + minMark(tag, "pb2-mk") + '<div class="pb2-tt"><span class="pb2-l">' + esc(p.label) + "</span>" + pbNameHtml(p) + "</div>" +
+      '<button type="button" class="pb2-more" data-pb-more aria-expanded="' + (pg.pbMore === p.id) + '" aria-label="その他">' + dots + "</button></div>" +
+    '<div class="pb2-r"><span class="pb2-st auto" title="中身の状態から自動で決まります"><i style="background:' + (ST_DOT[st] || "#ccc") + '"></i>' + esc(st) + "</span>" +
+      '<span class="ug-dots">' + units.map(u => '<i class="' + (stOf(u) === "クリア" ? "on" : "") + '"></i>').join("") + "</span>" + (units.length ? '<span class="pb2-cnt">' + done + "/" + units.length + "</span>" : "") + "</div>" +
+    (pg.pbMore === p.id ? pbMenu2(p) : "") + "</div>";
+  h += '<div class="ug">' + units.map(u => {
+    const ts = tasksFor(tag, u.label, u.id), w = ts.filter(t => t.waiting).length, cs = partsOf(u).flatMap(liveClear), s = stOf(u);
+    const title = u.title || String(partsOf(u)[0].theme || u.theme || "").split("\n")[0];
+    return '<a href="#" class="ugu" data-goto-page="' + u.id + '" style="--c:' + col + '"><span class="no">' + esc(String(u.label || "").replace(/^(STAGE|WAVE)\s*/i, "")) + "</span>" +
+      '<span class="bd"><span class="tt' + (title ? "" : " none") + '">' + esc(title || "名前なし") + "</span>" +
+      '<span class="mt"><span title="クリア条件">' + rvIc("flag") + (cs.length ? '<span class="cdots">' + cs.slice(0, 12).map(c => '<i class="' + (condMet(c) ? "on" : "") + '"></i>').join("") + "</span>" : "なし") + "</span>" +
+      '<span title="タスク">' + pgIc("task") + ts.length + "</span>" + (w ? '<span class="wt" title="待機中">' + tkIc("hold") + w + "</span>" : "") + "</span></span>" +
+      '<span class="stp"><i style="background:' + (ST_DOT[s] || "#ccc") + '"></i>' + esc(s) + "</span></a>"; }).join("") +
+    '<button type="button" class="ugadd" data-page-new="' + esc(p.kind) + '" data-page-parent="' + p.id + '">' + pgIc("plus", 2.4) + esc(p.label) + "-" + (units.length + 1) + "</button></div>";
+  return h;
+}
+// 中身を足した直後:帯の名前と、主題・やることをすぐ書ける形で開く
+function newUnitOpen(id){ pg.nameEdit = id; pg.partEdit = "main"; renderDetail(); const ni = document.getElementById("pb-name"); if (ni) ni.focus(); }
 // STAGE1-1 などのページ:帯 → 区分の札 → 主題 → 「タスク / 分析 / 首脳 / メモ・手順」の切り替え
 function unitViewHtml(p, o){
   const { tag, m, st, parts, multi, ts, taskRow, condRows, linkSel, arch, gateNote } = o;
   const allC = parts.flatMap(liveClear), metN = allC.filter(condMet).length;
   pg.partSel = pg.partSel || {}; pg.sec = pg.sec || {};
   const sel = parts.find(pp => pp.id === pg.partEdit) || parts.find(pp => pp.id === pg.partSel[p.id]) || parts[0];
-  const sec = pg.sec[p.id] || "task";
+  const sec = pg.edit ? "memo" : (pg.sec[p.id] || "task");
   const dots = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>';
   // 帯:省の色・記号・番号・名前・状態・クリア条件の数
   let h = '<div class="pb2" style="--c:' + colorOf(tag) + '"><div class="pb2-t">' + minMark(tag, "pb2-mk") +
-      '<div class="pb2-tt"><span class="pb2-l">' + esc(p.label) + "</span>" + (p.title ? '<span class="pb2-n">' + esc(p.title) + "</span>" : '<button type="button" class="pb2-n pb2-name" data-page-edit>名前を付ける</button>') + "</div>" +
+      '<div class="pb2-tt"><span class="pb2-l">' + esc(p.label) + "</span>" + pbNameHtml(p) + "</div>" +
       '<button type="button" class="pb2-more" data-pb-more aria-expanded="' + (pg.pbMore === p.id) + '" aria-label="直す・その他">' + dots + "</button></div>" +
     '<div class="pb2-r"><button type="button" class="pb2-st" data-pb-st aria-expanded="' + (pg.pbSt === p.id) + '"><i style="background:' + (ST_DOT[st] || "#ccc") + '"></i>' + esc(st) + ' <span class="ar">▾</span></button>' +
       (allC.length ? '<span class="pb2-cd">' + allC.slice(0, 24).map(c => "<i" + (condMet(c) ? ' class="on"' : "") + "></i>").join("") + '</span><span class="pb2-cnt">' + metN + "/" + allC.length + "</span>" : '<span class="pb2-cd"></span><span class="pb2-cnt none">条件なし</span>') + "</div>" +
     (pg.pbSt === p.id ? '<div class="pb2-menu">' + PST.map(x => '<button type="button" data-page-status="' + x + '" aria-pressed="' + (st === x) + '">' + x + "</button>").join("") + "</div>" : "") +
-    (pg.pbMore === p.id ? '<div class="pb2-menu">' + '<button type="button" data-page-edit>' + pgIc("pen") + "名前・分析・メモを直す</button>" +
-      '<button type="button" data-part-add>' + pgIc("plus") + "区分を足す</button>" +
-      '<button type="button" data-page-new="page" data-page-parent="' + p.id + '">' + pgIc("memo") + "この下にページを足す</button>" +
-      '<button type="button" data-pb-link>' + pgIc("proc") + "このページのリンクをコピー</button>" +
-      (String(p.label || "").replace(/\s/g, "").toUpperCase().startsWith("STAGE") ? '<button type="button" data-pb-keep>' + pgIc("task") + (p.keep ? "「作って残る」をやめる" : "作って残るSTAGEにする(維持しなくても土地が残る)") + "</button>" : "") +
-      '<button type="button" class="del" data-page-del>' + tkIc("del") + "このページを消す</button></div>" : "") + "</div>";
+    (pg.pbMore === p.id ? pbMenu2(p) : "") + "</div>";
   // 区分の札(区分が2つ以上のとき)
   if (multi) h += '<div class="pg2-parts">' + parts.map(pp => { const cs = liveClear(pp), d = cs.filter(condMet).length, col = PART_COLORS[pp.color % PART_COLORS.length][1];
       return '<button type="button" data-part-tab="' + esc(pp.id) + '" style="--pc:' + col + '" aria-pressed="' + (pp === sel) + '"><i></i>' + esc(pp.name || "区分" + (parts.indexOf(pp) + 1)) + (cs.length ? "<b>" + d + "/" + cs.length + "</b>" : "") + "</button>"; }).join("") +
     '<button type="button" class="add" data-part-add aria-label="区分を足す">＋</button></div>';
   // 主題(この区分の)
   const pcol = multi ? PART_COLORS[sel.color % PART_COLORS.length][1] : colorOf(tag);
-  if (multi && pg.partEdit === sel.id) h += '<div class="pg2-card"><div class="f"><label>区分の名前(任意)</label><input id="pe-name" value="' + esc(sel.name || "") + '"></div><div class="f"><label>主題</label><textarea id="pe-theme" style="min-height:3rem">' + esc(sel.theme || "") +
-      '</textarea></div><div class="f"><label>タスク内容</label><textarea id="pe-content" style="min-height:3rem">' + esc(sel.content || "") + '</textarea></div><div class="row-btns"><button type="button" class="btn sm" data-part-save="' + sel.id + '">保存</button><button type="button" class="btn ghost sm" data-part-cancel>やめる</button>' +
-      '<button type="button" class="btn ghost sm" data-part-del="' + sel.id + '" style="margin-left:auto;border-color:var(--shu);color:var(--shu)">この区分を消す</button></div></div>';
+  if (pg.partEdit === sel.id) h += themeEditHtml(sel, multi, pcol);
   else h += '<div class="pg2-theme" style="--pc:' + pcol + '"><span class="ic">' + pgIc("flag", 2.2) + "</span>" +
       (sel.theme || sel.content ? '<div class="tx">' + (sel.theme ? "<p>" + esc(sel.theme) + "</p>" : "") + (sel.content ? "<small>" + esc(sel.content) + "</small>" : "") + "</div>"
-        : '<button type="button" class="tx empty" ' + (multi ? 'data-part-edit="' + esc(sel.id) + '"' : "data-page-edit") + ">＋ 主題・タスク内容を書く</button>") +
-      '<button type="button" class="ed" ' + (multi ? 'data-part-edit="' + esc(sel.id) + '"' : "data-page-edit") + ' aria-label="主題を直す">' + pgIc("pen") + "</button></div>";
+        : '<button type="button" class="tx empty" ' + 'data-part-edit="' + esc(sel.id) + '"' + ">＋ 主題・タスク内容を書く</button>") +
+      '<button type="button" class="ed" ' + 'data-part-edit="' + esc(sel.id) + '"' + ' aria-label="主題を直す">' + pgIc("pen") + "</button></div>";
   // 切り替え
   const SECS = [["task", "task", "タスク"], ["an", "an", "分析"], ["shunou", "crown", "首脳"], ["memo", "memo", "メモ・手順"]];
   h += '<div class="pg2-sec" role="tablist">' + SECS.map(([k, ic, l]) => '<button type="button" role="tab" data-pg-sec="' + k + '" aria-selected="' + (sec === k) + '">' + pgIc(ic, 2.2) + l + "</button>").join("") + "</div>";
   if (sec === "an") h += unitAnalysisHtml(p);
   else if (sec === "shunou") h += unitShunouHtml(p, tag, m);
-  else if (sec === "memo") h += tjsPanel(p, ts) + unitMemoHtml(p);
+  else if (sec === "memo") h += pg.edit ? memoEditHtml(p) : tjsPanel(p, ts) + unitMemoHtml(p);
   else h += unitTasksHtml(p, { st, parts, multi, sel, ts, taskRow, condRows, linkSel, arch, gateNote, allC, metN });
   return h;
 }
@@ -5367,7 +5435,7 @@ function unitTasksHtml(p, o){
 function unitAnalysisHtml(p){
   const a = p.analysis || {}, col = colorOf(rootTag(p));
   const card = (k, ic, l, q, body) => '<div class="pg2-card an2" style="--c:' + col + '"><div class="an2-h"><i>' + pgIc(ic) + "</i><b>" + l + '</b><button type="button" class="ed" data-an-edit="' + k + '" aria-label="' + l + 'を直す">' + pgIc("pen") + "</button></div>" +
-    (a[k] ? body(a[k]) : '<button type="button" class="an2-e" data-an-edit="' + k + '">＋ ' + q + "</button>") + "</div>";
+    (pg.anEdit === k ? anEditHtml(k, q, a[k]) : a[k] ? body(a[k]) : '<button type="button" class="an2-e" data-an-edit="' + k + '">＋ ' + q + "</button>") + "</div>";
   const split = (v, re) => String(v).split(re).map(x => x.trim()).filter(Boolean);
   return card("breakdown", "an", "超分解", "いちばん小さな動作まで分けると?", v => '<div class="an2-steps">' + split(v, /\n|、|→|＞|>/).map(x => "<span>" + esc(x) + "</span>").join("<em>›</em>") + "</div>") +
     card("invest", "inv", "設備投資", "続けるために整える道具・環境は?", v => '<div class="an2-tools">' + split(v, /[,，、\/／\n]/).map(x => "<span>" + pgIc("inv") + esc(x) + "</span>").join("") + "</div>") +
@@ -5377,7 +5445,7 @@ function unitAnalysisHtml(p){
 function unitShunouHtml(p, tag, m){
   const a = p.analysis || {}, col = colorOf(tag), os = openOrders(tag).sort((x, y) => String(y.entry.start).localeCompare(String(x.entry.start)));
   return '<div class="pg2-card an2" style="--c:' + col + '"><div class="an2-h"><i>' + rvIc("crown") + '</i><b>首脳に頼むこと</b><button type="button" class="ed" data-an-edit="support" aria-label="直す">' + pgIc("pen") + "</button></div>" +
-      (a.support ? '<p class="an2-q">' + esc(a.support) + "</p>" : '<button type="button" class="an2-e" data-an-edit="support">＋ 首脳(作戦会議)で手伝うことは?</button>') +
+      (pg.anEdit === "support" ? anEditHtml("support", "首脳(作戦会議)で手伝うことは?", a.support) : a.support ? '<p class="an2-q">' + esc(a.support) + "</p>" : '<button type="button" class="an2-e" data-an-edit="support">＋ 首脳(作戦会議)で手伝うことは?</button>') +
       '<div class="sh2-sub">' + rvIc("flag") + esc(m ? m.name : "") + "のまだの作戦指令</div>" +
       (os.length ? os.slice(0, 6).map(x => '<div class="sh2-o"><span class="ck2"></span><span class="t">' + esc(x.order.text) + (x.order.note ? "<small>" + esc(x.order.note) + "</small>" : "") + "</span><small>" + esc(periodLabel(x.entry.period, x.entry.start)) + "</small></div>").join("") +
           (os.length > 6 ? '<div class="sh2-more">ほか ' + (os.length - 6) + "</div>" : "") : '<div class="sh2-none">ありません</div>') +
@@ -5546,6 +5614,12 @@ function bindPages(){
   });
   const msg = (t, err) => { const el = document.getElementById("pg-msg"); if (el) { el.textContent = t; el.classList.toggle("err", !!err); } };
   const rerender = () => renderDetail();
+  // 帯の名前:Enter・ほかへ移ると保存、Esc でやめる
+  const saveName = async (render) => { const inp = document.getElementById("pb-name"), pid = pg.nameEdit; if (!inp || !pid) return; const v = inp.value.trim(); pg.nameEdit = null;
+    const x0 = pageById(pid); if (x0 && (x0.title || "") !== v) await savePages(doc => { const x = doc.pages.find(y => y.id === pid); if (x) { x.title = v; x.updated = taskDay(); } });
+    if (render) renderDetail(); };
+  box.addEventListener("keydown", e => { if (e.target.id !== "pb-name") return; if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); saveName(true); } else if (e.key === "Escape") { pg.nameEdit = null; renderDetail(); } });
+  box.addEventListener("focusout", e => { if (e.target.id !== "pb-name" || !pg.nameEdit) return; const to = e.relatedTarget; saveName(!(to && box.contains(to) && /^(TEXTAREA|INPUT)$/.test(to.tagName))); });
   box.addEventListener("click", async e => {
     const q = sx => e.target.closest(sx); let b;
     if ((b = q("[data-goto-page]"))) { e.preventDefault(); openPage(b.dataset.gotoPage); return; }
@@ -5555,6 +5629,7 @@ function bindPages(){
       if (q("[data-pb-st]")) { pg.pbSt = pg.pbSt === pid ? null : pid; pg.pbMore = null; renderDetail(); return; }
       if (q("[data-page-status]") || q("[data-page-edit]") || q("[data-part-add]") || q("[data-page-new]")) { pg.pbSt = null; pg.pbMore = null; }
       if (q("[data-pb-keep]")) { pg.pbMore = null; const on = !pageById(pid).keep; await savePages(doc => { const x = doc.pages.find(y => y.id === pid); if (x) { if (on) x.keep = true; else delete x.keep; } }); renderDetail(); msg(on ? "作って残るSTAGEにしました。明日の朝の計算から、維持しなくても土地が残ります" : "作って残るをやめました"); return; }
+      if (q("[data-pb-rename]")) { pg.pbMore = null; pg.nameEdit = pid; renderDetail(); const ni = document.getElementById("pb-name"); if (ni) { ni.focus(); ni.select(); } return; }
       if (q("[data-pb-link]")) { pg.pbMore = null; const ok = await copyText(pageUrl(pid)); renderDetail(); msg(ok ? "このページのリンクをコピーしました" : "コピーできませんでした"); return; }
       if ((b = q("[data-part-tab]"))) { pg.partSel = pg.partSel || {}; pg.partSel[pid] = b.dataset.partTab; pg.partEdit = null; pg.addMenu = null; renderDetail(); return; }
       if ((b = q("[data-pg-sec]"))) { pg.sec = pg.sec || {}; pg.sec[pid] = b.dataset.pgSec; renderDetail(); return; }
@@ -5646,12 +5721,12 @@ function bindPages(){
           doc.pages.push({ id: gid, parent, kind, label: glabel, title: "", status: "作成中", statusLog: [{ date: taskDay(), status: "作成中" }], body: "", tables: {}, created: taskDay(), updated: taskDay() });
           doc.pages.push({ id: uidv, parent: gid, kind, label: glabel + "-1", title: "", theme: "", content: "", clear: [], analysis: {}, status: "作成中", statusLog: [{ date: taskDay(), status: "作成中" }], body: "", tables: {}, created: taskDay(), updated: taskDay() });
         });
-        pg.edit = true; openPage(uidv); return;
+        pg.edit = false; openPage(uidv); newUnitOpen(uidv); return;
       }
       const id = "pg" + uid(), label = kind === "page" ? "" : nextLabel(kind, parent, tag);
       await savePages(doc => { doc.pages.push({ id, parent, kind, label, title: kind === "page" ? "新しいページ" : "", theme: "", content: "", clear: [], analysis: {}, status: kind === "page" ? "" : "作成中", statusLog: kind === "page" ? [] : [{ date: taskDay(), status: "作成中" }], body: "", tables: {}, created: taskDay(), updated: taskDay() });
         const np = doc.pages[doc.pages.length - 1]; if (isUnit(np)) syncGroup(doc, np); });
-      pg.edit = true; openPage(id); return;
+      if (isUnit(pageById(id))) { pg.edit = false; openPage(id); newUnitOpen(id); } else { pg.edit = true; openPage(id); } return;
     }
     // 引っ越し箱
     if ((b = q("[data-box-open]"))) { e.preventDefault(); const bp = pg.doc.pages.find(x => x.id === b.dataset.boxOpen); pg.box = bp.id; pg.boxTag = state.open; renderBox(box, bp); window.scrollTo && window.scrollTo(0, 0); return; }
@@ -5695,7 +5770,10 @@ function bindPages(){
     if (q("[data-page-back]")) { pg.open = null; pg.edit = false; history.replaceState && history.replaceState(null, "", location.pathname); rerender(); return; }
     if (!p) return;
     if (q("[data-page-edit]")) { pg.edit = true; rerender(); return; }
-    if ((b = q("[data-an-edit]"))) { pg.edit = true; rerender(); const ta = document.getElementById("pg-a-" + b.dataset.anEdit); if (ta) { ta.focus(); ta.scrollIntoView && ta.scrollIntoView({ block: "center" }); } return; }
+    if ((b = q("[data-an-edit]"))) { pg.anEdit = b.dataset.anEdit; rerender(); const ta = document.getElementById("an-in"); if (ta) ta.focus(); return; }
+    if (q("[data-an-cancel]")) { pg.anEdit = null; rerender(); return; }
+    if ((b = q("[data-an-save]"))) { const k = b.dataset.anSave, v = ((document.getElementById("an-in") || {}).value || "").trim();
+      await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; const a = Object.assign({}, x.analysis || {}); if (v) a[k] = v; else delete a[k]; x.analysis = a; x.updated = taskDay(); }); pg.anEdit = null; rerender(); return; }
     if (q("[data-page-cancel]")) { pg.edit = false; rerender(); return; }
     if (q("[data-page-save]")) {
       const v = id => (document.getElementById(id) || {}).value;
@@ -5846,10 +5924,10 @@ function bindPages(){
     }
     if ((b = q("[data-cond-new]"))) { pg.condForm = b.dataset.condNew || "main"; pg.condMetric = "status"; rerender(); return; }
     if (q("[data-part-add]")) { const nid = "pt" + uid(); await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); const ps = ensureParts(x); ps.push({ id: nid, name: "", color: ps.length % PART_COLORS.length, theme: "", content: "", clear: [], taskIds: [] }); }); pg.partEdit = nid; rerender(); return; }
-    if ((b = q("[data-part-edit]"))) { pg.partEdit = b.dataset.partEdit; rerender(); return; }
+    if ((b = q("[data-part-edit]"))) { pg.partEdit = b.dataset.partEdit; rerender(); const t = document.getElementById("pe-theme"); if (t) t.focus(); return; }
     if (q("[data-part-cancel]")) { pg.partEdit = null; rerender(); return; }
     if ((b = q("[data-part-save]"))) { const pid = b.dataset.partSave, nm = document.getElementById("pe-name").value.trim(), th = document.getElementById("pe-theme").value, co = document.getElementById("pe-content").value;
-      await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); const pp = ensureParts(x).find(z => z.id === pid); if (pp) { pp.name = nm; pp.theme = th; pp.content = co; } }); pg.partEdit = null; rerender(); return; }
+      await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!(x.parts && x.parts.length) && pid === "main") { x.theme = th; x.content = co; x.updated = taskDay(); return; } const pp = ensureParts(x).find(z => z.id === pid); if (pp) { pp.name = nm; pp.theme = th; pp.content = co; } }); pg.partEdit = null; rerender(); return; }
     if ((b = q("[data-part-del]"))) { const pid = b.dataset.partDel; if (!confirm("この区分を消しますか。主題・クリア条件も消えます(タスクは残ります)。")) return;
       await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); x.parts = ensureParts(x).filter(z => z.id !== pid); }); rerender(); return; }
     if (q("[data-cond-cancel]")) { pg.condForm = false; rerender(); return; }
@@ -5978,6 +6056,7 @@ function bindPages(){
 }
 function openPage(id){
   const p = pageById(id); if (!p) return;
+  if (pg.open !== id) { pg.nameEdit = null; pg.anEdit = null; pg.partEdit = null; }
   pg.open = id; pg.condForm = false; pg.taskForm = false;
   state.open = rootTag(p); showView("list"); renderDetail();
   if (history.replaceState) history.replaceState(null, "", "#page=" + id);
