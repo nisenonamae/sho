@@ -1625,7 +1625,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-03 r175";
+const APP_VERSION = "2026-12-03 r176";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -1875,12 +1875,12 @@ function shikumiHtml(){
   for (let i = 0; i < days; i++) for (let j = 0; j <= Math.min(i, 2); j++) wv += blk(48 + i * 30, 158 - j * 9, W, i < 3 && j === i ? 1 : .3);
   const land = '<svg viewBox="0 0 320 192" class="sk-svg"><defs><pattern id="skh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F3EFE6"/><rect width="3" height="6" fill="#E3DCCD"/></pattern></defs>' +
     '<g font-size="11" font-weight="700"><text x="0" y="40" fill="' + S + '">STAGE</text><text x="0" y="168" fill="' + W + '">WAVE</text></g>' + st + wv +
-    '<g font-size="10.5" fill="var(--sub)"><text x="48" y="104">やるたびに 重み × 出来 の土地が積もる</text><text x="48" y="186">立ち上げの3回で1本分。そのあとは増えずに持ち続ける</text></g></svg>';
+    '<g font-size="10.5" fill="var(--sub)"><text x="48" y="104">やるたびに 重み × 出来 の土地が積もる</text><text x="48" y="186">立ち上げの3回は STAGE と同じだけ取れる。そのあとは増えずに持ち続ける</text></g></svg>';
   // 守る:維持の効き
   const keep = '<svg viewBox="0 0 320 96" class="sk-svg"><g>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => '<rect x="' + (10 + i * 30) + '" y="14" width="24" height="24" rx="4" ' + (i < 7 ? 'fill="' + S + '"' : 'fill="url(#skh2)"') + "/>").join("") +
     '<defs><pattern id="skh2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F3EFE6"/><rect width="3" height="6" fill="#D9D0BE"/></pattern></defs>' +
     '<path d="M10 52 h204" stroke="' + W + '" stroke-width="6" stroke-linecap="round"/><path d="M220 52 h84" stroke="#E3DCCD" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 8"/></g>' +
-    '<g font-size="10.5" fill="var(--sub)"><text x="10" y="76">生きている WAVE の割合 = 維持の効き(この図では 70%)</text><text x="10" y="92">その割合だけ STAGE の土地を守れる。残りは灰色のしま</text></g></svg>';
+    '<g font-size="10.5" fill="var(--sub)"><text x="10" y="76">WAVE の定着度(100で満タン)の重みの平均 = 維持の効き(この図では 70%)</text><text x="10" y="92">その割合だけ STAGE の土地を守れる。残りは灰色のしま</text></g></svg>';
   // 支配:直近 N 回の出来
   const runs = [1, 1, 1.2, 1, 0, 1, 1.4, 1, 1, .6, 1, 1, 1.2, 1].slice(-N), avg = runs.reduce((a, b) => a + b, 0) / runs.length;
   const bw = Math.min(18, 280 / runs.length - 3);
@@ -1934,7 +1934,7 @@ function shikumiHtml(){
     part("広さ(領土)") +
     card("5", "領土を広げる", land, "STAGE の土地は、やった日の重みで帳簿に残る。まだやっていない STAGE は「見込み」で出る。") +
     card("6", "領土を守る", keep, "") +
-    card("7", "守り方のちがい", rows([["⛨", S, "ふつうの STAGE", "維持の効きの分だけ守れる"], ["🔒", "var(--ink)", "作って残る STAGE", "守らなくても全部数える(作った物が残るもの)"], ["↻", W, "クリアした WAVE の土地", "引き継いだ土地になり、今の維持の効きで守る"], ["■", W, "WAVE 自身の土地", "その WAVE が生きている限り持つ"]]), "") +
+    card("7", "守り方のちがい", rows([["⛨", S, "ふつうの STAGE", "維持の効きの分だけ守れる"], ["🔒", "var(--ink)", "作って残る STAGE", "守らなくても全部数える(作った物が残るもの)"], ["↻", W, "クリアした WAVE の土地", "引き継いだ土地になり、今の維持の効きで守る"], ["■", W, "WAVE 自身の土地", "立ち上げの3回分。その WAVE が要再設定に落ちるまで持つ"]]), "") +
     part("深さ(支配)") +
     card("8", "支配 = 定着度の平均", dom, "治めている WAVE(進行中・定着・熟達など)の定着度を、重み × 省の重要度 で重みづけして平均する。上限はない。") +
     card("9", "タスクの段階", ladder, "立て直すと新規に戻る。殿堂入りは、極めて毎日の記録をやめたもの(最後の定着度のまま数える)。") +
@@ -1999,8 +1999,8 @@ function natMinHtml(m){
   if (held2.length) {
     why.push(held2.join("、") + " を守れています。");
     if (!alive.length && !fallen.length && !newbies.length) why.push('<span class="ng">今動いている維持(WAVE)のタスクが無いので、取った土地を守れません。</span>維持のタスクを動かすと守れます。');
-    else if (h < 0.999) why.push((fallen.length ? '<span class="ng">' + fallen.slice(0, 2).map(w => "「" + esc(w.name) + "」").join("") + (fallen.length > 2 ? "など " + fallen.length + "つ" : "") + "が要再設定に落ちた</span>ので、" : "維持のタスクがまだ立ち上げ中なので、") +
-      "維持が <b>" + pc(h) + "</b> しか効いていません。" + (fallen.length ? "<b>立て直して進行中に戻すと、" + f1(lostAmt) + " が戻ります。</b>" : "<b>立ち上げると守れる分が増えます。</b>"));
+    else if (h < 0.999) why.push((fallen.length ? '<span class="ng">' + fallen.slice(0, 2).map(w => "「" + esc(w.name) + "」").join("") + (fallen.length > 2 ? "など " + fallen.length + "つ" : "") + "が要再設定に落ちた</span>ので、" : "維持のタスクの定着度が100に届いていない(休んだ回・想定に届かない回がある)ので、") +
+      "維持が <b>" + pc(h) + "</b> しか効いていません。" + (fallen.length ? "<b>立て直して進行中に戻すと、" + f1(lostAmt) + " が戻ります。</b>" : "<b>想定どおりに続けると、守れる分が戻ります。</b>"));
     else why.push('<span class="ok">維持がすべて効いています。</span>');
   }
   if (d.stage_keep > 0) why.push("作って残るSTAGEの <b>" + f1(d.stage_keep) + "</b> は、維持しなくてもそのまま数えます。");
