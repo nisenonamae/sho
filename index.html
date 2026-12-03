@@ -1624,7 +1624,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-03 r172";
+const APP_VERSION = "2026-12-03 r173";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -6149,7 +6149,7 @@ function openPage(id){
   if (history.replaceState) history.replaceState(null, "", "#page=" + id);
   window.scrollTo && window.scrollTo(0, 0);
 }
-function fromHash(){ const m = /^#page=(.+)$/.exec(location.hash || ""); if (m && pageById(m[1])) { openPage(m[1]); return; }
+function fromHash(){ if (location.hash === "#shikumi") { shikumiOpen(); return; } const m = /^#page=(.+)$/.exec(location.hash || ""); if (m && pageById(m[1])) { openPage(m[1]); return; }
   // 大計の「〇〇省を開く」から来たとき:#min=省の名前(タグでもよい)
   const mm = /^#min=(.+)$/.exec(location.hash || ""); if (!mm) return;
   let key = mm[1]; try { key = decodeURIComponent(key); } catch (e) {}
