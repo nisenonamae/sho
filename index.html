@@ -1370,6 +1370,37 @@ body.hy-full .hy-legacy{display:none}
 .rd-ho label em{font-style:normal;font-weight:400;font-size:.66rem;color:var(--sub)}
 .rd-ho label:focus-within{outline:2px solid color-mix(in srgb,var(--c) 50%,#fff)}
 .rd .failbox{border-radius:14px;background:#fff}
+/* r180 RAID のノルマ */
+.nm-new{display:flex;flex-direction:column;align-items:center;gap:.15rem;width:100%;border:1.5px dashed color-mix(in srgb,var(--c) 45%,#CFC6B5);border-radius:14px;background:color-mix(in srgb,var(--c) 4%,transparent);padding:.65rem;margin:0 0 .5rem;font:inherit;color:var(--c);cursor:pointer}
+.nm-new b{font-size:.9rem}.nm-new small{font-size:.72rem;color:var(--sub)}
+.nm-card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:.55rem .6rem .6rem;margin:0 0 .5rem}
+.nm-card .hd{display:flex;align-items:center;gap:.45rem;margin-bottom:.35rem}.nm-card .hd b{font-size:.92rem}.nm-card .hd small{color:var(--sub);font-size:.76rem;flex:1;min-width:0}
+.nm-card .hd .ed{border:none;background:none;color:#9A9184;padding:.15rem;cursor:pointer;display:grid}.nm-card .hd .ed svg{width:15px;height:15px}
+.nm-ed .row{display:flex;align-items:center;gap:.35rem;margin:.4rem 0}.nm-ed .row.top{align-items:flex-start}.nm-ed .row .l{flex:0 0 4.2rem;font-size:.74rem;color:var(--sub)}
+.nm-ed .row small{font-size:.68rem;color:var(--sub);line-height:1.4}
+.nm-ed input:not([type=radio]),.nm-ed textarea{flex:1;min-width:0;box-sizing:border-box;border:1px solid #E3DCCD;border-radius:10px;padding:.38rem .5rem;font:inherit;font-size:.86rem;background:#FCFBF8;color:var(--ink)}
+.nm-ed input.n{flex:0 0 4.4rem;text-align:right}.nm-ed input.u{flex:0 0 3rem}.nm-ed textarea{min-height:5rem;resize:vertical;line-height:1.5}
+.nm-seg{display:flex;flex:1;background:#EDE8DE;border-radius:999px;padding:3px;gap:2px}
+.nm-seg label{flex:1;cursor:pointer}.nm-seg input{position:absolute;opacity:0;pointer-events:none}
+.nm-seg b{display:block;text-align:center;font-size:.78rem;font-weight:400;color:var(--sub);padding:.22rem 0;border-radius:999px}
+.nm-seg input:checked+b{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}.nm-seg label:focus-within b{outline:2px solid color-mix(in srgb,var(--c) 40%,#fff)}
+.nm-note{font-size:.72rem;color:var(--sub);margin:.3rem 0 0;line-height:1.5}
+.nm-rws{display:flex;flex-wrap:wrap;gap:.3rem}.nm-rws i{font-style:normal;font-size:.76rem;font-weight:700;border-radius:999px;padding:.15rem .6rem;background:#FBF1DD;color:#8A5A12}
+.nm-go{display:block;width:100%;margin-top:.55rem;border:none;border-radius:999px;background:var(--c);color:#fff;font:inherit;font-size:.92rem;font-weight:800;padding:.58rem;cursor:pointer}
+.nm-blocks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3rem;margin-top:.55rem}
+.nm-blocks i{width:1.35rem;height:1.35rem;border-radius:7px;background:#EDE8DE;display:grid;place-items:center;color:#fff}.nm-blocks i svg{width:.75rem;height:.75rem}
+.nm-blocks i.on{background:var(--c)}.nm-blocks i.miss{background:#E9DCCB}.nm-blocks i.now{background:#fff;box-shadow:inset 0 0 0 2px var(--c)}
+.nm-blocks span{flex-basis:100%;text-align:center;font-size:.7rem;color:var(--sub)}
+.nm-run{text-align:center;padding:.75rem .6rem .6rem}
+.nm-ring{width:168px;height:168px;margin:.1rem auto .35rem;position:relative}.nm-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.nm-ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.nm-ring .c b{font-size:2.1rem;font-weight:800;font-variant-numeric:tabular-nums}.nm-ring .c small{font-size:.72rem;color:var(--sub)}
+.nm-run .q{font-size:1.02rem;font-weight:800}.nm-run .q small{display:block;font-size:.74rem;font-weight:400;color:var(--sub);margin-top:.1rem}
+.nm-ok{display:block;width:100%;margin-top:.7rem;border:none;border-radius:16px;background:var(--c);color:#fff;font:inherit;font-size:1.08rem;font-weight:800;padding:.85rem;cursor:pointer}
+.nm-run .sub{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem .9rem;margin-top:.45rem}.nm-run .sub button{border:none;background:none;font:inherit;font-size:.76rem;color:var(--sub);cursor:pointer;padding:.2rem 0}
+.nm-rew{background:linear-gradient(160deg,#FFF6E0,#FDE9C4);border:1px solid #F0D49A;border-radius:18px;padding:.95rem .8rem .7rem;text-align:center;margin:0 0 .5rem}
+.nm-rew .t{font-size:.8rem;color:#8A5A12;font-weight:700}.nm-rew .r{font-size:1.45rem;font-weight:800;margin:.35rem 0;color:#5A3B08;word-break:break-word}.nm-rew .tm{font-size:.82rem;color:#8A5A12}.nm-rew .tm b{font-variant-numeric:tabular-nums}
+.nm-rew .bt{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.7rem}.nm-rew .bt .sbtn{background:#5A3B08;padding:.45rem 1.1rem;font-size:.84rem}.nm-rew .bt .sbtn.gh{background:#fff;color:#8A5A12;border:1px solid #F0D49A}
+.nm-stop{border:none;background:none;font:inherit;font-size:.74rem;color:#A08A62;margin-top:.45rem;cursor:pointer}
 /* r179 ALERT のページ */
 .al-r{margin-top:.35rem}
 .al-lv{display:inline-flex;align-items:center;gap:.25rem;border:none;background:#fff;color:var(--c);border-radius:999px;padding:.08rem .6rem .08rem .45rem;font:inherit;font-size:.74rem;font-weight:800;cursor:pointer;white-space:nowrap}
@@ -1725,7 +1756,7 @@ div.rd-tx{cursor:default}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-04 r179";
+const APP_VERSION = "2026-12-04 r180";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -5365,6 +5396,70 @@ function rdMenu(p){
     '<div class="sep"></div>' + (act ? '<button type="button" class="warn" data-fail-open>' + rdIc("x") + "失敗として終える</button>" : "") +
     '<button type="button" class="del" data-page-del>' + tkIc("del") + "このRAIDを消す</button></div>";
 }
+// ───── RAID のノルマ(r180):だらだら進めて、区切りごとにノルマ。届いたらご褒美(くじ) ─────
+const NM_MIN = [15, 30, 45, 60];
+const nmRwMin = r => { const m = /(\d+)\s*分/.exec(r || ""); return m ? Math.max(1, Math.min(60, +m[1])) : 5; };
+const nmFmt = s => (s < 0 ? "+" : "") + Math.floor(Math.abs(s) / 60) + ":" + String(Math.abs(s) % 60).padStart(2, "0");
+function nmLeft(run){
+  if (!run) return 0;
+  if (run.state === "paused") return run.left;
+  const end = run.state === "reward" ? run.rewardUntil : run.start + run.min * 60000;
+  return Math.round((end - Date.now()) / 1000);
+}
+function nmPick(rws, not){ const c = (rws || []).filter(r => r !== not); const pool = c.length ? c : (rws || []); return pool.length ? pool[Math.floor(Math.random() * pool.length)] : "ひと休み 5分"; }
+let nmTimer = null;
+function nmHtml(p){
+  const n = p.norma, run = p.normaRun, today = taskDay(), log = (p.normaLog || []).filter(x => x.date === today), okN = log.filter(x => x.ok).length;
+  const blocks = (log.length || run) ? '<div class="nm-blocks">' + log.map(x => '<i class="' + (x.ok ? "on" : "miss") + '">' + (x.ok ? RD_CHK : "") + "</i>").join("") + (run && run.state !== "reward" ? '<i class="now"></i>' : "") +
+    '<span>今日 ' + log.length + "区切り・達成 " + okN + "</span></div>" : "";
+  const q = n ? esc(n.what || "ノルマ") + " " + esc(String(n.per || "")) + esc(n.unit || "") : "";
+  if (pg.nmEd || !n) {
+    if (!pg.nmEd) return '<button type="button" class="nm-new" data-nm-new><b>＋ ノルマを決める</b><small>だらだら進めて、区切りごとにノルマ。届いたらご褒美</small></button>';
+    const v = n || { min: 30, what: "", per: "", unit: "", total: "", rewards: [] };
+    return '<div class="nm-card nm-ed"><div class="hd"><b>ノルマ</b><small>だらだら進めて、区切りごとにご褒美</small></div>' +
+      '<div class="row"><span class="l">1区切り</span><div class="nm-seg">' + NM_MIN.map(m => '<label><input type="radio" name="nm-min" value="' + m + '"' + (+v.min === m ? " checked" : "") + "><b>" + m + "分</b></label>").join("") + "</div></div>" +
+      '<div class="row"><span class="l">1区切りで</span><input id="nm-what" placeholder="何を(例:Ankiの溜まり)" value="' + esc(v.what || "") + '"><input id="nm-per" class="n" type="number" min="1" placeholder="100" value="' + esc(String(v.per || "")) + '"><input id="nm-unit" class="u" placeholder="枚" value="' + esc(v.unit || "") + '"></div>' +
+      '<div class="row"><span class="l">ぜんぶで</span><input id="nm-total" class="n" type="number" min="1" placeholder="800" value="' + esc(String(v.total || "")) + '"><small>入れると、達成するたびに進み具合が自動で増えます(なくてもよい)</small></div>' +
+      '<div class="row top"><span class="l">ご褒美</span><textarea id="nm-rw" placeholder="1行に1つ。時間も書く&#10;YouTube 5分&#10;お菓子1つ&#10;ポケモン1戦 10分">' + esc((v.rewards || []).join("\n")) + "</textarea></div>" +
+      '<p class="nm-note">達成するたびに、この中からくじで1つ出ます(1回だけ引き直せる)。「◯分」と書いたものはその時間、書いていないものは5分。</p>' +
+      '<div class="btns">' + (n ? '<button type="button" class="sbtn dl" data-nm-del>ノルマをやめる</button>' : "") + '<button type="button" class="sbtn gh" data-nm-x>やめる</button><button type="button" class="sbtn" data-nm-save>保存</button></div></div>';
+  }
+  const left = nmLeft(run);
+  if (run && run.state === "reward") return '<div class="nm-rew"><div class="t">ノルマ達成! 今日 ' + okN + '回目</div><div class="r">' + esc(run.reward) + "</div>" +
+    '<div class="tm" id="nm-lbl">' + (left > 0 ? 'ご褒美の時間 あと <b id="nm-left">' + nmFmt(left) + "</b>" : 'ご褒美の時間はおわり <b id="nm-left"></b>') + "</div>" +
+    '<div class="bt"><button type="button" class="sbtn" data-nm-next>次の区切りへ</button>' + (run.rerolls > 0 && (n.rewards || []).length > 1 ? '<button type="button" class="sbtn gh" data-nm-reroll>くじを引き直す(残り' + run.rerolls + "回)</button>" : "") + "</div>" +
+    '<button type="button" class="nm-stop" data-nm-stop>今日はここまで</button></div>';
+  if (run) { const tot = run.min * 60, frac = Math.max(0, Math.min(1, left / tot)), C = 276.5;
+    return '<div class="nm-card nm-run"><div class="nm-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#EDE8DE" stroke-width="8"/><circle id="nm-arc" cx="50" cy="50" r="44" fill="none" stroke="var(--c)" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - frac)).toFixed(1) + '"/></svg>' +
+      '<div class="c"><b id="nm-left">' + nmFmt(Math.max(0, left)) + '</b><small id="nm-lbl">' + (run.state === "paused" ? "止めています" : left > 0 ? "この区切りの残り" : "時間になりました") + "</small></div></div>" +
+      '<div class="q">' + q + "<small>だらだらでいい。届いたら押す</small></div>" +
+      '<button type="button" class="nm-ok" data-nm-ok>ノルマ達成!</button>' +
+      '<div class="sub"><button type="button" data-nm-pause>' + (run.state === "paused" ? "▶ 続ける" : "⏸ 止める") + '</button><button type="button" data-nm-skip>届かなかった・次の区切りへ</button><button type="button" data-nm-stop>今日はここまで</button></div>' + blocks + "</div>"; }
+  const prog = p.progress || [], pct = prog.length ? +prog[prog.length - 1].pct : 0;
+  return '<div class="nm-card"><div class="hd"><b>ノルマ</b><small>' + n.min + "分ごとに " + q + '</small><button type="button" class="ed" data-nm-edit aria-label="ノルマを直す">' + pgIc("pen") + "</button></div>" +
+    ((n.rewards || []).length ? '<div class="nm-rws">' + n.rewards.map(r => "<i>" + esc(r) + "</i>").join("") + "</div>" : '<p class="nm-note">ご褒美がまだありません。鉛筆から足せます。</p>') +
+    (n.total ? '<p class="nm-note">ぜんぶで ' + esc(String(n.total)) + esc(n.unit || "") + "のうち、およそ " + Math.round(n.total * pct / 100) + esc(n.unit || "") + "(1回達成で +" + (Math.round(n.per / n.total * 1000) / 10) + "%)</p>" : "") +
+    '<button type="button" class="nm-go" data-nm-start>▶ 区切りを始める' + (p.status === "計画中" ? "(侵攻中になります)" : "") + "</button>" + blocks + "</div>";
+}
+// 時計:1秒ごとに数字と輪だけを書き換える(画面は作り直さない)
+function nmTick(p){
+  if (nmTimer) { clearInterval(nmTimer); nmTimer = null; }
+  const run = p.normaRun; if (!run || run.state === "paused" || pg.nmEd) return;
+  const key = run.state + ":" + (run.state === "reward" ? run.rewardUntil : run.start);
+  nmTimer = setInterval(() => {
+    const el = document.getElementById("nm-left"); if (!el || pg.open !== p.id) { clearInterval(nmTimer); nmTimer = null; return; }
+    const left = nmLeft(run);
+    if (run.state === "run") { el.textContent = nmFmt(Math.max(0, left)); const arc = document.getElementById("nm-arc"); if (arc) arc.setAttribute("stroke-dashoffset", (276.5 * (1 - Math.max(0, Math.min(1, left / (run.min * 60))))).toFixed(1)); }
+    else el.textContent = left > 0 ? nmFmt(left) : "";
+    if (left <= 0) {
+      clearInterval(nmTimer); nmTimer = null;
+      const lb = document.getElementById("nm-lbl"); if (lb) lb.textContent = run.state === "run" ? "時間になりました" : "ご褒美の時間はおわり";
+      let seen = {}; try { seen = JSON.parse(sessionStorage.getItem("nm-rang") || "{}"); } catch (e) {}
+      if (!seen[key]) { seen[key] = 1; try { sessionStorage.setItem("nm-rang", JSON.stringify(seen)); } catch (e) {}
+        try { SE.play(run.state === "run" ? "issue" : "open"); } catch (e) {} try { navigator.vibrate && navigator.vibrate([200, 120, 200]); } catch (e) {} }
+    }
+  }, 1000);
+}
 function renderRaid(box, p){
   const ms = (state.gov && state.gov.ministries) || [], tms = targetsOf(p).map(t => ms.find(m => m.tag === t)).filter(Boolean);
   const dtag = rootTag(p) || defenseTag(), col = colorOf(dtag), dm = ms.find(m => m.tag === dtag), ed = pg.rdEd && pg.rdEd.id === p.id ? pg.rdEd.k : null;
@@ -5430,6 +5525,8 @@ function renderRaid(box, p){
       '<div class="grid2"><div class="f"><label>新しい期限</label><input id="rv-due" type="date" value="' + esc(p.due || "") + '"></div><div class="f"><label>修正する理由</label><input id="rv-why" placeholder="例:思ったより量が多かった"></div></div>' +
       '<div class="btns"><button type="button" class="sbtn gh" data-raid-revise-x>やめる</button><button type="button" class="sbtn" data-raid-revise-save>この計画で続ける</button></div></div>';
   }
+  // ノルマ(区切りごと)
+  if (raidActive(p)) h += nmHtml(p);
   // 作戦
   const acts = (p.actions || []).filter(a => !a.rev);
   h += rdOpsHtml(p, { open: raidActive(p) || p.status === "制圧", name: "作戦", during: "侵攻中", wait: p.status === "計画中",
@@ -5450,6 +5547,7 @@ function renderRaid(box, p){
   else if (String(p.body || "").trim()) h += '<div class="pg2-card an2" style="--c:' + col + '"><div class="an2-h"><i>' + pgIc("memo") + '</i><b>メモ</b><button type="button" class="ed" data-page-edit aria-label="メモを直す">' + pgIc("pen") + '</button></div><div class="pbody">' + renderPageBody(p) + "</div></div>";
   h += '</div><span class="status" id="pg-msg"></span>';
   box.innerHTML = h;
+  nmTick(p);
   // 前から残っている、まだ行軍表に出ていない作戦は、ここで出す
   const unsent = raidActive(p) ? acts.filter(a => !a.taskId && !a.done).map(a => a.id) : [];
   if (unsent.length && !rdSending.has(p.id)) { rdSending.add(p.id); setTimeout(async () => { let n = 0; try { n = await sendActs(p.id, unsent); } catch (e) { console.warn(e); } rdSending.delete(p.id); if (n) { computeTasks(); if (pg.open === p.id && !pg.rdAdd && !pg.actEdit && !pg.rdEd) renderDetail(); } }, 0); }
@@ -6177,6 +6275,36 @@ function bindPages(){
       if (q("[data-al-lv]")) { pg.alLv = pg.alLv === p.id ? null : p.id; pg.pbMore = null; rerender(); return; }
     }
     if (p && isRaid(p)) {
+      // ノルマ
+      if (q("[data-nm-new]") || q("[data-nm-edit]")) { pg.nmEd = true; rerender(); const el = document.getElementById("nm-what"); if (el && !el.value) el.focus(); return; }
+      if (q("[data-nm-x]")) { pg.nmEd = false; rerender(); return; }
+      if (q("[data-nm-del]")) { if (!confirm("ノルマをやめますか(今日の記録は残ります)。")) return; await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; delete x.norma; delete x.normaRun; }); pg.nmEd = false; rerender(); return; }
+      if (q("[data-nm-save]")) { const v = id => ((document.getElementById(id) || {}).value || "").trim(), mn = +((document.querySelector('input[name="nm-min"]:checked') || {}).value || 30);
+        const per = Math.max(0, Math.round(+v("nm-per") || 0)), total = Math.max(0, Math.round(+v("nm-total") || 0)), rewards = v("nm-rw").split("\n").map(x => x.trim()).filter(Boolean);
+        if (!v("nm-what") && !per) { msg("1区切りで何をどれだけやるかを入れてください。", true); return; }
+        await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; x.norma = { min: mn, what: v("nm-what"), per: per || null, unit: v("nm-unit"), total: total || null, rewards }; if (x.normaRun && x.normaRun.min !== mn && x.normaRun.state === "run") x.normaRun.min = mn; });
+        pg.nmEd = false; rerender(); return; }
+      if (q("[data-nm-start]") || q("[data-nm-next]")) { const n = p.norma; if (!n) return;
+        await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; if (x.status === "計画中") setStatus(x, "侵攻中"); x.normaRun = { state: "run", start: Date.now(), min: n.min }; });
+        computeTasks(); rerender(); return; }
+      if (q("[data-nm-ok]")) { const n = p.norma || {}, today = taskDay();
+        const prog = p.progress || [], pct0 = prog.length ? +prog[prog.length - 1].pct : 0, add = n.total && n.per ? n.per / n.total * 100 : 0;
+        const k = (p.normaLog || []).filter(x => x.date === today && x.ok).length + 1, rw = nmPick(n.rewards), now = Date.now();
+        await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false;
+          x.normaLog = (x.normaLog || []).concat([{ date: today, ok: true, at: now }]);
+          if (add) { const np = Math.min(100, Math.round((pct0 + add) * 10) / 10); x.progress = (x.progress || []).filter(z => z.date !== today).concat([{ date: today, pct: np, note: "ノルマ " + k + "回目" }]); }
+          x.normaRun = { state: "reward", reward: rw, rewardAt: now, rewardUntil: now + nmRwMin(rw) * 60000, rerolls: 1, min: n.min }; });
+        rerender(); return; }
+      if (q("[data-nm-reroll]")) { const run = p.normaRun; if (!run || !(run.rerolls > 0)) return; const rw = nmPick((p.norma || {}).rewards, run.reward);
+        await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x || !x.normaRun) return false; x.normaRun = Object.assign({}, x.normaRun, { reward: rw, rewardUntil: (x.normaRun.rewardAt || Date.now()) + nmRwMin(rw) * 60000, rerolls: x.normaRun.rerolls - 1 }); });
+        rerender(); return; }
+      if (q("[data-nm-skip]")) { const n = p.norma || {};
+        await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; x.normaLog = (x.normaLog || []).concat([{ date: taskDay(), ok: false, at: Date.now() }]); x.normaRun = { state: "run", start: Date.now(), min: n.min || 30 }; });
+        rerender(); return; }
+      if (q("[data-nm-pause]")) { const run = p.normaRun; if (!run) return;
+        const nr = run.state === "paused" ? { state: "run", start: Date.now() - (run.min * 60 - run.left) * 1000, min: run.min } : { state: "paused", left: Math.max(0, nmLeft(run)), min: run.min };
+        await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; x.normaRun = nr; }); rerender(); return; }
+      if (q("[data-nm-stop]")) { await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; delete x.normaRun; }); rerender(); return; }
       if ((b = q("[data-raid-status]"))) { const v = b.dataset.raidStatus; await savePages(doc => setStatus(doc.pages.find(y => y.id === p.id), v)); computeTasks(); rerender(); return; }
       if (q("[data-raid-prog]")) { const v = Math.max(0, Math.min(100, Math.round(+document.getElementById("rp-pct").value || 0))), nt = (document.getElementById("rp-note").value || "").trim();
         await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); x.progress = (x.progress || []).filter(z => z.date !== taskDay()).concat([{ date: taskDay(), pct: v, note: nt }]); });
@@ -6421,7 +6549,7 @@ function bindPages(){
 }
 function openPage(id){
   const p = pageById(id); if (!p) return;
-  if (pg.open !== id) { pg.nameEdit = null; pg.anEdit = null; pg.partEdit = null; pg.rdAdd = false; pg.actEdit = null; pg.raidRevise = false; if (pg.rdEd && pg.rdEd.id !== id) pg.rdEd = null; }
+  if (pg.open !== id) { pg.nameEdit = null; pg.anEdit = null; pg.partEdit = null; pg.rdAdd = false; pg.nmEd = false; pg.actEdit = null; pg.raidRevise = false; if (pg.rdEd && pg.rdEd.id !== id) pg.rdEd = null; }
   pg.open = id; pg.condForm = false; pg.taskForm = false;
   state.open = rootTag(p); showView("list"); renderDetail();
   if (history.replaceState) history.replaceState(null, "", "#page=" + id);
@@ -6869,7 +6997,7 @@ const SE = (() => {
 
 SE.init([
   ["[data-page-clear]", "fanfare"],
-  ['[data-raid-status="制圧"], [data-alert-status="収束"], [data-raid-finish]', "fanfare"],
+  ['[data-raid-status="制圧"], [data-alert-status="収束"], [data-raid-finish], [data-nm-ok]', "fanfare"],
   ["[data-term-issue]", "issue"],
   ["[data-tide-save]", "swell"], ["[data-tide-cancel-do]", "unswell"],
   ["[data-cond-check], [data-act-check], [data-cc-check], [data-st-check]", el => el.checked ? "done" : "toggleOff"],
