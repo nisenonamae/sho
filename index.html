@@ -451,6 +451,7 @@ a.pk-STAGE b{color:var(--stage)}a.pk-WAVE b{color:var(--wave)}
 .frow:has(> div > .tr2-list){display:block}.frow:has(> div > .tr2-list) .fl{display:block;margin-bottom:.2rem}
 .tr2-arb{margin-left:auto;border:none;background:none;font:inherit;font-size:.78rem;color:#9A9184;display:inline-flex;align-items:center;gap:.25rem;cursor:pointer;padding:.2rem 0}
 .tr2-arb svg{width:14px;height:14px}.tr2-arb[aria-expanded="true"]{color:var(--ink)}
+.tr2-arc{display:block;font-size:.68rem;color:var(--sub)}
 .tr2-arl{margin-top:.4rem;background:var(--sheet);border-radius:12px;padding:.2rem .7rem .4rem}
 .tr2-ar{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.35rem 0;border-bottom:1px solid var(--rule);font-size:.84rem;color:var(--sub)}
 .tr2-arl .panel-e{margin:.4rem 0 0;font-size:.72rem}
@@ -1572,7 +1573,7 @@ body.hy-full .hy-legacy{display:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-02 r169";
+const APP_VERSION = "2026-12-03 r170";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -4682,9 +4683,13 @@ function setStatus(x, v){
   x.statusLog = (x.statusLog && x.statusLog.length ? x.statusLog : [{ date: x.created || d, status: stOf(x) }]).filter(e => e.date !== d).concat([{ date: d, status: v }]);
   x.status = v; if (v === "クリア") x.clearedAt = d;
 }
+// アーカイブにしたタスクのクリア条件は、外れたものとして出さない・数えない(タスクを元に戻すと、条件も戻る)
+const condTask = c => state.tasks.find(x => x.def.name === c.task && x.status !== "アーカイブ") || state.tasks.find(x => x.def.name === c.task);
+const condArch = c => { if (c.type === "manual") return false; const t = condTask(c); return !!t && t.status === "アーカイブ"; };
+const liveClear = pp => (pp.clear || []).filter(c => !condArch(c));
 function condMet(c){
   if (c.type === "manual") return !!c.done;
-  const t = state.tasks.find(x => x.def.name === c.task); if (!t) return false;
+  const t = condTask(c); if (!t) return false;
   if (c.metric === "status") return (RANK_ST[t.status] ?? -1) >= (RANK_ST[c.value] ?? 99);
   const v = c.metric === "streak" ? t.streak : (t.total || 0);
   return v >= +c.value;
@@ -4696,7 +4701,7 @@ function condText(c){
 // クリア条件の今の状況を、色の札で(赤=要再設定、緑=進行中より上、黄=タスクが見つからない)
 function condBadge(c){
   if (c.type === "manual") return "";
-  const t = state.tasks.find(x => x.def.name === c.task);
+  const t = condTask(c);
   if (!t) return '<span class="cd-b amb">見つからない</span>';
   const v = c.metric === "status" ? t.status : (c.metric === "streak" ? "連続" + t.streak : "累計" + (Math.round((t.total || 0) * 100) / 100));
   const k = t.status === "要再設定" ? "fall" : (RANK_ST[t.status] ?? 0) >= (RANK_ST["進行中"] ?? 99) ? "run" : "";
@@ -4834,7 +4839,7 @@ function ensureParts(x){
 const condLists = x => x.parts && x.parts.length ? x.parts.map(pp => pp.clear = pp.clear || []) : [x.clear = x.clear || []];
 function gaugeOf(p){
   if (isGroup(p)) { const us = childrenOf(p.id).filter(isUnit); return { done: us.filter(u => stOf(u) === "クリア").length, all: us.length, unit: "クリア" }; }
-  const cs = partsOf(p).flatMap(pp => pp.clear || []); return { done: cs.filter(condMet).length, all: cs.length, unit: "満たした" };
+  const cs = partsOf(p).flatMap(liveClear); return { done: cs.filter(condMet).length, all: cs.length, unit: "満たした" };
 }
 function gaugeHtml(p, big){
   const g = gaugeOf(p);
@@ -4842,7 +4847,7 @@ function gaugeHtml(p, big){
   return '<span class="gauge' + (big ? " big" : "") + (g.done === g.all ? " full" : "") + '"><span class="gbar"><i style="width:' + (g.done / g.all * 100).toFixed(1) + '%"></i></span><b>' + g.done + "/" + g.all + "</b>" + g.unit + "</span>";
 }
 function remainText(p){
-  const cs = partsOf(p).flatMap(pp => pp.clear || []);
+  const cs = partsOf(p).flatMap(liveClear);
   if (!cs.length) return "クリア条件なし";
   const left = cs.filter(c => !condMet(c)).length;
   return left ? "クリア条件 あと" + left + "つ" : "クリア条件を満たした";
@@ -5002,7 +5007,7 @@ function renderAlert(box, p, head){
       ' <button type="button" class="linkbtn aedit-b" data-act-edit="' + a.id + '" title="作戦を直す">✎</button></span>' +
       (a.taskId ? '<small class="ph-n">行軍表に出ています</small>' : '<button type="button" class="linkbtn" data-act-task="' + a.id + '">行軍表に出す</button>') + '<button type="button" class="del" data-act-del="' + a.id + '">外す</button></div>').join("") +
     '<div class="cform"><input id="act-text" placeholder="期限つきの単発の行動" style="flex:1"><input id="act-due" type="date"><button type="button" class="btn sm" data-act-add>足す</button></div>');
-  const cs = p.clear || [], met = cs.filter(condMet).length;
+  const cs = liveClear(p), met = cs.filter(condMet).length;
   h += panel("収束の条件", (cs.length ? '<span class="gauge"><span class="gbar"><i style="width:' + (met / cs.length * 100) + '%"></i></span><b>' + met + "/" + cs.length + "</b>満たした</span>" : "") + (pg.condForm ? "" : '<button type="button" class="linkbtn" data-cond-new="main">+ 足す</button>'),
     (cs.length ? cs.map(c => '<div class="cond' + (condMet(c) ? " met" : "") + '">' + (c.type === "manual" ? '<input type="checkbox" data-cond-check="' + c.id + '"' + (c.done ? " checked" : "") + ">" : (condMet(c) ? "✓" : "○")) +
       "<span>" + esc(condText(c)) + " <small>" + esc(condNow(c)) + '</small></span><button type="button" class="del" data-cond-del="' + c.id + '">外す</button></div>').join("") : (pg.condForm ? "" : empty("何ができたら片付いたと言えるか、を決めます。"))) +
@@ -5239,7 +5244,7 @@ function renderPage(box, p){
           '<div id="tl-list">' + linkListHtml() + "</div></div>"; })();
       const arch = tasksFor(tag, p.label, p.id, true);
       const tFoot = (linkSel || arch.length) ? '<div class="tr2-foot">' + linkSel + (arch.length ? '<button type="button" class="tr2-arb" data-tarch aria-expanded="' + !!pg.tarchOpen + '">' + tkIc("box") + "アーカイブ " + arch.length + "件</button>" : "") + "</div>" +
-        (arch.length && pg.tarchOpen ? '<div class="tr2-arl">' + arch.map(t => '<div class="tr2-ar"><span>' + tentaiNameHtml(t.def.name) + '</span><button type="button" class="linkbtn" data-ul-one="revive:' + esc(t.def.id) + '">元に戻す</button></div>').join("") + '<p class="panel-e">アーカイブにしたタスクは行軍表に出ません。記録は残っています。元に戻すと新規から始まります。</p></div>' : "") : "";
+        (arch.length && pg.tarchOpen ? '<div class="tr2-arl">' + arch.map(t => '<div class="tr2-ar"><span>' + tentaiNameHtml(t.def.name) + (partsOf(p).some(pp => (pp.clear || []).some(c => c.type !== "manual" && c.task === t.def.name)) ? '<small class="tr2-arc">クリア条件(戻すと条件も戻る)</small>' : "") + '</span><button type="button" class="linkbtn" data-ul-one="revive:' + esc(t.def.id) + '">元に戻す</button></div>').join("") + '<p class="panel-e">アーカイブにしたタスクは行軍表に出ません。記録は残っています。元に戻すと新規から始まります。</p></div>' : "") : "";
       const fallIds = ts.filter(t => t.status === "要再設定").map(t => esc(t.def.id)).join(",");
       const fallBar = fallIds ? '<div class="tr2-rb"><span class="t">要再設定 ' + fallIds.split(",").length + '件</span><span class="mt">まとめて</span><button type="button" class="tr2-pill blue" data-ul-many="rebuild:' + fallIds + '">' + tkIc("rebuild") + '立て直す</button><button type="button" class="tr2-pill line" data-ul-many="archive:' + fallIds + '">アーカイブ</button></div>' : "";
       const gateNote = st === "進行中" ? "" : '<div class="gate-note">' + (st === "作成中" ? "作成中のあいだ、この" + p.kind + "のタスクは行軍表に出ません。「進行中」にすると、その日から行軍表に出ます。" : "「" + st + "」なので、この" + p.kind + "のタスクは行軍表から外れています。") + "</div>";
@@ -5273,7 +5278,7 @@ const ST_DOT = { "作成中": "#B9AE98", "進行中": "#8EE0A8", "クリア": "#
 // STAGE1-1 などのページ:帯 → 区分の札 → 主題 → 「タスク / 分析 / 首脳 / メモ・手順」の切り替え
 function unitViewHtml(p, o){
   const { tag, m, st, parts, multi, ts, taskRow, condRows, linkSel, arch, gateNote } = o;
-  const allC = parts.flatMap(pp => pp.clear || []), metN = allC.filter(condMet).length;
+  const allC = parts.flatMap(liveClear), metN = allC.filter(condMet).length;
   pg.partSel = pg.partSel || {}; pg.sec = pg.sec || {};
   const sel = parts.find(pp => pp.id === pg.partEdit) || parts.find(pp => pp.id === pg.partSel[p.id]) || parts[0];
   const sec = pg.sec[p.id] || "task";
@@ -5292,7 +5297,7 @@ function unitViewHtml(p, o){
       (String(p.label || "").replace(/\s/g, "").toUpperCase().startsWith("STAGE") ? '<button type="button" data-pb-keep>' + pgIc("task") + (p.keep ? "「作って残る」をやめる" : "作って残るSTAGEにする(維持しなくても土地が残る)") + "</button>" : "") +
       '<button type="button" class="del" data-page-del>' + tkIc("del") + "このページを消す</button></div>" : "") + "</div>";
   // 区分の札(区分が2つ以上のとき)
-  if (multi) h += '<div class="pg2-parts">' + parts.map(pp => { const cs = pp.clear || [], d = cs.filter(condMet).length, col = PART_COLORS[pp.color % PART_COLORS.length][1];
+  if (multi) h += '<div class="pg2-parts">' + parts.map(pp => { const cs = liveClear(pp), d = cs.filter(condMet).length, col = PART_COLORS[pp.color % PART_COLORS.length][1];
       return '<button type="button" data-part-tab="' + esc(pp.id) + '" style="--pc:' + col + '" aria-pressed="' + (pp === sel) + '"><i></i>' + esc(pp.name || "区分" + (parts.indexOf(pp) + 1)) + (cs.length ? "<b>" + d + "/" + cs.length + "</b>" : "") + "</button>"; }).join("") +
     '<button type="button" class="add" data-part-add aria-label="区分を足す">＋</button></div>';
   // 主題(この区分の)
@@ -5316,7 +5321,7 @@ function unitViewHtml(p, o){
 // タスクとクリア条件を1つの一覧に:条件のあるタスク → 条件だけのもの → 条件のないタスク(たたむ)
 function unitTasksHtml(p, o){
   const { st, parts, multi, sel, ts, taskRow, condRows, linkSel, arch, gateNote, allC, metN } = o;
-  const cs = sel.clear || [], mine = multi ? ts.filter(t => (sel.taskIds || []).includes(t.def.id)) : ts;
+  const cs = liveClear(sel), mine = multi ? ts.filter(t => (sel.taskIds || []).includes(t.def.id)) : ts;
   const ck = met => '<span class="ck2' + (met ? " on" : "") + '">' + (met ? pgIc("check", 3.4) : "") + "</span>";
   const also = t => !multi ? "" : parts.filter(pp => pp !== sel && (pp.taskIds || []).includes(t.def.id)).map(pp => '<span class="also" style="--pc:' + PART_COLORS[pp.color % PART_COLORS.length][1] + '">' + esc((pp.name || "区分" + (parts.indexOf(pp) + 1)).slice(0, 4)) + "</span>").join("");
   const used = new Set(), rows = [];
@@ -5354,7 +5359,7 @@ function unitTasksHtml(p, o){
     (loose.length ? '<button type="button" class="pg2-fold" data-nocond="' + esc(p.id + "|loose") + '" aria-expanded="' + !!pg.noCond[p.id + "|loose"] + '">区分に入っていないタスク ' + loose.length + (pg.noCond[p.id + "|loose"] ? " ▴" : " ▾") + "</button>" +
       (pg.noCond[p.id + "|loose"] ? '<div class="tasks tr2-list pg2-list">' + tgRowsSho(loose, t => taskRow(t, dot)) + "</div>" : "") : "") +
     (arch.length ? '<button type="button" class="tr2-arb" data-tarch aria-expanded="' + !!pg.tarchOpen + '">' + tkIc("box") + "アーカイブ " + arch.length + "件</button>" +
-      (pg.tarchOpen ? '<div class="tr2-arl">' + arch.map(t => '<div class="tr2-ar"><span>' + tentaiNameHtml(t.def.name) + '</span><button type="button" class="linkbtn" data-ul-one="revive:' + esc(t.def.id) + '">元に戻す</button></div>').join("") + "</div>" : "") : "") +
+      (pg.tarchOpen ? '<div class="tr2-arl">' + arch.map(t => '<div class="tr2-ar"><span>' + tentaiNameHtml(t.def.name) + (partsOf(p).some(pp => (pp.clear || []).some(c => c.type !== "manual" && c.task === t.def.name)) ? '<small class="tr2-arc">クリア条件(戻すと条件も戻る)</small>' : "") + '</span><button type="button" class="linkbtn" data-ul-one="revive:' + esc(t.def.id) + '">元に戻す</button></div>').join("") + "</div>" : "") : "") +
     "</div>";
   return h;
 }
