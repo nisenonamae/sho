@@ -1801,7 +1801,7 @@ div.rd-tx{cursor:default}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-04 r182";
+const APP_VERSION = "2026-12-04 r183";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -2112,7 +2112,7 @@ function shikumiHtml(){
     card("6", "領土を守る", keep, "") +
     card("7", "守り方のちがい", rows([["⛨", S, "ふつうの STAGE", "維持の効きの分だけ守れる"], ["🔒", "var(--ink)", "作って残る STAGE", "守らなくても全部数える(作った物が残るもの)"], ["↻", W, "クリアした WAVE の土地", "引き継いだ土地になり、今の維持の効きで守る"], ["■", W, "WAVE 自身の土地", "立ち上げの3回分。その WAVE が要再設定に落ちるまで持つ"]]), "") +
     part("深さ(支配)") +
-    card("8", "支配 = 定着度の平均", dom, "省の支配は、その省の治めている WAVE(進行中・定着・熟達など)の定着度を、重みで平均したもの。上限はない。国の支配は、省の支配を、その省の土地(× 重要度)の大きさで平均したもの。治めている WAVE が無い省の土地は、支配0として数える。") +
+    card("8", "支配 = 定着度の平均", dom, "省の支配は、その省の治めている WAVE(進行中・定着・熟達など)の定着度を、重みで平均したもの。要再設定に落ちた WAVE も、0として入る。上限はない。国の支配は、省の支配を、その省の土地(× 重要度)の大きさで平均したもの。治めている WAVE が無い省の土地は、支配0として数える。") +
     card("9", "タスクの段階", ladder, "立て直すと新規に戻る。殿堂入りは、極めて毎日の記録をやめたもの(最後の定着度のまま数える)。") +
     card("10", "進化(想定を上げる)", evo, "倍率 = 今の想定でやった回の出来の平均。量・質の付け方は今までどおり(新しい想定 = 50)で、その記録に倍率をかけて、最初の想定の物差しで数える。進化した瞬間の国力は変わらず、新しい想定を超え続けると上がる。") +
     part("減るとき") +
@@ -2216,7 +2216,7 @@ function natMinHtml(m){
   const domCard = '<div class="pw2-r" style="margin-top:.8rem"><span class="pw2-l">この省の支配</span><div class="pw2-v"><b>' + f1(x.dominance) + "</b></div></div>" +
     (sc.length ? '<div class="dm-ax"><span class="ln"></span>' + sc.map(t => '<span class="dt" title="' + esc(t.name || "") + " " + f1(t.score) + '" style="left:' + ax(t.score) + '%"></span>').join("") + '<span class="av" style="left:' + ax(avg) + '%"></span><span class="avl" style="left:' + ax(avg) + '%">平均</span><span class="dm-100" style="left:' + ax(100) + '%"></span></div>' +
       '<div class="dm-tk">' + [0, 50, 100].concat(axMax > 100 ? [axMax] : []).map(v => '<span style="left:' + ax(v) + '%;' + (v === 0 ? "transform:none" : v === axMax ? "transform:translateX(-100%)" : "") + '">' + (v === 100 ? "100 想定どおり" : v) + "</span>").join("") + "</div>" : "") +
-    '<div class="ld-why">' + (sc.length ? "治めているタスク <b>" + sc.length + "つ</b> の定着度の平均です。定着度は、直近" + SETTLE_N + "回で想定の働きをどれだけ果たせたか(1回の出来 = 量/50 × 質/50、休んだ回は0)。<span class=\"ok\">想定以上なら100を超えます。</span>"
+    '<div class="ld-why">' + (sc.length ? "治めているタスク <b>" + sc.length + "つ</b> の定着度の平均です(要再設定に落ちた WAVE も、0として入ります)。定着度は、直近" + SETTLE_N + "回で想定の働きをどれだけ果たせたか(1回の出来 = 量/50 × 質/50、休んだ回は0)。<span class=\"ok\">想定以上なら100を超えます。</span>"
       : "治めているタスク(進行中より上の維持のタスク)がまだありません。維持のタスクを3回やって進行中にすると、支配が出ます。") + "</div>";
   const tot = N.power || 0;
   const flow = '<div class="pw2-r" style="margin-top:.8rem"><span class="pw2-l">国力への入り方</span><button type="button" class="linkbtn" data-shikumi-open style="margin-left:auto;font-size:.74rem">しくみ</button></div><div class="pw-flow"><div>この省の領土<b>' + f1(land) + '</b></div><span>×</span><div>重要度<b>' + f1(x.weight) + '</b></div><span>×</span><div>この省の支配<b>' + f1(x.dominance) + "</b></div></div>" +
