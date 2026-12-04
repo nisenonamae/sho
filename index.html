@@ -1370,6 +1370,51 @@ body.hy-full .hy-legacy{display:none}
 .rd-ho label em{font-style:normal;font-weight:400;font-size:.66rem;color:var(--sub)}
 .rd-ho label:focus-within{outline:2px solid color-mix(in srgb,var(--c) 50%,#fff)}
 .rd .failbox{border-radius:14px;background:#fff}
+/* r181 タスクを作る画面 */
+.tf2{background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 40%,#E3DCCD);border-radius:16px;padding:.7rem .7rem .7rem;margin:.2rem 0 .6rem;box-shadow:0 4px 14px rgba(60,40,20,.06)}
+.tf2 .top{display:flex;align-items:center;gap:.45rem;margin-bottom:.45rem}.tf2 .top b{font-size:.95rem}
+.tf2 .tag{font-size:.7rem;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:999px;padding:.1rem .55rem}
+.tf-nm{display:block;width:100%;box-sizing:border-box;border:none;border-bottom:2px solid #E3DCCD;border-radius:0;font:inherit;font-size:1.12rem;font-weight:700;padding:.35rem .1rem .4rem;color:var(--ink);background:none;outline:none}
+.tf-nm:focus{border-color:var(--c)}.tf-nm::placeholder{color:#B8AFA1;font-weight:400}
+.tf-st{display:flex;align-items:center;gap:.4rem;margin:.5rem 0 .1rem}
+.tf-st .l{flex:0 0 auto;font-size:.7rem;font-weight:700;color:#8A5A12;background:#FBF1DD;border-radius:6px;padding:.08rem .45rem}
+.tf-st input{flex:1;min-width:0;border:none;border-bottom:1px dashed #E3DCCD;border-radius:0;font:inherit;font-size:.88rem;padding:.3rem .1rem;background:none;color:var(--ink);outline:none}.tf-st input:focus{border-bottom-color:var(--c);border-bottom-style:solid}
+.tf-st input::placeholder{color:#B8AFA1}
+.tf-sec{margin-top:.75rem}.tf-sec>.h{font-size:.72rem;font-weight:800;color:var(--sub);margin-bottom:.3rem}
+.tf-seg{display:flex;background:#EDE8DE;border-radius:12px;padding:3px;gap:2px}
+.tf-seg button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:none;background:none;border-radius:9px;font:inherit;font-size:.82rem;color:var(--sub);padding:.38rem .1rem;cursor:pointer;line-height:1.25}
+.tf-seg button small{font-size:.6rem;opacity:.75}
+.tf-seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tf-wd{display:flex;gap:.3rem;margin-top:.45rem}
+.tf-wd button{flex:1;min-width:0;aspect-ratio:1;max-height:2.6rem;border-radius:50%;border:1.5px solid #E3DCCD;background:#fff;font:inherit;font-size:.84rem;color:var(--sub);cursor:pointer;padding:0}
+.tf-wd button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.tf-stp{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.45rem;font-size:.88rem}
+.tf-stp button{width:2.1rem;height:2.1rem;border-radius:10px;border:1px solid var(--rule);background:var(--sheet);font:inherit;font-size:1rem;font-weight:800;color:var(--ink);cursor:pointer}
+.tf-stp b{font-size:1.15rem;min-width:1.2rem;text-align:center;font-variant-numeric:tabular-nums}.tf-stp span{flex-basis:100%;font-size:.72rem;color:var(--sub)}
+.tf-hint{font-size:.72rem;color:var(--sub);margin:.35rem 0 0;line-height:1.5}.tf-hint.c{text-align:center;margin-top:.45rem}
+.tf-links{display:flex;flex-wrap:wrap;gap:.35rem}
+.tf-lk{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--rule);border-radius:10px;padding:.22rem .3rem .22rem .25rem;font-size:.78rem;background:#fff;max-width:100%}
+.tf-lk>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tf-lk.fixed{background:#F6F3ED;color:var(--sub);padding-right:.55rem}.tf-lk em{font-style:normal;font-size:.64rem;color:#9A9184}
+.tf-lk .rm{border:none;background:none;color:#9A9184;font-size:.95rem;width:1.5rem;height:1.5rem;padding:0;cursor:pointer;border-radius:6px}
+.tf-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-size:.78rem;font-weight:700;padding:.32rem .7rem;cursor:pointer}
+.tf-lk.add[aria-expanded="true"]{border-style:solid;background:#F6F3ED}
+.tf-pick{margin-top:.45rem;border:1px solid var(--rule);border-radius:14px;background:#FBF9F4;padding:.5rem}
+.tf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(3.6rem,1fr));gap:.3rem .2rem}
+.tf-tile{display:flex;flex-direction:column;align-items:center;gap:.15rem;border:none;background:none;font:inherit;font-size:.64rem;color:var(--sub);padding:.3rem 0;border-radius:10px;cursor:pointer}
+.tf-tile .mmark{opacity:.42}.tf-tile span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tf-tile.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mc) 45%,#fff)}.tf-tile.on .mmark{opacity:1}
+.tf-tile.focus{box-shadow:inset 0 0 0 2px var(--mc)}
+.tf-units{margin-top:.5rem;border-top:1px solid var(--rule);padding-top:.45rem}
+.tf-units .uh{display:flex;align-items:center;gap:.35rem;font-size:.76rem;font-weight:800;margin-bottom:.35rem}.tf-units .uh small{font-weight:400;font-size:.66rem;color:#9A9184}
+.tf-u{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--rule);border-radius:9px;padding:.28rem .55rem;font:inherit;font-size:.76rem;margin:0 .25rem .3rem 0;background:#fff;color:var(--ink);cursor:pointer;text-align:left}
+.tf-u.on{border-color:var(--mc);color:var(--mc);font-weight:700}
+.tf-u i{width:.85rem;height:.85rem;border-radius:4px;border:1.5px solid #CFC6B5;display:grid;place-items:center;color:#fff;flex:0 0 auto}.tf-u i svg{width:.6rem;height:.6rem}.tf-u.on i{background:var(--mc);border-color:var(--mc)}
+.tf-u small{font-size:.62rem;color:#9A9184;font-weight:400}
+.tf-wait{font-size:.74rem;color:#8A5A12;background:#FBF1DD;border-radius:10px;padding:.4rem .6rem;margin-top:.7rem;line-height:1.5}
+.tf-foot{display:flex;align-items:center;gap:.5rem;margin-top:.8rem}
+.tf-foot .go{flex:1;border:none;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:800;font-size:.92rem;padding:.62rem;cursor:pointer}.tf-foot .go:disabled{opacity:.6}
+.tf-foot .no{border:none;background:none;font:inherit;font-size:.86rem;color:var(--sub);padding:.5rem .7rem;cursor:pointer}
 /* r180 RAID のノルマ */
 .nm-new{display:flex;flex-direction:column;align-items:center;gap:.15rem;width:100%;border:1.5px dashed color-mix(in srgb,var(--c) 45%,#CFC6B5);border-radius:14px;background:color-mix(in srgb,var(--c) 4%,transparent);padding:.65rem;margin:0 0 .5rem;font:inherit;color:var(--c);cursor:pointer}
 .nm-new b{font-size:.9rem}.nm-new small{font-size:.72rem;color:var(--sub)}
@@ -1756,7 +1801,7 @@ div.rd-tx{cursor:default}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-04 r180";
+const APP_VERSION = "2026-12-04 r181";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -5847,7 +5892,7 @@ function unitTasksHtml(p, o){
       '<button type="button" class="plus" data-pg-add aria-expanded="' + (pg.addMenu === key) + '" aria-label="足す">＋</button></div>' +
     (pg.addMenu === key ? '<div class="pg2-addm"><button type="button" data-task-new="' + (multi ? esc(sel.id) : "") + '">タスクを作る</button>' + (linkSel ? "<button type=\"button\" data-tlink-open>すでにあるタスクを結びつける</button>" : "") +
       '<button type="button" data-cond-new="' + esc(sel.id) + '">クリア条件を足す</button></div>' : "") +
-    gateNote +
+    ((multi ? pg.taskForm === sel.id : pg.taskForm) ? "" : gateNote) +
     (allC.length && metN === allC.length && st !== "クリア" ? '<div style="margin:.2rem 0 .5rem"><button type="button" class="btn" data-page-clear>クリアにする</button></div>' : "") +
     (pg.condForm === sel.id ? condFormHtml(p) : "") +
     ((multi ? pg.taskForm === sel.id : pg.taskForm) ? taskFormHtml(p) : "") +
@@ -5925,24 +5970,46 @@ function condFormHtml(p){
       : '<div class="cf-sec"><div class="cf-h">手で確かめること(1行に1つ)</div><textarea id="cf-text" style="min-height:4.5rem" placeholder="例:模試で7割&#10;例:単語帳を1周する"></textarea></div>') +
     '<div class="row-btns"><button type="button" class="btn sm" data-cond-add>足す</button><button type="button" class="btn ghost sm" data-cond-cancel>やめる</button><span class="status" id="cf-msg"></span></div></div>';
 }
-// このWAVEからタスクを作る:続けやすいタスクに整えるための問い
+// このSTAGE・WAVEからタスクを作る(r181):名前を大きく、いつ・どのくらいは押して選ぶ、結びつけは1か所に
+const TF_WD = "月火水木金土日";
+function tfNew(){ return { name: "", step: "", slot: "一日中", freq: "daily", days: [], n: 2, mins: [], waves: [], pick: false, focus: null }; }
+function tfGrab(){ const f = pg.tf; if (!f) return; const a = document.getElementById("tf-name"), b = document.getElementById("tf-step"); if (a) f.name = a.value; if (b) f.step = b.value; }
+function tfInterval(f){ return f.freq === "week" ? TF_WD.split("").filter(d => f.days.includes(d)).join("") : f.freq === "every" ? f.n + "日ごと" : f.freq === "once" ? "1回" : ""; }
 function taskFormHtml(p){
-  return '<div class="tform"><p style="font-size:.84rem;color:var(--sub);margin:.2rem 0 .5rem">続けやすいタスクにするための問いに答えてください。省と' + esc(p.label) + "は最初から結びつきます。</p>" +
-    '<div class="f"><label>何をする?(タスクの名前)</label><input id="tf-name" placeholder="例:青チャート例題を3題"></div>' +
-    '<div class="f"><label>最初の一歩は?(これだけはやる、という小さな行動)</label><input id="tf-step" placeholder="例:例題を1題だけ開く"></div>' +
-    '<div class="grid2"><div class="f"><label>いつ?</label><select id="tf-slot"><option selected>一日中</option><option>朝</option><option>昼</option><option>夜</option></select></div>' +
-    '<div class="f"><label>どのくらいの間隔?</label><input id="tf-interval" placeholder="空欄なら毎日(例:月水金)"></div></div>' +
-    '<p style="font-size:.76rem;color:var(--sub);margin:.1rem 0 .4rem">何分かかるか・どこでやるかは、行軍表の設定のタブで決めます(作ったタスクは「未設定」として上に出ます)。</p>' +
-    (() => {
-      // ほかのSTAGE・WAVEにも結びつける:全部の省のSTAGE・WAVEの中身を、省ごとにチェックで
-      const ms = (state.gov && state.gov.ministries) || [];
-      const groups = ms.map(m => ({ m, us: pages().filter(x => isUnit(x) && rootTag(x) === m.tag && x.id !== p.id).sort(byLabel) })).filter(g => g.us.length);
-      return groups.length ? '<details class="cf-more" style="margin:.3rem 0"><summary>ほかのSTAGE・WAVEにも結びつける</summary>' + groups.map(g => '<div class="cf-h" style="margin-top:.3rem">' + esc(g.m.name) + "</div>" +
-        '<div class="cf-list">' + g.us.map(u => '<label class="cfopt"><input type="checkbox" data-tf-wave value="' + esc(u.id) + '" data-tf-wave-tag="' + esc(g.m.tag) + '"> ' + esc(u.label + (u.title ? " " + u.title : "")) + " <small>" + esc(stOf(u)) + "</small></label>").join("") + "</div>").join("") +
-        '<p class="panel-e" style="font-size:.74rem">選んだSTAGE・WAVEの省は、自動で属する省にも入ります。結びついたどれか1つが進行中なら、行軍表に出ます。</p></details>' : "";
-    })() +
-    '<div class="f"><label>属する省(このページの省のほかにも選べます)</label><div class="chips">' + ((state.gov && state.gov.ministries) || []).map(m => '<label class="chip"><input type="checkbox" data-tf-min value="' + esc(m.tag) + '"' + (m.tag === rootTag(p) ? " checked disabled" : "") + "> " + esc(m.name) + "</label>").join("") + "</div></div>" +
-    '<div class="row-btns"><button type="button" class="btn" data-task-add>行軍表に入れる</button><button type="button" class="btn ghost" data-task-cancel>やめる</button></div></div>';
+  const f = pg.tf || (pg.tf = tfNew()), ms = (state.gov && state.gov.ministries) || [], me = rootTag(p), mName = t => ((ms.find(m => m.tag === t) || {}).name || t), st = stOf(p);
+  const seg = (k, cur, opts) => '<div class="tf-seg">' + opts.map(([v, l, s]) => '<button type="button" data-tf-' + k + '="' + v + '" aria-pressed="' + (cur === v) + '">' + l + (s ? "<small>" + s + "</small>" : "") + "</button>").join("") + "</div>";
+  let freqX = "";
+  if (f.freq === "week") freqX = '<div class="tf-wd">' + TF_WD.split("").map(d => '<button type="button" data-tf-wd="' + d + '" aria-pressed="' + f.days.includes(d) + '">' + d + "</button>").join("") + "</div>" +
+    '<p class="tf-hint">' + (f.days.length ? TF_WD.split("").filter(d => f.days.includes(d)).join("・") + "に出ます。" : "出す曜日を選んでください。") + "</p>";
+  else if (f.freq === "every") freqX = '<div class="tf-stp"><button type="button" data-tf-n="-1" aria-label="1日へらす">−</button><b>' + f.n + '</b>日ごと<button type="button" data-tf-n="1" aria-label="1日ふやす">＋</button><span>最後にやった日から' + f.n + "日あけて出ます</span></div>";
+  else if (f.freq === "once") freqX = '<p class="tf-hint">済ませるまで毎日出て、済ませたら達成済みになります。</p>';
+  else freqX = '<p class="tf-hint">毎日出ます。</p>';
+  const lk = (t, txt, rm, fixed) => '<span class="tf-lk' + (fixed ? " fixed" : "") + '">' + minMark(t, "sm") + "<span>" + txt + "</span>" + (fixed ? "<em>このページ</em>" : '<button type="button" class="rm" data-tf-rm="' + esc(rm) + '" aria-label="外す">×</button>') + "</span>";
+  const wavesBy = t => f.waves.map(id => pageById(id)).filter(u => u && rootTag(u) === t);
+  let links = lk(me, esc(mName(me)) + " ・ " + esc(p.label), "", true);
+  links += wavesBy(me).map(u => lk(me, esc(mName(me)) + " ・ " + esc(u.label), "w:" + u.id)).join("");
+  f.mins.forEach(t => { const us = wavesBy(t); links += us.length ? us.map(u => lk(t, esc(mName(t)) + " ・ " + esc(u.label), "w:" + u.id)).join("") : lk(t, esc(mName(t)), "m:" + t); });
+  links += '<button type="button" class="tf-lk add" data-tf-pick aria-expanded="' + !!f.pick + '">' + (f.pick ? "閉じる" : "＋ 省・STAGE・WAVE") + "</button>";
+  let picker = "";
+  if (f.pick) {
+    const ft = f.focus;
+    picker = '<div class="tf-pick"><div class="tf-grid">' + ms.map(m => { const on = m.tag === me || f.mins.includes(m.tag);
+        return '<button type="button" class="tf-tile' + (on ? " on" : "") + (ft === m.tag ? " focus" : "") + '" data-tf-mtag="' + esc(m.tag) + '" style="--mc:' + colorOf(m.tag) + '" aria-pressed="' + on + '">' + minMark(m.tag) + "<span>" + esc(m.name.replace(/省$/, "")) + "</span></button>"; }).join("") + "</div>" +
+      (ft ? (() => { const us = pages().filter(x => isUnit(x) && rootTag(x) === ft && x.id !== p.id).sort(byLabel);
+        return '<div class="tf-units" style="--mc:' + colorOf(ft) + '"><div class="uh">' + minMark(ft, "sm") + esc(mName(ft)) + "のSTAGE・WAVE<small>" + (ft === me ? "このページのほかにも結びつけるなら" : "選ばなければ省だけ") + "</small></div>" +
+          (us.length ? us.map(u => { const on = f.waves.includes(u.id); return '<button type="button" class="tf-u' + (on ? " on" : "") + '" data-tf-wave="' + esc(u.id) + '" aria-pressed="' + on + '"><i>' + (on ? RD_CHK : "") + "</i>" + esc(u.label) + (u.title ? " " + esc(u.title) : "") + "<small>" + esc(stOf(u)) + "</small></button>"; }).join("")
+            : '<p class="tf-hint">まだSTAGE・WAVEがありません。</p>') + "</div>"; })()
+        : '<p class="tf-hint">省を押すと、その省のSTAGE・WAVEが出ます。結びついたどれか1つが進行中なら、行軍表に出ます。</p>') + "</div>";
+  }
+  return '<div class="tf2" style="--c:' + colorOf(me) + '"><div class="top"><b>新しいタスク</b><span class="tag">' + esc(p.label) + "</span></div>" +
+    '<input id="tf-name" class="tf-nm" placeholder="何をする?(例:青チャート例題を3題)" value="' + esc(f.name) + '" autocomplete="off" enterkeyhint="next">' +
+    '<label class="tf-st"><span class="l">最初の一歩</span><input id="tf-step" placeholder="これだけはやる、という小さな行動" value="' + esc(f.step) + '" autocomplete="off" enterkeyhint="done"></label>' +
+    '<div class="tf-sec"><div class="h">いつ</div>' + seg("slot", f.slot, [["一日中", "一日中", "いつでも"], ["朝", "朝"], ["昼", "昼"], ["夜", "夜"]]) + "</div>" +
+    '<div class="tf-sec"><div class="h">どのくらい</div>' + seg("freq", f.freq, [["daily", "毎日"], ["week", "曜日"], ["every", "◯日ごと"], ["once", "1回だけ"]]) + freqX + "</div>" +
+    '<div class="tf-sec"><div class="h">結びつける</div><div class="tf-links">' + links + "</div>" + picker + "</div>" +
+    (st !== "進行中" ? '<div class="tf-wait">' + (st === "作成中" ? "この" + esc(p.kind) + "は作成中なので、「進行中」にした日から行軍表に出ます。" : "この" + esc(p.kind) + "は「" + esc(st) + "」なので、今は行軍表に出ません。") + "</div>" : "") +
+    '<div class="tf-foot"><button type="button" class="no" data-task-cancel>やめる</button><button type="button" class="go" data-task-add>行軍表に入れる</button></div>' +
+    '<p class="tf-hint c">何分かかるか・どこでやるかは、行軍表で「未設定」として聞かれます。</p></div>';
 }
 async function sha1Hex(sx){ const b = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(sx)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join(""); }
 
@@ -6444,16 +6511,37 @@ function bindPages(){
       await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); const pp = ensureParts(x).find(z => z.id === pid); if (!pp) return false;
         pp.taskIds = (pp.taskIds || []).includes(tid) ? pp.taskIds.filter(z => z !== tid) : (pp.taskIds || []).concat([tid]); });
       renderDetail(); return; }
-    if ((b = q("[data-task-new]"))) { pg.taskForm = b.dataset.taskNew || true; rerender(); return; }
-    if (q("[data-task-cancel]")) { pg.taskForm = false; rerender(); return; }
+    if ((b = q("[data-task-new]"))) { pg.taskForm = b.dataset.taskNew || true; pg.tf = tfNew(); rerender(); const el = document.getElementById("tf-name"); if (el) el.focus(); return; }
+    if (q("[data-task-cancel]")) { pg.taskForm = false; pg.tf = null; rerender(); return; }
+    // 作る画面の選ぶところ(書いた名前は残したまま描き直す)
+    if (pg.tf && (b = q("[data-tf-slot],[data-tf-freq],[data-tf-wd],[data-tf-n],[data-tf-pick],[data-tf-mtag],[data-tf-wave],[data-tf-rm]"))) {
+      const f = pg.tf, d = b.dataset, me = rootTag(p); tfGrab();
+      if (d.tfSlot) f.slot = d.tfSlot;
+      else if (d.tfFreq) { f.freq = d.tfFreq; if (f.freq === "week" && !f.days.length) f.days = ["月", "水", "金"]; }
+      else if (d.tfWd) f.days = f.days.includes(d.tfWd) ? f.days.filter(x => x !== d.tfWd) : f.days.concat([d.tfWd]);
+      else if (d.tfN) f.n = Math.max(2, Math.min(30, f.n + +d.tfN));
+      else if (b.hasAttribute("data-tf-pick")) { f.pick = !f.pick; if (f.pick && !f.focus) f.focus = null; }
+      else if (d.tfMtag) { const t = d.tfMtag;
+        if (t === me) f.focus = f.focus === me ? null : me;
+        else if (!f.mins.includes(t)) { f.mins.push(t); f.focus = t; }
+        else if (f.focus !== t) f.focus = t;
+        else { f.mins = f.mins.filter(x => x !== t); f.waves = f.waves.filter(id => { const u = pageById(id); return u && rootTag(u) !== t; }); f.focus = null; } }
+      else if (d.tfWave) { const u = pageById(d.tfWave); if (u) { f.waves = f.waves.includes(u.id) ? f.waves.filter(x => x !== u.id) : f.waves.concat([u.id]); const t = rootTag(u); if (t !== me && !f.mins.includes(t)) f.mins.push(t); } }
+      else if (d.tfRm) { const [k, v] = [d.tfRm.slice(0, 1), d.tfRm.slice(2)];
+        if (k === "w") { const u = pageById(v); f.waves = f.waves.filter(x => x !== v); if (u && rootTag(u) !== me && !f.waves.some(id => { const z = pageById(id); return z && rootTag(z) === rootTag(u); })) f.mins = f.mins.filter(x => x !== rootTag(u)); }
+        else { f.mins = f.mins.filter(x => x !== v); if (f.focus === v) f.focus = null; } }
+      rerender(); return;
+    }
     if (q("[data-task-add]")) {
-      const v = id => (document.getElementById(id).value || "").trim();
-      const name = v("tf-name"); if (!name) { msg("タスクの名前を入れてください。", true); return; }
+      tfGrab(); const f = pg.tf || tfNew();
+      const v = id => (id === "tf-name" ? f.name : id === "tf-step" ? f.step : id === "tf-slot" ? f.slot : id === "tf-interval" ? tfInterval(f) : "").trim();
+      const name = v("tf-name"); if (!name) { msg("タスクの名前を入れてください。", true); const el = document.getElementById("tf-name"); if (el) el.focus(); return; }
+      if (f.freq === "week" && !f.days.length) { msg("出す曜日を選んでください。", true); return; }
       if (state.tasks.some(t => t.def.name === name)) { msg("同じ名前のタスクがもうあります。", true); return; }
       const tag = rootTag(p), day = taskDay(), id = freshTaskId("t" + (await sha1Hex(name + "|" + day)).slice(0, 10));
-      const extra = Array.from(document.querySelectorAll("[data-tf-wave]:checked")).map(x => pageById(x.value)).filter(Boolean);
-      const mins = [tag].concat(Array.from(document.querySelectorAll("[data-tf-min]:checked")).map(x => x.value), extra.map(u => rootTag(u))).filter((x, i, a) => x && a.indexOf(x) === i);
-      const def = { id, name, aliases: [], ministries: mins, waves: [{ label: p.label, url: pageUrl(p.id) }].concat(extra.map(u => ({ label: u.label, url: pageUrl(u.id) }))), slot: v("tf-slot") || "一日中", stance: "攻", kind: "習慣型",
+      const extra = f.waves.map(id => pageById(id)).filter(Boolean);
+      const mins = [tag].concat(f.mins, extra.map(u => rootTag(u))).filter((x, i, a) => x && a.indexOf(x) === i);
+      const def = { id, name, aliases: [], ministries: mins, waves: [{ label: p.label, url: pageUrl(p.id) }].concat(extra.map(u => ({ label: u.label, url: pageUrl(u.id) }))), slot: v("tf-slot") || "一日中", stance: "攻", kind: f.freq === "once" ? "完了型" : "習慣型",
         interval: v("tf-interval"), weight: null, quota: null, requirement: v("tf-step") ? "最初の一歩:" + v("tf-step") : "", created: day, initial: { status: "新規" },
         generations: [{ gen: 1, from: day, target: null }], events: [] };
       const btn = q("[data-task-add]"); if (btn) { btn.disabled = true; btn.textContent = "保存しています…"; }
@@ -6462,10 +6550,9 @@ function bindPages(){
       await overlayWrite(ov => { if (ov.newTasks.some(x => x.id === def.id)) return false; ov.newTasks.push(def); });
       // すぐに表示する(書き込みは後ろで流れる)。保存が終わるまでは「保存しています」
       const partFor = typeof pg.taskForm === "string" ? pg.taskForm : null;
-      pg.taskForm = false; rerender(); msg("「" + name + "」を保存しています…");
+      pg.taskForm = false; pg.tf = null; rerender(); msg("「" + name + "」を保存しています…");
       if (!(await overlaySaved())) {
-        pg.taskForm = formWas; rerender();
-        const f = id2 => document.getElementById(id2); if (f("tf-name")) { f("tf-name").value = draft.name; f("tf-step").value = draft.step; f("tf-slot").value = draft.slot || "一日中"; f("tf-interval").value = draft.interval; }
+        pg.taskForm = formWas; pg.tf = f; rerender();
         msg("「" + name + "」を保存できませんでした。書いた内容はそのまま残しています。もう一度押してください。", true); return;
       }
       msg("「" + name + "」を行軍表に入れました。");
