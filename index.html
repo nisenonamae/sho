@@ -1445,6 +1445,17 @@ body.hy-full .hy-legacy{display:none}
 .nm-rew{background:linear-gradient(160deg,#FFF6E0,#FDE9C4);border:1px solid #F0D49A;border-radius:18px;padding:.95rem .8rem .7rem;text-align:center;margin:0 0 .5rem}
 .nm-rew .t{font-size:.8rem;color:#8A5A12;font-weight:700}.nm-rew .r{font-size:1.45rem;font-weight:800;margin:.35rem 0;color:#5A3B08;word-break:break-word}.nm-rew .tm{font-size:.82rem;color:#8A5A12}.nm-rew .tm b{font-variant-numeric:tabular-nums}
 .nm-rew .bt{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.7rem}.nm-rew .bt .sbtn{background:#5A3B08;padding:.45rem 1.1rem;font-size:.84rem}.nm-rew .bt .sbtn.gh{background:#fff;color:#8A5A12;border:1px solid #F0D49A}
+.nm-pr{background:#fff;border:1px solid #F0D49A;border-radius:12px;padding:.5rem .55rem .55rem;margin:.7rem 0 0;text-align:left}
+.nm-pr .h{display:flex;justify-content:space-between;gap:.4rem;font-size:.74rem;font-weight:800;color:#8A5A12}.nm-pr .h span{font-weight:600;color:#A07A3A;font-variant-numeric:tabular-nums}
+.nm-pr .row{display:flex;gap:.35rem;align-items:center;margin-top:.4rem}
+.nm-pr .st{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:8px;border:1px solid #E3D5B5;background:#FFF9EC;font:inherit;font-weight:800;font-size:1rem;color:#5A3B08;cursor:pointer}
+.nm-pr .v{display:flex;align-items:baseline;gap:.15rem}.nm-pr .v input{width:3.6rem;border:none;background:none;font:inherit;font-size:1.2rem;font-weight:800;text-align:center;color:var(--ink);padding:0;-moz-appearance:textfield}.nm-pr .v input::-webkit-inner-spin-button{display:none}.nm-pr .v small{font-size:.74rem;color:#8A5A12}
+.nm-pr .memo{flex:1;min-width:0;box-sizing:border-box;border:1px solid #E3D5B5;border-radius:8px;padding:.35rem .45rem;font:inherit;font-size:.8rem;background:#fff}
+.nm-pr .bar{height:6px;background:#F2E7CF;border-radius:3px;margin-top:.5rem;position:relative;overflow:hidden}.nm-pr .bar i,.nm-pr .bar u{position:absolute;top:0;bottom:0}.nm-pr .bar i{left:0;background:#C98A1E}.nm-pr .bar u{background:#5A3B08}
+.nm-pr.gr{border-color:var(--rule);background:#FAF7F1}.nm-pr.gr .h{color:#4A443C}.nm-pr.gr .h span{color:var(--sub)}.nm-pr.gr .st,.nm-pr.gr .memo{border-color:#DCD5C7;background:#fff;color:var(--ink)}.nm-pr.gr .v small{color:var(--sub)}.nm-pr.gr .bar{background:#EEE8DC}.nm-pr.gr .bar i{background:#B5A88F}.nm-pr.gr .bar u{background:#4A443C}
+.nm-est{font-size:.74rem;color:#6E665C;margin:.45rem 0 0;line-height:1.5}.nm-est b{color:var(--ink);font-variant-numeric:tabular-nums}.nm-rew .nm-est{color:#8A5A12}.nm-rew .nm-est b{color:#5A3B08}
+.nm-miss{text-align:center}.nm-miss .q{font-size:1rem;font-weight:800}.nm-miss .q small{display:block;font-size:.74rem;font-weight:400;color:var(--sub);margin-top:.1rem}
+.nm-miss .bt{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.65rem}.nm-miss .bt .sbtn{padding:.45rem 1rem;font-size:.84rem}
 .nm-stop{border:none;background:none;font:inherit;font-size:.74rem;color:#A08A62;margin-top:.45rem;cursor:pointer}
 /* r179 ALERT のページ */
 .al-r{margin-top:.35rem}
@@ -1808,7 +1819,7 @@ div.rd-tx{cursor:default}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-04 r186";
+const APP_VERSION = "2026-12-04 r187";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -5544,6 +5555,42 @@ function nmLeft(run){
 }
 function nmPick(rws, not){ const c = (rws || []).filter(r => r !== not); const pool = c.length ? c : (rws || []); return pool.length ? pool[Math.floor(Math.random() * pool.length)] : "ひと休み 5分"; }
 let nmTimer = null;
+/* 区切りで進んだ分(r187):ぜんぶで が決まっていれば数(枚 など)、なければ % で書く。進み具合に足す */
+const nmUnits = n => !!(n && n.total && n.per);
+const nmPctNow = p => { const pr = p.progress || []; return pr.length ? +pr[pr.length - 1].pct : 0; };
+const nmGainOf = (n, amt) => nmUnits(n) ? (+amt || 0) / n.total * 100 : (+amt || 0);
+const nmStep = n => nmUnits(n) ? Math.max(1, Math.round(n.per / 10)) : 1;
+const r1 = v => Math.round(v * 10) / 10;
+function nmDefAmt(p){ const n = p.norma || {}; if (nmUnits(n)) return n.per; const l = (p.normaLog || []).filter(x => x.ok && x.gain != null); return l.length ? r1(l[l.length - 1].gain) : 0; }
+// 予想の残り区切り:これまでの区切り(届かなかった回も入れる)で進んだ平均。まだなければノルマどおり
+function nmEst(p){
+  const n = p.norma || {}, pct = nmPctNow(p); if (pct >= 100) return null;
+  const g = (p.normaLog || []).filter(x => x.gain != null).slice(-10).map(x => +x.gain || 0);
+  const avg = g.length ? g.reduce((a, b) => a + b, 0) / g.length : nmUnits(n) ? n.per / n.total * 100 : 0;
+  if (!(avg > 0)) return null;
+  const k = Math.ceil((100 - pct) / avg - 1e-9), m = k * (n.min || 30);
+  return { k, avg, from: g.length, time: m >= 60 ? Math.floor(m / 60) + "時間" + (m % 60 ? m % 60 + "分" : "") : m + "分" };
+}
+function nmEstHtml(p, after){ const e = nmEst(p); if (!e) return "";
+  return '<p class="nm-est">' + (after ? "これで" : "") + "残り およそ <b>" + e.k + "区切り</b>(区切りの時間だけで " + e.time + ")<br><small>" +
+    (e.from ? "これまでの区切りの平均 +" + r1(e.avg) + "%(直近 " + e.from + " 回)" : "ノルマどおり 1区切り +" + r1(e.avg) + "%") + "</small></p>"; }
+function nmPrHtml(p, base, amt, memo, gray){
+  const n = p.norma || {}, u = nmUnits(n), g = nmGainOf(n, amt), to = Math.min(100, base + g);
+  return '<div class="nm-pr' + (gray ? " gr" : "") + '" data-nm-base="' + base + '"><div class="h">この区切りで進んだ分<span id="nm-pv">' + r1(base) + "% → " + r1(to) + "%</span></div>" +
+    '<div class="row"><button type="button" class="st" data-nm-step="-1" aria-label="へらす">−</button><span class="v"><input id="nm-amt" type="number" inputmode="decimal" min="0" step="any" value="' + amt + '"><small>' + esc(u ? n.unit || "" : "%") + "</small></span>" +
+    '<button type="button" class="st" data-nm-step="1" aria-label="ふやす">＋</button><input class="memo" id="nm-memo" placeholder="メモ(例:第3章まで)" value="' + esc(memo || "") + '"></div>' +
+    '<div class="bar"><i style="width:' + Math.min(100, base) + '%"></i><u id="nm-pvb" style="left:' + Math.min(100, base) + "%;width:" + Math.max(0, to - base) + '%"></u></div></div>';
+}
+function nmPv(){ const box = document.querySelector(".nm-pr"), p = pageById(pg.open); if (!box || !p) return; const base = +box.dataset.nmBase || 0, g = nmGainOf(p.norma || {}, (document.getElementById("nm-amt") || {}).value), to = Math.min(100, base + g);
+  const pv = document.getElementById("nm-pv"), b = document.getElementById("nm-pvb"); if (pv) pv.textContent = r1(base) + "% → " + r1(to) + "%"; if (b) b.style.width = Math.max(0, to - base) + "%"; }
+document.addEventListener("input", e => { if (e.target && e.target.id === "nm-amt") nmPv(); });
+// ご褒美の画面で直した「進んだ分・メモ」を、その区切りの記録に入れ直す
+function nmFix(x){ const run = x.normaRun; if (!run || run.state !== "reward" || run.logAt == null) return; const a = document.getElementById("nm-amt"); if (!a) return;
+  const n = x.norma || {}, amt = Math.max(0, +a.value || 0), memo = ((document.getElementById("nm-memo") || {}).value || "").trim(), g = nmGainOf(n, amt);
+  if (Math.abs(g - (run.gain || 0)) < 1e-9 && !memo) return;
+  const L = (x.normaLog || []).find(z => z.at === run.logAt); if (L) { L.gain = g; L.amt = amt; if (memo) L.note = memo; }
+  const today = taskDay(), np = Math.min(100, r1((run.pct0 || 0) + g)), old = (x.progress || []).find(z => z.date === today);
+  x.progress = (x.progress || []).filter(z => z.date !== today).concat([{ date: today, pct: np, note: memo || (old && old.note) || "" }]); }
 function nmHtml(p){
   const n = p.norma, run = p.normaRun, today = taskDay(), log = (p.normaLog || []).filter(x => x.date === today), okN = log.filter(x => x.ok).length;
   const blocks = (log.length || run) ? '<div class="nm-blocks">' + log.map(x => '<i class="' + (x.ok ? "on" : "miss") + '">' + (x.ok ? RD_CHK : "") + "</i>").join("") + (run && run.state !== "reward" ? '<i class="now"></i>' : "") +
@@ -5563,18 +5610,22 @@ function nmHtml(p){
   const left = nmLeft(run);
   if (run && run.state === "reward") return '<div class="nm-rew"><div class="t">ノルマ達成! 今日 ' + okN + '回目</div><div class="r">' + esc(run.reward) + "</div>" +
     '<div class="tm" id="nm-lbl">' + (left > 0 ? 'ご褒美の時間 あと <b id="nm-left">' + nmFmt(left) + "</b>" : 'ご褒美の時間はおわり <b id="nm-left"></b>') + "</div>" +
+    (run.logAt != null ? nmPrHtml(p, run.pct0 || 0, run.amt != null ? run.amt : 0, "") : "") + nmEstHtml(p) +
     '<div class="bt"><button type="button" class="sbtn" data-nm-next>次の区切りへ</button>' + (run.rerolls > 0 && (n.rewards || []).length > 1 ? '<button type="button" class="sbtn gh" data-nm-reroll>くじを引き直す(残り' + run.rerolls + "回)</button>" : "") + "</div>" +
     '<button type="button" class="nm-stop" data-nm-stop>今日はここまで</button></div>';
+  if (run && pg.nmMiss === p.id) return '<div class="nm-card nm-miss"><div class="q">' + q + "<small>届かなかった。この区切りでどこまで進んだ?</small></div>" + nmPrHtml(p, nmPctNow(p), 0, "", true) +
+    '<div class="bt"><button type="button" class="sbtn" data-nm-miss-save>記録して次の区切りへ</button><button type="button" class="sbtn gh" data-nm-miss-zero>0のまま</button></div>' +
+    '<button type="button" class="nm-stop" data-nm-miss-x>‹ 戻る(まだ続ける)</button></div>';
   if (run) { const tot = run.min * 60, frac = Math.max(0, Math.min(1, left / tot)), C = 276.5;
     return '<div class="nm-card nm-run"><div class="nm-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#EDE8DE" stroke-width="8"/><circle id="nm-arc" cx="50" cy="50" r="44" fill="none" stroke="var(--c)" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - frac)).toFixed(1) + '"/></svg>' +
       '<div class="c"><b id="nm-left">' + nmFmt(Math.max(0, left)) + '</b><small id="nm-lbl">' + (run.state === "paused" ? "止めています" : left > 0 ? "この区切りの残り" : "時間になりました") + "</small></div></div>" +
       '<div class="q">' + q + "<small>だらだらでいい。届いたら押す</small></div>" +
       '<button type="button" class="nm-ok" data-nm-ok>ノルマ達成!</button>' +
-      '<div class="sub"><button type="button" data-nm-pause>' + (run.state === "paused" ? "▶ 続ける" : "⏸ 止める") + '</button><button type="button" data-nm-skip>届かなかった・次の区切りへ</button><button type="button" data-nm-stop>今日はここまで</button></div>' + blocks + "</div>"; }
+      '<div class="sub"><button type="button" data-nm-pause>' + (run.state === "paused" ? "▶ 続ける" : "⏸ 止める") + '</button><button type="button" data-nm-skip>届かなかった・次の区切りへ</button><button type="button" data-nm-stop>今日はここまで</button></div>' + blocks + nmEstHtml(p) + "</div>"; }
   const prog = p.progress || [], pct = prog.length ? +prog[prog.length - 1].pct : 0;
   return '<div class="nm-card"><div class="hd"><b>ノルマ</b><small>' + n.min + "分ごとに " + q + '</small><button type="button" class="ed" data-nm-edit aria-label="ノルマを直す">' + pgIc("pen") + "</button></div>" +
     ((n.rewards || []).length ? '<div class="nm-rws">' + n.rewards.map(r => "<i>" + esc(r) + "</i>").join("") + "</div>" : '<p class="nm-note">ご褒美がまだありません。鉛筆から足せます。</p>') +
-    (n.total ? '<p class="nm-note">ぜんぶで ' + esc(String(n.total)) + esc(n.unit || "") + "のうち、およそ " + Math.round(n.total * pct / 100) + esc(n.unit || "") + "(1回達成で +" + (Math.round(n.per / n.total * 1000) / 10) + "%)</p>" : "") +
+    (n.total ? '<p class="nm-note">ぜんぶで ' + esc(String(n.total)) + esc(n.unit || "") + "のうち、およそ " + Math.round(n.total * pct / 100) + esc(n.unit || "") + "(1回達成で +" + (Math.round(n.per / n.total * 1000) / 10) + "%)</p>" : "") + nmEstHtml(p) +
     '<button type="button" class="nm-go" data-nm-start>▶ 区切りを始める' + (p.status === "計画中" ? "(侵攻中になります)" : "") + "</button>" + blocks + "</div>";
 }
 // 時計:1秒ごとに数字と輪だけを書き換える(画面は作り直さない)
@@ -6442,27 +6493,34 @@ function bindPages(){
         if (!v("nm-what") && !per) { msg("1区切りで何をどれだけやるかを入れてください。", true); return; }
         await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; x.norma = { min: mn, what: v("nm-what"), per: per || null, unit: v("nm-unit"), total: total || null, rewards }; if (x.normaRun && x.normaRun.min !== mn && x.normaRun.state === "run") x.normaRun.min = mn; });
         pg.nmEd = false; rerender(); return; }
+      if ((b = q("[data-nm-step]"))) { const a = document.getElementById("nm-amt"); if (!a) return; const st = nmStep(p.norma); a.value = Math.max(0, r1((+a.value || 0) + (+b.dataset.nmStep) * st)); nmPv(); return; }
+      if (q("[data-nm-miss-x]")) { pg.nmMiss = null; rerender(); return; }
+      if (q("[data-nm-miss-save]") || q("[data-nm-miss-zero]")) { const n = p.norma || {}, zero = !!q("[data-nm-miss-zero]"), amt = zero ? 0 : Math.max(0, +((document.getElementById("nm-amt") || {}).value) || 0);
+        const memo = zero ? "" : ((document.getElementById("nm-memo") || {}).value || "").trim(), g = nmGainOf(n, amt), today = taskDay(), pct0 = nmPctNow(p);
+        await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false;
+          x.normaLog = (x.normaLog || []).concat([Object.assign({ date: today, ok: false, at: Date.now(), gain: g, amt }, memo ? { note: memo } : {})]);
+          if (g > 0) { const old = (x.progress || []).find(z => z.date === today); x.progress = (x.progress || []).filter(z => z.date !== today).concat([{ date: today, pct: Math.min(100, r1(pct0 + g)), note: memo || (old && old.note) || "区切り(届かず)" }]); }
+          x.normaRun = { state: "run", start: Date.now(), min: n.min || 30 }; });
+        pg.nmMiss = null; rerender(); return; }
       if (q("[data-nm-start]") || q("[data-nm-next]")) { const n = p.norma; if (!n) return;
-        await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; if (x.status === "計画中") setStatus(x, "侵攻中"); x.normaRun = { state: "run", start: Date.now(), min: n.min }; });
+        await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; nmFix(x); if (x.status === "計画中") setStatus(x, "侵攻中"); x.normaRun = { state: "run", start: Date.now(), min: n.min }; });
         computeTasks(); rerender(); return; }
       if (q("[data-nm-ok]")) { const n = p.norma || {}, today = taskDay();
-        const prog = p.progress || [], pct0 = prog.length ? +prog[prog.length - 1].pct : 0, add = n.total && n.per ? n.per / n.total * 100 : 0;
+        const pct0 = nmPctNow(p), amt = nmDefAmt(p), add = nmGainOf(n, amt);   // まずノルマどおり(数がなければ前回と同じ %)で記録し、ご褒美の画面で直せる
         const k = (p.normaLog || []).filter(x => x.date === today && x.ok).length + 1, rw = nmPick(n.rewards), now = Date.now();
         await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false;
-          x.normaLog = (x.normaLog || []).concat([{ date: today, ok: true, at: now }]);
-          if (add) { const np = Math.min(100, Math.round((pct0 + add) * 10) / 10); x.progress = (x.progress || []).filter(z => z.date !== today).concat([{ date: today, pct: np, note: "ノルマ " + k + "回目" }]); }
-          x.normaRun = { state: "reward", reward: rw, rewardAt: now, rewardUntil: now + nmRwMin(rw) * 60000, rerolls: 1, min: n.min }; });
+          x.normaLog = (x.normaLog || []).concat([{ date: today, ok: true, at: now, gain: add, amt }]);
+          if (add) { const np = Math.min(100, r1(pct0 + add)); x.progress = (x.progress || []).filter(z => z.date !== today).concat([{ date: today, pct: np, note: "ノルマ " + k + "回目" }]); }
+          x.normaRun = { state: "reward", reward: rw, rewardAt: now, rewardUntil: now + nmRwMin(rw) * 60000, rerolls: 1, min: n.min, logAt: now, pct0, gain: add, amt }; });
         rerender(); return; }
       if (q("[data-nm-reroll]")) { const run = p.normaRun; if (!run || !(run.rerolls > 0)) return; const rw = nmPick((p.norma || {}).rewards, run.reward);
-        await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x || !x.normaRun) return false; x.normaRun = Object.assign({}, x.normaRun, { reward: rw, rewardUntil: (x.normaRun.rewardAt || Date.now()) + nmRwMin(rw) * 60000, rerolls: x.normaRun.rerolls - 1 }); });
+        await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x || !x.normaRun) return false; nmFix(x); const L = (x.normaLog || []).find(z => z.at === x.normaRun.logAt); x.normaRun = Object.assign({}, x.normaRun, L ? { gain: L.gain, amt: L.amt } : {}, { reward: rw, rewardUntil: (x.normaRun.rewardAt || Date.now()) + nmRwMin(rw) * 60000, rerolls: x.normaRun.rerolls - 1 }); });
         rerender(); return; }
-      if (q("[data-nm-skip]")) { const n = p.norma || {};
-        await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; x.normaLog = (x.normaLog || []).concat([{ date: taskDay(), ok: false, at: Date.now() }]); x.normaRun = { state: "run", start: Date.now(), min: n.min || 30 }; });
-        rerender(); return; }
+      if (q("[data-nm-skip]")) { pg.nmMiss = p.id; rerender(); const a = document.getElementById("nm-amt"); if (a) { a.focus(); a.select(); } return; }
       if (q("[data-nm-pause]")) { const run = p.normaRun; if (!run) return;
         const nr = run.state === "paused" ? { state: "run", start: Date.now() - (run.min * 60 - run.left) * 1000, min: run.min } : { state: "paused", left: Math.max(0, nmLeft(run)), min: run.min };
         await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; x.normaRun = nr; }); rerender(); return; }
-      if (q("[data-nm-stop]")) { await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; delete x.normaRun; }); rerender(); return; }
+      if (q("[data-nm-stop]")) { await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); if (!x) return false; nmFix(x); delete x.normaRun; }); pg.nmMiss = null; rerender(); return; }
       if ((b = q("[data-raid-status]"))) { const v = b.dataset.raidStatus; await savePages(doc => setStatus(doc.pages.find(y => y.id === p.id), v)); computeTasks(); rerender(); return; }
       if (q("[data-raid-prog]")) { const v = Math.max(0, Math.min(100, Math.round(+document.getElementById("rp-pct").value || 0))), nt = (document.getElementById("rp-note").value || "").trim();
         await savePages(doc => { const x = doc.pages.find(y => y.id === p.id); x.progress = (x.progress || []).filter(z => z.date !== taskDay()).concat([{ date: taskDay(), pct: v, note: nt }]); });
