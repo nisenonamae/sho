@@ -1608,6 +1608,9 @@ div.rd-tx{cursor:default}
 /* 国の計算の帯(国力 = 省ごとの 土地 × 重要度 × 支配 の合計) */
 .nat{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:.5rem .65rem .55rem;margin:0 0 .7rem}
 .nat-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1rem .4rem;font-variant-numeric:tabular-nums}
+.nat-re{margin-left:auto;align-self:center;font:inherit;font-size:.74rem;font-weight:700;color:var(--ink);background:#F3EFE6;border:1px solid var(--rule);border-radius:999px;padding:.28rem .7rem;cursor:pointer;white-space:nowrap}
+.nat-re[disabled]{color:var(--sub);cursor:default}.nat-re.err{color:var(--shu);border-color:var(--shu)}
+.nat-re-m{font-size:.72rem;color:var(--sub);margin:.25rem 0 0}.nat-re-m.err{color:var(--shu)}
 .nat-h .pw{font-size:1.45rem;font-weight:700}.nat-h .eqs{font-size:.76rem;color:var(--sub)}.nat-h .eqs b{color:var(--ink)}
 .nat-row{display:grid;grid-template-columns:2.4rem 1fr;align-items:center;gap:.4rem;margin-top:.3rem}
 .nat-row>span{font-size:.72rem;color:var(--sub)}
@@ -1805,7 +1808,7 @@ div.rd-tx{cursor:default}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-04 r185";
+const APP_VERSION = "2026-12-04 r186";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -2163,12 +2166,62 @@ function natBarsHtml(N, me){
   const dom = '<div class="nbar' + dim + '">' + (sc > 0 ? D.map(x => '<i class="' + (x.tag === me ? "me" : "") + '" style="width:' + (x.land * x.dominance / sc * 100).toFixed(2) + "%;background-color:" + colorOf(x.tag) + '"></i>').join("") : "") + "</div>";
   return { land, dom, lt };
 }
+/* 今すぐ計算:毎朝の計算(App daily)を「今日の国力を計算し直す」で動かし、終わったら読み直す。1〜2分 */
+const natRe = { run: false, msg: "", err: false, t0: 0 };
+function natReBtn(){
+  const sec = natRe.run ? Math.max(0, Math.round((Date.now() - natRe.t0) / 1000)) : 0;
+  return '<button type="button" class="nat-re' + (natRe.err ? " err" : "") + '" data-nat-recalc' + (natRe.run ? " disabled" : "") + ">" + (natRe.run ? "計算中… " + sec + "秒" : "今すぐ計算") + "</button>";
+}
+function natReMsg(){ return natRe.msg ? '<p class="nat-re-m' + (natRe.err ? " err" : "") + '">' + esc(natRe.msg) + "</p>" : ""; }
+function natReRefresh(){ document.querySelectorAll("[data-nat-recalc]").forEach(b => { b.outerHTML = natReBtn(); }); document.querySelectorAll(".nat-re-m").forEach(x => x.remove());
+  if (natRe.msg) document.querySelectorAll(".nat-h").forEach(h => h.insertAdjacentHTML("afterend", natReMsg())); }
+async function natRecalc(){
+  if (natRe.run || !state.conn || !state.conn.token) return;
+  Object.assign(natRe, { run: true, err: false, msg: "毎朝の計算を今動かしています。終わると、ここの数字が新しくなります(1〜2分。閉じても計算は進みます)", t0: Date.now() });
+  natReRefresh();
+  const tick = setInterval(() => { if (natRe.run) document.querySelectorAll("[data-nat-recalc]").forEach(b => { b.outerHTML = natReBtn(); }); }, 1000);
+  const fail = m => { Object.assign(natRe, { run: false, err: true, msg: m }); clearInterval(tick); natReRefresh(); };
+  try {
+    const wf = repoUrl() + "/actions/workflows/app-daily.yml";
+    const since = new Date(Date.now() - 60000).toISOString();
+    const r = await fetchRetry(wf + "/dispatches", { method: "POST", headers: headers({ "Content-Type": "application/json" }), body: JSON.stringify({ ref: state.conn.branch || "main", inputs: { recalc: true } }) });
+    if (r.status === 403 || r.status === 404) return fail("今のトークンでは計算を動かせませんでした(" + r.status + ")。トークンに Actions の書き込み(classic なら repo)の権限が要ります。");
+    if (!r.ok) return fail("計算を動かせませんでした(" + r.status + ")。少しして、もう一度押してください。");
+    let id = null;
+    for (let i = 0; i < 90; i++) {
+      await new Promise(res => setTimeout(res, i < 3 ? 4000 : 8000));
+      if (!id) {
+        const q = await fetchRetry(wf + "/runs?event=workflow_dispatch&per_page=5", { headers: headers(), cache: "no-store" });
+        const runs = q.ok ? ((await q.json()).workflow_runs || []) : [];
+        const mine = runs.find(x => x.created_at >= since.slice(0, 19)); if (mine) id = mine.id;
+        if (!id) continue;
+      }
+      const q = await fetchRetry(repoUrl() + "/actions/runs/" + id, { headers: headers(), cache: "no-store" });
+      if (!q.ok) continue;
+      const run = await q.json();
+      if (run.status !== "completed") continue;
+      if (run.conclusion !== "success") return fail("計算が途中で止まりました(" + (run.conclusion || "?") + ")。GitHub の Actions の「App daily」で中身が見られます。");
+      await new Promise(res => setTimeout(res, 2000));
+      const st = await readJson(P.stats);
+      if (st.data) state.stats = st.data;
+      cacheSave();
+      clearInterval(tick);
+      const N = natOf();
+      Object.assign(natRe, { run: false, err: false, msg: "計算しました" + (N ? "(国力 " + (Number(N.power) || 0).toFixed(1) + ")" : "") + "。" });
+      const y = window.scrollY; render(); window.scrollTo(0, y); natReRefresh();
+      setTimeout(() => { if (!natRe.run && !natRe.err) { natRe.msg = ""; natReRefresh(); } }, 8000);
+      return;
+    }
+    fail("計算が長引いています。終わると、次に開いたときに新しくなります。");
+  } catch (e) { fail("計算を動かせませんでした:" + (e.message || e)); }
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-nat-recalc]"); if (b) { e.preventDefault(); natRecalc(); } });
 function natTopHtml(){
   const N = natOf(); if (!N) return "";
   const b = natBarsHtml(N), f = v => (Number(v) || 0).toFixed(1);
-  return '<div class="nat"><div class="nat-h"><span class="pw">' + f(N.power) + '</span><span class="eqs">= 領土 <b>' + f(N.territory) + "</b> × 支配 <b>" + (Math.round((Number(N.dominance) || 0) * 100) / 100) + "</b>個分</span></div>" +
+  return '<div class="nat"><div class="nat-h"><span class="pw">' + f(N.power) + '</span><span class="eqs">= 領土 <b>' + f(N.territory) + "</b> × 支配 <b>" + (Math.round((Number(N.dominance) || 0) * 100) / 100) + "</b>個分</span>" + natReBtn() + "</div>" + natReMsg() +
     '<div class="nat-row"><span>領土</span>' + b.land + "</div>" + '<div class="nat-row"><span>支配</span>' + b.dom + "</div>" +
-    (b.lt > 0 ? "" : '<p class="nat-e">まだ土地がありません。STAGEのクリア条件を進めると、領土の帯に省の色で積もります(クリア中は斜線)。</p>') + "</div>";
+    (b.lt > 0 ? "" : '<p class="nat-e">まだ土地がありません。STAGE をやるたびに、領土の帯に省の色で積もります。WAVE は立ち上げの3回で土地になり、支配にも入ります。</p>') + "</div>";
 }
 // 省のタイルの細い線:国の領土のうち、この省の分(クリア中は斜線)
 /* この省の領土・支配・国力への入り方。数の横に「なぜその数か」と「どうすれば戻るか」を一文で出す */
