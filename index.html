@@ -1592,6 +1592,8 @@ div.rd-tx{cursor:default}
 .ld-row .r{font-size:.72rem;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}.ld-row .r b{color:var(--ink)}.ld-row .r.ng{color:var(--shu)}
 .ld-dots{display:inline-flex;gap:3px;vertical-align:middle;margin:0 .2rem}.ld-dots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--mc)}.ld-dots i.f{background:var(--mc)}
 .dm-ax{position:relative;height:26px;margin:1rem 0 .05rem}
+.dm-pl{display:block;width:100%;max-width:420px;height:auto;margin:.5rem 0 .1rem}
+.dm-qb{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .45rem;font-size:.78rem;color:var(--sub);margin:.2rem 0 .1rem}.dm-qb b{color:var(--ink);font-size:.95rem}
 .dm-ax .ln{position:absolute;left:0;right:0;top:12px;height:2px;background:#ECE7DE}
 .dm-ax .dt{position:absolute;top:7px;width:11px;height:11px;border-radius:50%;background:#3D7A55;border:2px solid #fff;transform:translateX(-5px)}
 .dm-ax .av{position:absolute;top:0;width:2px;height:26px;background:var(--ink)}.dm-ax .avl{position:absolute;top:-14px;font-size:.64rem;font-weight:700;transform:translateX(-50%);white-space:nowrap}
@@ -1601,7 +1603,7 @@ div.rd-tx{cursor:default}
 .ld-fold>summary{list-style:none;cursor:pointer}.ld-fold>summary::-webkit-details-marker{display:none}
 .pw-eq{font-size:.76rem;color:var(--sub);text-align:center;margin:.35rem 0 0}.pw-eq b{color:var(--ink)}
 
-/* 国の計算の帯(国力 = 国の領土 × 国の支配 ÷ 100) */
+/* 国の計算の帯(国力 = 省ごとの 土地 × 重要度 × 支配 の合計) */
 .nat{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:.5rem .65rem .55rem;margin:0 0 .7rem}
 .nat-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1rem .4rem;font-variant-numeric:tabular-nums}
 .nat-h .pw{font-size:1.45rem;font-weight:700}.nat-h .eqs{font-size:.76rem;color:var(--sub)}.nat-h .eqs b{color:var(--ink)}
@@ -1801,7 +1803,7 @@ div.rd-tx{cursor:default}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-04 r183";
+const APP_VERSION = "2026-12-04 r184";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -2030,7 +2032,7 @@ function renderNotice(msg){ document.getElementById("notices").innerHTML = msg ?
 // 支配・国力は小数3桁で出す(計算も小数3桁で記録する)
 const fmtDom = v => (Number(v) || 0).toFixed(3);
 const fmtPow = v => (Number(v) || 0).toFixed(3);
-/* 国の計算(毎朝の計算が stats.json の national に書く)。国力 = 国の領土(省ごとの 土地 × 重要度 の合計)× 国の支配 ÷ 100 */
+/* 国の計算(毎朝の計算が stats.json の national に書く)。国力 = 省ごとの(土地 × 重要度 × 支配)の合計。支配は「WAVE 何個分」(2026-12-05から) */
 const natOf = () => (state.stats && state.stats.national && state.stats.national.ministries) ? state.stats.national : null;
 // 定着度(毎朝の計算の値):タスクの id → 0〜(100 = 想定どおり)。直近の回数は行軍表の「定着」の日数
 const SETTLE_N = (window.TaskEngine && window.TaskEngine.RULES && window.TaskEngine.RULES.TO_SETTLED) || 14;
@@ -2066,12 +2068,18 @@ function shikumiHtml(){
     '<g font-size="10.5"><line x1="20" x2="34" y1="114" y2="114" stroke="' + OK + '" stroke-width="1.5" stroke-dasharray="4 3"/><text x="38" y="118" fill="' + OK + '">100 = 想定どおり</text>' +
     '<line x1="140" x2="154" y1="114" y2="114" stroke="var(--ink)"/><text x="158" y="118" fill="var(--ink)">平均 ' + Math.round(avg * 100) + '</text><rect x="214" y="112" width="12" height="4" rx="2" fill="var(--shu)"/><text x="230" y="118" fill="var(--sub)">休んだ回 = 0</text></g>' +
     '<text x="20" y="12" font-size="10.5" fill="var(--sub)">直近' + N + '回の出来(' + N + ' = 行軍表の「定着」の日数)</text></svg>';
+  // 支配 = 質 × 広がり:柱(幅 = 重み、高さ = 定着度)
+  const pilOne = (x0, cols, lab, val) => { let x = x0, g = ""; cols.forEach(([w, v]) => { const ww = w * 22, h = v * 0.5;
+      g += '<rect x="' + x + '" y="22" width="' + (ww - 2) + '" height="50" rx="3" fill="none" stroke="#D8CFC0" stroke-dasharray="3 3"/>' + (h > 0 ? '<rect x="' + x + '" y="' + (72 - h) + '" width="' + (ww - 2) + '" height="' + h + '" rx="3" fill="' + W + '"/>' : '<text x="' + (x + ww / 2 - 1) + '" y="51" text-anchor="middle" font-size="10" fill="var(--shu)">×</text>'); x += ww; });
+    return g + '<text x="' + x0 + '" y="12" font-size="10" fill="var(--sub)">' + lab + '</text><text x="' + x0 + '" y="88" font-size="10.5" font-weight="700" fill="' + W + '">' + val + "</text>"; };
+  const pil = '<svg viewBox="0 0 320 96" class="sk-svg">' + pilOne(4, [[1, 100]], "1つ", "1個分") + pilOne(44, [[1, 100], [1, 100], [1, 100]], "3つ", "3個分") + pilOne(126, [[3, 100]], "重み3を1つ", "3個分") + pilOne(208, [[1, 100], [1, 100], [1, 0], [1, 60]], "崩れ・休みあり", "2.6個分") +
+    '<line x1="0" x2="300" y1="22" y2="22" stroke="' + OK + '" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/></svg>';
   // 国力 = 領土 × 支配
   const pow = '<svg viewBox="0 0 320 130" class="sk-svg"><rect x="40" y="18" width="200" height="80" rx="6" fill="color-mix(in srgb,var(--shu) 12%,#fff)" stroke="var(--shu)" stroke-width="1.5"/>' +
     '<text x="140" y="64" text-anchor="middle" font-size="15" font-weight="800" fill="var(--shu)">国力</text>' +
     '<path d="M40 106 h200" stroke="' + S + '" stroke-width="3"/><text x="140" y="124" text-anchor="middle" font-size="10.5" fill="' + S + '">国の領土(省の土地 × 重要度 の合計)</text>' +
     '<path d="M30 18 v80" stroke="' + W + '" stroke-width="3"/><text x="24" y="60" text-anchor="middle" font-size="10.5" fill="' + W + '" transform="rotate(-90 24 60)">国の支配</text>' +
-    '<text x="252" y="50" font-size="11" fill="var(--sub)">広さ × 深さ</text><text x="252" y="66" font-size="11" fill="var(--sub)">÷ 100</text></svg>';
+    '<text x="252" y="50" font-size="11" fill="var(--sub)">広さ × 深さ</text><text x="252" y="66" font-size="11" fill="var(--sub)">を省ごとに</text><text x="252" y="82" font-size="11" fill="var(--sub)">足す</text></svg>';
   // 進化
   const evoP = (x0, lab, line, val) => '<text x="' + x0 + '" y="12" font-size="10.5" fill="var(--sub)">' + lab + '</text>' +
     '<rect x="' + (x0 + 10) + '" y="' + (106 - val * 0.6) + '" width="40" height="' + (val * 0.6) + '" rx="5" fill="' + W + '" opacity=".85"/>' +
@@ -2102,21 +2110,22 @@ function shikumiHtml(){
   const card = (n, t, body, note) => '<section class="sk-card"><div class="sk-h"><i>' + n + "</i><b>" + t + "</b></div>" + body + (note ? '<p class="sk-n">' + note + "</p>" : "") + "</section>";
   const part = t => '<div class="sk-part">' + t + "</div>";
   return '<div class="sk-top"><button type="button" class="back" data-shikumi-close>‹ 戻る</button><b>国力のしくみ</b></div>' +
-    card("1", "国力 = 広さ × 深さ", pow, "毎朝5時すぎに、前の日までの記録から計算する。") +
+    card("1", "国力 = 広さ × 深さ", pow, "省ごとに、土地 × 重要度(広さ)と支配(深さ)を掛けて、全部の省を足す。WAVE は自分の省の土地だけを治める。毎朝5時すぎに、前の日までの記録から計算する。") +
     card("2", "国の領土 = 省の土地 × 重要度", imp, "重要度は省ごとに、時勢(気持ちの記録)と依存(省どうしのつながり)から毎朝決まる。") +
     part("1回の働き") +
     card("3", "1回の出来", deki, "STAGE も WAVE も、同じ物差し。想定(50点)は、タスクを作るときに自分で決めたもの。") +
-    card("4", "重み", wt, "大きい仕事ほど、1回で取れる土地が大きい。重みは領土にだけ効き、進化しても変わらない。") +
+    card("4", "重み", wt, "大きい仕事ほど、1回で取れる土地が大きく、WAVE なら支配(柱の幅)も大きい。想定を入れていないタスクは1。想定を入れたタスクは、最初に想定を入れたときのタスクたちの真ん中を1として数え、その単位はあとで変えない(タスクを足しても、ほかの重みは動かない)。進化しても変わらない。") +
     part("広さ(領土)") +
     card("5", "領土を広げる", land, "STAGE の土地は、やった日の重みで帳簿に残る。まだやっていない STAGE は「見込み」で出る。") +
     card("6", "領土を守る", keep, "") +
     card("7", "守り方のちがい", rows([["⛨", S, "ふつうの STAGE", "維持の効きの分だけ守れる"], ["🔒", "var(--ink)", "作って残る STAGE", "守らなくても全部数える(作った物が残るもの)"], ["↻", W, "クリアした WAVE の土地", "引き継いだ土地になり、今の維持の効きで守る"], ["■", W, "WAVE 自身の土地", "立ち上げの3回分。その WAVE が要再設定に落ちるまで持つ"]]), "") +
     part("深さ(支配)") +
-    card("8", "支配 = 定着度の平均", dom, "省の支配は、その省の治めている WAVE(進行中・定着・熟達など)の定着度を、重みで平均したもの。要再設定に落ちた WAVE も、0として入る。上限はない。国の支配は、省の支配を、その省の土地(× 重要度)の大きさで平均したもの。治めている WAVE が無い省の土地は、支配0として数える。") +
-    card("9", "タスクの段階", ladder, "立て直すと新規に戻る。殿堂入りは、極めて毎日の記録をやめたもの(最後の定着度のまま数える)。") +
-    card("10", "進化(想定を上げる)", evo, "倍率 = 今の想定でやった回の出来の平均。量・質の付け方は今までどおり(新しい想定 = 50)で、その記録に倍率をかけて、最初の想定の物差しで数える。進化した瞬間の国力は変わらず、新しい想定を超え続けると上がる。") +
+    card("8", "質 = 定着度の平均", dom, "定着度は、WAVE ごとに、直近の回の出来の平均。省の「質」は、その省の WAVE の定着度を重みで平均したもの。要再設定に落ちた WAVE も0として入る。上限はない。") +
+    card("9", "支配 = 質 × 広がり(WAVE 何個分)", pil, "WAVE 1つを柱で表す(幅 = 重み、高さ = 定着度)。塗れた面積の合計が支配。重み1の WAVE を想定どおりに回している = 1個分。WAVE を足して回すほど、重みの分だけ支配が増える。分けても、まとめても、仕事の量が同じなら同じ。国力は、省ごとの(土地 × 重要度 × 支配)の合計。") +
+    card("10", "タスクの段階", ladder, "立て直すと新規に戻る。殿堂入りは、極めて毎日の記録をやめたもの(最後の定着度のまま数える)。") +
+    card("11", "進化(想定を上げる)", evo, "倍率 = 今の想定でやった回の出来の平均。量・質の付け方は今までどおり(新しい想定 = 50)で、その記録に倍率をかけて、最初の想定の物差しで数える。進化した瞬間の国力は変わらず、新しい想定を超え続けると上がる。") +
     part("減るとき") +
-    card("11", "失うとき", rows([["✕", "var(--shu)", "WAVE が要再設定", "その WAVE の土地は0。維持の効きも下がる"], ["↓", W, "維持の効きが下がる", "守れない STAGE の土地が灰色のしまに"], ["‖", "var(--sub)", "待機中(ページが進行中でない)", "土地も維持の効きもなし"], ["◇", OK, "休止中・達成済み", "自分の土地は残す。休止で「いつか戻る」を選ぶと、再開するまで定着度0で残る"], ["□", "var(--sub)", "アーカイブ", "WAVE の土地は0。STAGE で取った分は帳簿に残る。WAVE は「代わりを立てる」を選ぶと、代わりが進行中になるまで定着度0で残る"], ["↻", OK, "立て直す", "新規からやり直し。また守れるようになる"]]), "防衛省(ALERT・RAID)は国力に入らない。");
+    card("12", "失うとき", rows([["✕", "var(--shu)", "WAVE が要再設定", "その WAVE の土地は0。維持の効きも下がる"], ["↓", W, "維持の効きが下がる", "守れない STAGE の土地が灰色のしまに"], ["‖", "var(--sub)", "待機中(ページが進行中でない)", "土地も維持の効きもなし"], ["◇", OK, "休止中・達成済み", "自分の土地は残す。休止で「いつか戻る」を選ぶと、再開するまで定着度0で残る"], ["□", "var(--sub)", "アーカイブ", "WAVE の土地は0。STAGE で取った分は帳簿に残る。WAVE は「代わりを立てる」を選ぶと、代わりが進行中になるまで定着度0で残る"], ["↻", OK, "立て直す", "新規からやり直し。また守れるようになる"]]), "防衛省(ALERT・RAID)は国力に入らない。");
 }
 function shikumiOpen(){
   let el = document.getElementById("shikumi");
@@ -2143,14 +2152,15 @@ function natBarsHtml(N, me){
   const { L, lt, D } = natParts(N), dim = me ? " dim" : "";
   const land = '<div class="nbar' + dim + '">' + (lt > 0 ? L.map(x => (x.held_v > 0 ? '<i class="' + (x.tag === me ? "me" : "") + '" style="width:' + (x.held_v / lt * 100).toFixed(2) + "%;background-color:" + colorOf(x.tag) + '"></i>' : "") +
     (x.partial_v > 0 ? '<i class="prog' + (x.tag === me ? " me" : "") + '" style="width:' + (x.partial_v / lt * 100).toFixed(2) + "%;background-color:" + colorOf(x.tag) + '"></i>' : "")).join("") : "") + "</div>";
-  const sc = lt * Math.max(100, N.dominance || 0) / 100;
-  const dom = '<div class="nbar' + dim + '">' + (sc > 0 ? D.map(x => '<i class="' + (x.tag === me ? "me" : "") + '" style="width:' + (x.land * x.dominance / 100 / sc * 100).toFixed(2) + "%;background-color:" + colorOf(x.tag) + '"></i>').join("") : "") + "</div>";
+  // 支配の帯:省ごとの(土地 × 支配)。全部で「国の支配」の長さ。帯いっぱい = 平均1個分
+  const sc = lt * Math.max(1, N.dominance || 0);
+  const dom = '<div class="nbar' + dim + '">' + (sc > 0 ? D.map(x => '<i class="' + (x.tag === me ? "me" : "") + '" style="width:' + (x.land * x.dominance / sc * 100).toFixed(2) + "%;background-color:" + colorOf(x.tag) + '"></i>').join("") : "") + "</div>";
   return { land, dom, lt };
 }
 function natTopHtml(){
   const N = natOf(); if (!N) return "";
   const b = natBarsHtml(N), f = v => (Number(v) || 0).toFixed(1);
-  return '<div class="nat"><div class="nat-h"><span class="pw">' + f(N.power) + '</span><span class="eqs">= 領土 <b>' + f(N.territory) + "</b> × 支配 <b>" + f(N.dominance) + "</b> ÷ 100</span></div>" +
+  return '<div class="nat"><div class="nat-h"><span class="pw">' + f(N.power) + '</span><span class="eqs">= 領土 <b>' + f(N.territory) + "</b> × 支配 <b>" + (Math.round((Number(N.dominance) || 0) * 100) / 100) + "</b>個分</span></div>" +
     '<div class="nat-row"><span>領土</span>' + b.land + "</div>" + '<div class="nat-row"><span>支配</span>' + b.dom + "</div>" +
     (b.lt > 0 ? "" : '<p class="nat-e">まだ土地がありません。STAGEのクリア条件を進めると、領土の帯に省の色で積もります(クリア中は斜線)。</p>') + "</div>";
 }
@@ -2211,16 +2221,22 @@ function natMinHtml(m){
     (waiting.length ? '<details class="ld-fold"><summary class="ld-row"><span class="ld-st rest">‖</span><span>待機中 ' + waiting.length + 'つ</span><span class="r">やっていないので土地なし ▾</span></summary>' + waiting.map(wRow).join("") + "</details>" : "") +
     (evoW.length ? '<div class="ld-why">' + evoW.slice(0, 2).map(w => "「" + esc(w.name) + "」は想定を" + (w.evoLast && w.evoLast.from ? " " + esc(w.evoLast.from) + " から " + esc(w.evoLast.to) + " に" : "") + (w.evo >= 1 ? "上げた" : "下げた") + "ので、記録を <b>×" + (Math.round(w.evo * 100) / 100) + "</b> して数えています(想定どおりの線が " + Math.round(w.evo * 100) + ")").join("、") + "。</div>" : "") : "";
   const landCard = '<div class="ld-card"><div class="pw2-r"><span class="pw2-l">この省の領土</span><div class="pw2-v"><b>' + f1(land) + "</b>" + (taken > land + 0.05 ? "<small>/ 取った土地 " + f1(taken) + "</small>" : "") + "</div></div>" + bar + leg + '<div class="ld-why">' + why.join("") + "</div>" + stg + inh + wav + "</div>";
-  // 支配:治めているタスクの定着度(想定を果たせた割合。100 = 想定どおり、上限なし)を線に
-  const sc = d.scores || [], cap = x.cap || 100, avg = cap ? x.dominance * 100 / cap : 0, axMax = Math.max(100, Math.ceil(Math.max(avg, ...sc.map(t => +t.score || 0)) / 20) * 20), ax = v => Math.min(100, v / axMax * 100);
-  const domCard = '<div class="pw2-r" style="margin-top:.8rem"><span class="pw2-l">この省の支配</span><div class="pw2-v"><b>' + f1(x.dominance) + "</b></div></div>" +
-    (sc.length ? '<div class="dm-ax"><span class="ln"></span>' + sc.map(t => '<span class="dt" title="' + esc(t.name || "") + " " + f1(t.score) + '" style="left:' + ax(t.score) + '%"></span>').join("") + '<span class="av" style="left:' + ax(avg) + '%"></span><span class="avl" style="left:' + ax(avg) + '%">平均</span><span class="dm-100" style="left:' + ax(100) + '%"></span></div>' +
-      '<div class="dm-tk">' + [0, 50, 100].concat(axMax > 100 ? [axMax] : []).map(v => '<span style="left:' + ax(v) + '%;' + (v === 0 ? "transform:none" : v === axMax ? "transform:translateX(-100%)" : "") + '">' + (v === 100 ? "100 想定どおり" : v) + "</span>").join("") + "</div>" : "") +
-    '<div class="ld-why">' + (sc.length ? "治めているタスク <b>" + sc.length + "つ</b> の定着度の平均です(要再設定に落ちた WAVE も、0として入ります)。定着度は、直近" + SETTLE_N + "回で想定の働きをどれだけ果たせたか(1回の出来 = 量/50 × 質/50、休んだ回は0)。<span class=\"ok\">想定以上なら100を超えます。</span>"
+  // 支配(2026-12-05から)= 質 × 広がり ÷ 100(WAVE 何個分)。WAVE 1つ = 柱(幅 = 重み、高さ = 定着度)、塗れた面積の合計が支配
+  const sc = (d.scores || []).slice().sort((p, q) => (q.score || 0) - (p.score || 0)), qual = x.quality != null ? +x.quality : 0, brd = x.breadth != null ? +x.breadth : sc.reduce((a2, t) => a2 + (+t.w || 1), 0);
+  const pillars = (() => { if (!sc.length) return "";
+    const tw = sc.reduce((a2, t) => a2 + (+t.w || 1), 0), W = 300, H = 64, top = 22, mx = Math.max(100, ...sc.map(t => +t.score || 0)), u = W / tw; let x = 4, g = "";
+    sc.forEach(t => { const w = (+t.w || 1) * u, h = Math.min(+t.score || 0, mx) / mx * H, y100 = top + H - 100 / mx * H;
+      g += '<rect x="' + x.toFixed(1) + '" y="' + y100.toFixed(1) + '" width="' + Math.max(1, w - 2).toFixed(1) + '" height="' + (top + H - y100).toFixed(1) + '" rx="2" fill="none" stroke="#D8CFC0" stroke-dasharray="3 3"><title>' + esc(t.name || "") + " " + f1(t.score) + "</title></rect>" +
+        (h > 0 ? '<rect x="' + x.toFixed(1) + '" y="' + (top + H - h).toFixed(1) + '" width="' + Math.max(1, w - 2).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="' + colorOf(m.tag) + '"><title>' + esc(t.name || "") + " " + f1(t.score) + "</title></rect>" : ""); x += w; });
+    const y1 = top + H - 100 / mx * H;
+    return '<svg class="dm-pl" viewBox="0 0 330 ' + (top + H + 6) + '"><line x1="0" x2="' + (x + 2).toFixed(1) + '" y1="' + y1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="#3E7B56" stroke-dasharray="4 3"/><text x="' + (x + 4).toFixed(1) + '" y="' + (y1 + 4).toFixed(1) + '" font-size="10" fill="#3E7B56">100</text>' + g + "</svg>"; })();
+  const domCard = '<div class="pw2-r" style="margin-top:.8rem"><span class="pw2-l">この省の支配</span><div class="pw2-v"><b>' + (Math.round((x.dominance || 0) * 100) / 100) + "</b><small>個分</small></div></div>" +
+    (sc.length ? pillars + '<div class="dm-qb"><span>質 <b>' + f1(qual) + "</b></span><span>×</span><span>広がり <b>" + (Math.round(brd * 100) / 100) + "</b></span><span>÷ 100 =</span><span>支配 <b>" + (Math.round((x.dominance || 0) * 100) / 100) + "</b>個分</span></div>" : "") +
+    '<div class="ld-why">' + (sc.length ? "WAVE 1つを柱で表しています(幅 = 重み、高さ = 定着度、点線が100 = 想定どおり)。塗れている面積の合計が支配で、<b>重み1の WAVE を想定どおりに回している = 1個分</b>です。質は柱の平均の高さ(要再設定に落ちた WAVE は0)、広がりは受け持っている WAVE の重みの合計。定着度は、直近" + SETTLE_N + "回で想定の働きをどれだけ果たせたか(1回の出来 = 量/50 × 質/50、休んだ回は0)。"
       : "治めているタスク(進行中より上の維持のタスク)がまだありません。維持のタスクを3回やって進行中にすると、支配が出ます。") + "</div>";
   const tot = N.power || 0;
-  const flow = '<div class="pw2-r" style="margin-top:.8rem"><span class="pw2-l">国力への入り方</span><button type="button" class="linkbtn" data-shikumi-open style="margin-left:auto;font-size:.74rem">しくみ</button></div><div class="pw-flow"><div>この省の領土<b>' + f1(land) + '</b></div><span>×</span><div>重要度<b>' + f1(x.weight) + '</b></div><span>×</span><div>この省の支配<b>' + f1(x.dominance) + "</b></div></div>" +
-    '<p class="pw-eq">÷ 100 = <b>' + f1(x.power) + "</b>" + (tot > 0 ? "(国力の " + Math.round(x.power / tot * 100) + "%)" : "") + "。国力は、省ごとのこの数の合計" + (N.date ? "(" + esc(String(N.date).slice(5).replace("-", "/")) + "の毎朝の計算)" : "") + "。</p>";
+  const flow = '<div class="pw2-r" style="margin-top:.8rem"><span class="pw2-l">国力への入り方</span><button type="button" class="linkbtn" data-shikumi-open style="margin-left:auto;font-size:.74rem">しくみ</button></div><div class="pw-flow"><div>この省の領土<b>' + f1(land) + '</b></div><span>×</span><div>重要度<b>' + f1(x.weight) + '</b></div><span>×</span><div>この省の支配<b>' + (Math.round((x.dominance || 0) * 100) / 100) + "</b></div></div>" +
+    '<p class="pw-eq">= <b>' + f1(x.power) + "</b>" + (tot > 0 ? "(国力の " + Math.round(x.power / tot * 100) + "%)" : "") + "。国力は、省ごとのこの数の合計" + (N.date ? "(" + esc(String(N.date).slice(5).replace("-", "/")) + "の毎朝の計算)" : "") + "。</p>";
   return landCard + domCard + flow;
 }
 function natShareHtml(tag){
@@ -3264,10 +3280,11 @@ function plotsHtml(n, row){
 }
 // 支配の棒:いちばん支配の深い省を満タンにして比べる
 function domBarHtml(d){
-  d = Math.max(0, Math.min(100, Number(d) || 0));
+  // 支配(WAVE 何個分):1段 = 1個分。5個分を超えたら全部埋まる
+  d = Math.max(0, Number(d) || 0);
   let h = "";
-  for (let i = 0; i < 5; i++) { const f = Math.max(0, Math.min(1, (d - i * 20) / 20)); h += "<i>" + (f > 0 ? '<span style="width:' + Math.max(f * 100, 8).toFixed(1) + '%"></span>' : "") + "</i>"; }
-  return '<span class="dbar dseg" title="支配 ' + fmtDom(d) + ' / 100">' + h + "</span>";
+  for (let i = 0; i < 5; i++) { const f = Math.max(0, Math.min(1, d - i)); h += "<i>" + (f > 0 ? '<span style="width:' + Math.max(f * 100, 8).toFixed(1) + '%"></span>' : "") + "</i>"; }
+  return '<span class="dbar dseg" title="支配 ' + (Math.round(d * 100) / 100) + '個分">' + h + "</span>";
 }
 
 /* タスクの欄の絵 */
@@ -3606,19 +3623,19 @@ function renderDetail(){
     '<div class="row-btns" style="margin-top:.4rem"><button type="button" class="linkbtn" data-goto-tide>時勢を記録する・最近の動きを見る</button></div>';
   // 国力の数字:支配(0〜100、20ずつの段)・領土・重要度・国力。毎朝の計算の値
   const pw = powerOf(m.tag), num = (v, d) => v == null || v === "" ? "—" : (Number(v) || 0).toFixed(d);
-  const dv = pw ? Math.max(0, Math.min(100, Number(pw.dominance) || 0)) : 0, dstep = Math.min(5, Math.floor(dv / 20) + 1);
+  const dv = pw ? Math.max(0, Number(pw.dominance) || 0) : 0, dstep = Math.min(5, Math.floor(dv) + 1);
   const powBody = natOf() && natOf().ministries[m.tag] && natOf().ministries[m.tag].detail ? '<div class="pw2" style="--mc:' + colorOf(m.tag) + '">' + natMinHtml(m) + "</div>" : pw ? '<div class="pw2">' +
-      '<div class="pw2-r"><span class="pw2-l">この省の支配</span><div class="pw2-v"><b>' + num(pw.dominance, 3) + '</b><small>/ 100</small></div>' + domBarHtml(dv).replace('class="dbar dseg"', 'class="dbar dseg big"') +
-        '<small class="pw2-n">100 = 想定どおりに治めている</small></div>' +
+      '<div class="pw2-r"><span class="pw2-l">この省の支配</span><div class="pw2-v"><b>' + num(pw.dominance, 2) + '</b><small>個分</small></div>' + domBarHtml(dv).replace('class="dbar dseg"', 'class="dbar dseg big"') +
+        '<small class="pw2-n">1個分 = 重み1の WAVE を想定どおりに回している</small></div>' +
       '<div class="pw2-g"><div><span class="pw2-l">この省の領土</span><b>' + num(pw.territory, 3) + "</b>" + plotsHtml(pw.territory || 0, true) + "</div>" +
         '<div><span class="pw2-l">重要度</span><b>' + num(pw.weight, 3) + "</b></div>" +
         '<div><span class="pw2-l">この省の国力</span><b>' + num(pw.power, 3) + "</b></div></div>" +
-      (() => { const N = natOf(); if (!N) return '<p class="pw2-f">国力 = 領土 × 支配 × 重要度 ÷ 100' + (pw.date ? "(" + esc(String(pw.date).slice(5).replace("-", "/")) + "の毎朝の計算)" : "") + "</p>";
+      (() => { const N = natOf(); if (!N) return '<p class="pw2-f">国力 = 領土 × 重要度 × 支配' + (pw.date ? "(" + esc(String(pw.date).slice(5).replace("-", "/")) + "の毎朝の計算)" : "") + "</p>";
         const b = natBarsHtml(N, m.tag), x = N.ministries[m.tag] || {}, { lt } = natParts(N);
         return '<div class="pw3-h">国の計算での' + esc(m.name) + "</div>" +
           '<div class="pw3-s"><span>国の領土のうち</span><b>' + (lt > 0 ? Math.round(((x.held_v || 0) + (x.partial_v || 0)) / lt * 100) : 0) + "%</b></div>" + b.land +
           '<div class="pw3-s"><span>国の支配のうち</span><b>' + ((N.territory || 0) * (N.dominance || 0) > 0 ? Math.round((x.land || 0) * (x.dominance || 0) / (N.territory * N.dominance) * 100) : 0) + "%</b></div>" + b.dom +
-          '<p class="pw2-f">この省の国力 = 領土 × 重要度 × この省の支配 ÷ 100 = ' + num(x.held + x.partial, 3) + " × " + num(x.weight, 3) + " × " + num(x.dominance, 3) + " ÷ 100 = " + num(x.power, 3) +
+          '<p class="pw2-f">この省の国力 = 領土 × 重要度 × この省の支配 = ' + num(x.held + x.partial, 3) + " × " + num(x.weight, 3) + " × " + num(x.dominance, 3) + " = " + num(x.power, 3) +
           "。国力は、省ごとの国力の合計。国の支配は、省の支配を土地の大きさで平均したもの" + (N.date ? "(" + esc(String(N.date).slice(5).replace("-", "/")) + "の毎朝の計算)" : "") + "</p>"; })() + "</div>"
     : emptyHtml("国力の記録は、毎朝の計算(App daily)が動くと出ます。");
   const about = panelHtml("国力", '<button type="button" class="linkbtn" data-shikumi-open>しくみ</button>', powBody) + panelHtml("目的", state.editPurpose ? "" : '<button type="button" class="linkbtn" data-pp-edit>' + (ptext ? "直す" : "+ 書く") + "</button>", purposeBody, "purpose-box") +
