@@ -1821,7 +1821,7 @@ div.rd-tx{cursor:default}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-04 r188";
+const APP_VERSION = "2026-12-09 r189";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -3666,7 +3666,7 @@ function renderDetail(){
   const nowS = nowOf(pages().filter(x => x.parent === "m:" + m.tag && x.kind === "STAGE").sort(byLabel));
   const nowW = nowOf(pages().filter(x => x.parent === "m:" + m.tag && x.kind === "WAVE").sort(byLabel));
   const head = '<button type="button" class="back" data-back>‹ 省の一覧</button>' +
-    '<div class="mh2">' + minMark(m.tag, "lg") + '<div class="mh2-i"><div class="mh2-t"><h2>' + esc(m.name) + '</h2><a class="plan-go-h" href="' + TAIKEI_APP + "#sho=" + encodeURIComponent(m.name) + '">この省の計画 ↗</a></div>' +
+    '<div class="mh2">' + minMark(m.tag, "lg") + '<div class="mh2-i"><div class="mh2-t"><h2>' + esc(m.name) + '</h2><a class="plan-go-h" href="' + TAIKEI_APP + "#sho=" + encodeURIComponent(m.name) + '">この省の計画 ↗</a>' + (m.tag === "運営" ? '<a class="plan-go-h" style="margin-left:.8rem" href="./kakushin/">技術革新 ↗</a>' : "") + '</div>' +
       (() => { const nx = natOf() && natOf().ministries[m.tag], v = nx ? nx.power : p ? p.power : null;
         return '<div class="mh2-v">' + domBarHtml(p ? Number(p.dominance) || 0 : 0) + (nx ? "" : plotsHtml(p ? p.territory : 0)) + '<span class="mt-p' + (Number(v) ? "" : " z") + '">' + (v != null ? fmtPow(v) : "—") + "</span></div></div></div>"; })() +
     '<div class="mtabs" role="tablist">' + ["地図", "首脳"].concat(isDefense(m) ? ["安全保障"] : [], ["この省について"]).map(t => '<button type="button" role="tab" data-mtab="' + t + '" aria-selected="' + (t === tab) + '">' + t + (t === "首脳" && shunouDue(m.tag).length ? '<i class="due" title="まだ書いていない周期があります"></i>' : "") + "</button>").join("") + "</div>";

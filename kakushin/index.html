@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>技術革新</title>
+<meta name="theme-color" content="#1F2A44">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F1EA;--white:#FFFDF8;--ink:#1F2A44;--sub:#6B6F7A;--faint:#A9ACB4;--rule:#DCD8CE;
+--k-make:#2F5FA8;--k-buy:#B7791F;--k-chg:#2E7D57;--k-quit:#6B6F7A;--k-try:#7A4FA0;--k-fix:#B5432F}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"M PLUS Rounded 1c","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--k-make);outline-offset:2px}
+#app{max-width:640px;margin:0 auto;padding:0 14px calc(6rem + env(safe-area-inset-bottom))}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.8rem 0 .6rem}
+.hd h1{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:.12em}
+.stat{display:flex;gap:.4rem}
+.stat span{background:var(--ink);color:#fff;border-radius:999px;padding:.15rem .65rem;font-size:.78rem;font-weight:700;white-space:nowrap}
+.stat span.lt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.sec{margin:1.1rem 0 .4rem;display:flex;align-items:baseline;gap:.5rem}
+.sec b{font-size:.95rem;font-weight:800}.sec i{font-style:normal;font-size:.75rem;color:var(--sub)}
+
+/* 工房:3つの作業台 */
+.benches{display:grid;gap:.6rem}
+.bench{background:var(--white);border:1.5px solid var(--rule);border-radius:16px;overflow:hidden}
+.bench.empty{border-style:dashed;background:transparent;color:var(--faint);text-align:center;padding:.9rem;font-size:.85rem}
+.bhead{display:flex;align-items:center;gap:.7rem;padding:.7rem .8rem;cursor:pointer;width:100%;border:0;background:none;text-align:left}
+.ring{flex:0 0 auto;position:relative;width:54px;height:54px}
+.ring svg{display:block}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:.85rem;font-weight:800}
+.bmain{flex:1;min-width:0}
+.bname{font-weight:800;font-size:1rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bnext{font-size:.8rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:var(--white);display:grid;place-items:center;cursor:pointer;font-size:.7rem;font-weight:800;line-height:1.1}
+.tbtn.on{background:var(--ink);color:#fff;animation:pulse 2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tbtn.on{animation:none}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(31,42,68,.12)}}
+.bbody{border-top:1.5px solid var(--rule);padding:.6rem .8rem .8rem}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:.5rem;padding:.3rem 0}
+.steps li button.ck{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--ink);background:var(--white);cursor:pointer;display:grid;place-items:center;font-size:.9rem;font-weight:800}
+.steps li.ok button.ck{background:var(--ink);color:#fff}
+.steps li span{flex:1;font-size:.92rem}.steps li.ok span{color:var(--faint);text-decoration:line-through}
+.steps li button.x{border:0;background:none;color:var(--faint);cursor:pointer;font-size:1rem;padding:.1rem .3rem}
+.fi{display:block;width:100%;border:1.5px solid var(--rule);border-radius:10px;background:#fff;padding:.5rem .65rem;font-size:.92rem}
+.row{display:flex;gap:.4rem;margin-top:.6rem;flex-wrap:wrap}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:.4rem .9rem;font-weight:800;font-size:.85rem;cursor:pointer}
+.btn.gh{background:transparent;color:var(--ink)}.btn.dim{border-color:var(--rule);color:var(--sub);background:transparent}
+.btn:disabled{opacity:.35;cursor:default}
+.meta{font-size:.75rem;color:var(--sub);margin-top:.5rem}
+
+/* 種類の印 */
+.k{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem;background:var(--kc)}
+.k-make{--kc:var(--k-make)}.k-buy{--kc:var(--k-buy)}.k-chg{--kc:var(--k-chg)}.k-quit{--kc:var(--k-quit)}.k-try{--kc:var(--k-try)}.k-fix{--kc:var(--k-fix)}
+
+/* 熟した・熟成中 */
+.list{display:grid;gap:.4rem}
+.it{display:flex;align-items:center;gap:.6rem;background:var(--white);border:1.5px solid var(--rule);border-radius:12px;padding:.5rem .6rem}
+.it .nm{flex:1;min-width:0;font-weight:700;font-size:.93rem;line-height:1.35}
+.it.ripe{border-color:var(--ink)}
+.it.raw{background:transparent}.it.raw .nm{color:var(--sub);font-weight:400}
+.grow{flex:0 0 64px}
+.grow div{height:6px;border-radius:3px;background:var(--rule);overflow:hidden}.grow div i{display:block;height:100%;background:var(--k-chg)}
+.grow small{display:block;font-size:.68rem;color:var(--sub);text-align:right;margin-top:2px}
+.it .x{border:0;background:none;color:var(--faint);cursor:pointer;font-size:1rem}
+.emp{font-size:.82rem;color:var(--faint);padding:.3rem .2rem}
+
+/* 年表 */
+.tl{border-left:2px solid var(--ink);margin-left:.5rem;padding-left:.9rem}
+.tl h4{margin:.6rem 0 .25rem;font-size:.78rem;color:var(--sub);font-weight:700;position:relative}
+.tl h4::before{content:"";position:absolute;left:-1.27rem;top:.35rem;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.tl .it{background:transparent;border-color:transparent;padding:.2rem 0}
+.tl .tm{font-size:.72rem;color:var(--sub);white-space:nowrap}
+.more{border:0;background:none;color:var(--sub);font-size:.8rem;text-decoration:underline;cursor:pointer;padding:.4rem 0}
+
+/* 挙げる */
+.fab{position:fixed;right:max(18px,calc(50vw - 302px));bottom:calc(18px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:2rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(31,42,68,.3);z-index:9}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--white);border-top:2px solid var(--ink);border-radius:18px 18px 0 0;padding:1rem 14px calc(1rem + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;box-shadow:0 -6px 24px rgba(31,42,68,.18)}
+.shade{position:fixed;inset:0;background:rgba(31,42,68,.25);z-index:9}
+.kinds{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem;margin:.7rem 0}
+.kinds button{border:2px solid var(--rule);background:#fff;border-radius:12px;padding:.35rem 0 .25rem;cursor:pointer;display:grid;justify-items:center;gap:.15rem;font-size:.68rem;color:var(--sub)}
+.kinds button .k{width:30px;height:30px;font-size:.95rem}
+.kinds button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:800}
+.long{display:flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--sub);margin-bottom:.6rem}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:.4rem 1rem;font-weight:800;font-size:.9rem;z-index:20}
+.foot{display:flex;justify-content:space-between;font-size:.66rem;color:var(--faint);margin-top:1.5rem}
+.foot .err{color:var(--k-fix)}
+.conn{background:var(--white);border:1.5px dashed var(--k-fix);border-radius:12px;padding:.7rem;margin-top:1rem;font-size:.85rem}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hd"><h1>技術革新</h1><div class="stat" id="stat"></div></header>
+  <div id="bench-sec"></div>
+  <div id="ripe-sec"></div>
+  <div id="raw-sec"></div>
+  <div id="tl-sec"></div>
+  <div id="conn-sec"></div>
+  <div class="foot"><span id="saved"></span><span id="ver"></span></div>
+</div>
+<button class="fab" id="fab" aria-label="挙げる">＋</button>
+<div id="sheet-host"></div>
+<script>
+"use strict";
+(function(){
+/* 技術革新:思いついたら挙げる → 一晩熟す → 工房(3つまで)で手順を進める → 年表に発明として積む。
+   データは notion-daily の roadmap/apps/kakushin/data.json。トークンはほかのアプリ(同じ nisenonamae.github.io)のものを借りる。 */
+const APP_VERSION = "2026-12-09 v1";
+const DATA_PATH = "roadmap/apps/kakushin/data.json";
+const K_DATA = "kakushin-data", K_CONN = "kakushin-conn", K_UI = "kakushin-ui";
+const BENCH = 3;               // 同時に進めるのは3つまで(Personal Kanban の目安)
+const DAY = 86400000;
+const KINDS = [
+  { id: "make", ch: "作", name: "作る" }, { id: "buy", ch: "買", name: "買う" }, { id: "chg", ch: "変", name: "変える" },
+  { id: "quit", ch: "止", name: "やめる" }, { id: "try", ch: "試", name: "試す" }, { id: "fix", ch: "直", name: "直す" }];
+const kindOf = id => KINDS.find(k => k.id === id) || KINDS[0];
+
+const lsGet = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = id => document.getElementById(id);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const now = () => Date.now();
+
+let D = normData(lsGet(K_DATA, null));
+let UI = Object.assign({ open: null, tlAll: false }, lsGet(K_UI, {}));
+function normData(d){
+  d = d && typeof d === "object" ? d : {};
+  const items = Array.isArray(d.items) ? d.items.filter(x => x && x.id) : [];
+  items.forEach(x => { x.steps = Array.isArray(x.steps) ? x.steps : []; x.log = Array.isArray(x.log) ? x.log : []; x.u = x.u || x.at || 0; });
+  return { version: 1, items };
+}
+const live = () => D.items.filter(x => !x.del);
+const byId = id => D.items.find(x => x.id === id);
+
+/* ───────── 計算 ───────── */
+const waitOf = x => x.kind === "fix" ? 0 : (x.wait || 1) * DAY;        // 直すは待たない
+const ripeAt = x => x.at + waitOf(x);
+const isRipe = x => now() >= ripeAt(x);
+const pct = x => x.steps.length ? Math.round(100 * x.steps.filter(s => s.ok).length / x.steps.length) : 0;
+const spent = (x, from, to) => {   // from〜to のあいだに使った時間(ミリ秒)
+  let t = 0; const lo = from || 0, hi = to || Infinity;
+  x.log.forEach(l => { const s = Math.max(l.s, lo), e = Math.min(l.e, hi); if (e > s) t += e - s; });
+  if (x.run) { const s = Math.max(x.run, lo), e = Math.min(now(), hi); if (e > s) t += e - s; }
+  return t;
+};
+const hm = ms => { const m = Math.round(ms / 60000); if (m < 60) return m + "分"; const h = Math.floor(m / 60); return h + "時間" + (m % 60 ? (m % 60) + "分" : ""); };
+const weekStart = () => { const d = new Date(); d.setHours(0, 0, 0, 0); const w = (d.getDay() + 6) % 7; return d.getTime() - w * DAY; };
+const ymd = t => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const md = t => { const d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate(); };
+const leftTxt = ms => { const h = Math.ceil(ms / 3600000); return h >= 48 ? "あと" + Math.ceil(ms / DAY) + "日" : "あと" + h + "時間"; };
+
+/* ───────── 変更 ───────── */
+function change(id, fn){ const x = byId(id); if (!x) return; fn(x); x.u = now(); commit(); }
+function stopRun(x){ if (x.run) { x.log.push({ s: x.run, e: now() }); x.run = 0; } }
+function add(name, kind, wait){
+  const t = now();
+  D.items.push({ id: uid(), name, kind, wait: kind === "buy" && wait > 1 ? wait : 1, at: t, state: "idea", steps: [], log: [], run: 0, u: t });
+  commit();
+}
+function start(id){
+  if (live().filter(x => x.state === "doing").length >= BENCH) return toast("工房がいっぱいです");
+  change(id, x => { x.state = "doing"; x.started = now(); }); UI.open = id; saveUi();
+}
+function toggleRun(id){
+  const t = now();
+  live().forEach(x => { if (x.run && x.id !== id) { stopRun(x); x.u = t; } });   // 測るのは1つだけ
+  change(id, x => { if (x.run) stopRun(x); else x.run = t; });
+}
+function finish(id){
+  change(id, x => { stopRun(x); x.state = "done"; x.done = now(); });
+  if (UI.open === id) { UI.open = null; saveUi(); }
+  toast("発明 ＋1");
+}
+function shelve(id){ change(id, x => { stopRun(x); x.state = "idea"; }); if (UI.open === id) { UI.open = null; saveUi(); } }
+function drop(id){ change(id, x => { stopRun(x); x.del = true; }); }
+
+/* ───────── 描く ───────── */
+function ring(p){
+  const r = 23, c = 2 * Math.PI * r, off = c * (1 - p / 100);
+  return `<div class="ring"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="${r}" fill="none" stroke="#DCD8CE" stroke-width="5"/><circle cx="27" cy="27" r="${r}" fill="none" stroke="#1F2A44" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 27 27)"/></svg><b>${p}%</b></div>`;
+}
+const kbadge = k => `<span class="k k-${k.id}" title="${k.name}">${k.ch}</span>`;
+
+function renderStat(){
+  const ws = weekStart(), L = live();
+  const n = L.filter(x => x.state === "done" && x.done >= ws).length;
+  const t = L.reduce((a, x) => a + spent(x, ws), 0);
+  $("stat").innerHTML = `<span>今週 ${n}発明</span><span class="lt">${hm(t)}</span>`;
+}
+function renderBenches(){
+  const doing = live().filter(x => x.state === "doing").sort((a, b) => (a.started || 0) - (b.started || 0));
+  let h = `<div class="sec"><b>工房</b><i>${doing.length}/${BENCH}</i></div><div class="benches">`;
+  doing.forEach(x => {
+    const k = kindOf(x.kind), p = pct(x), nx = x.steps.find(s => !s.ok), open = UI.open === x.id;
+    h += `<div class="bench" data-id="${x.id}">
+      <div style="display:flex;align-items:center;gap:.4rem;padding-right:.7rem">
+        <button class="bhead" data-open="${x.id}" aria-expanded="${open}">${ring(p)}<div class="bmain"><div style="display:flex;gap:.4rem;align-items:center">${kbadge(k)}<div class="bname">${esc(x.name)}</div></div>
+        <div class="bnext">${nx ? "次：" + esc(nx.t) : (x.steps.length ? "手順はぜんぶ済み" : "手順を足す")}</div></div></button>
+        <button class="tbtn${x.run ? " on" : ""}" data-run="${x.id}" aria-label="${x.run ? "止める" : "測る"}">${x.run ? "■<br>" + hm(spent(x)) : "▶"}</button>
+      </div>`;
+    if (open) {
+      h += `<div class="bbody"><ul class="steps">` + x.steps.map(s => `<li class="${s.ok ? "ok" : ""}"><button class="ck" data-ck="${x.id}:${s.id}" aria-label="済み">${s.ok ? "✓" : ""}</button><span>${esc(s.t)}</span><button class="x" data-sdel="${x.id}:${s.id}" aria-label="消す">×</button></li>`).join("") + `</ul>
+        <input class="fi" data-sadd="${x.id}" placeholder="手順を足す(1〜2日で終わる大きさ)" enterkeyhint="enter" style="margin-top:.4rem">
+        <div class="row"><button class="btn" data-fin="${x.id}" ${x.steps.length && p < 100 ? "disabled" : ""}>完成</button><button class="btn gh" data-shelf="${x.id}">戻す</button><button class="btn dim" data-drop="${x.id}">捨てる</button></div>
+        <div class="meta">${hm(spent(x))}　${md(x.started || x.at)}から</div></div>`;
+    }
+    h += `</div>`;
+  });
+  for (let i = doing.length; i < BENCH; i++) h += `<div class="bench empty">空き</div>`;
+  $("bench-sec").innerHTML = h + `</div>`;
+}
+function renderIdeas(){
+  const ideas = live().filter(x => x.state === "idea");
+  const ripe = ideas.filter(isRipe).sort((a, b) => ripeAt(a) - ripeAt(b));
+  const raw = ideas.filter(x => !isRipe(x)).sort((a, b) => ripeAt(a) - ripeAt(b));
+  const full = live().filter(x => x.state === "doing").length >= BENCH;
+  $("ripe-sec").innerHTML = `<div class="sec"><b>熟した</b><i>${ripe.length}</i></div><div class="list">` +
+    (ripe.length ? ripe.map(x => `<div class="it ripe">${kbadge(kindOf(x.kind))}<div class="nm">${esc(x.name)}</div><button class="btn" data-start="${x.id}" ${full ? "disabled" : ""}>着手</button><button class="x" data-drop="${x.id}" aria-label="捨てる">×</button></div>`).join("")
+      : `<div class="emp">まだありません</div>`) + `</div>`;
+  $("raw-sec").innerHTML = raw.length ? `<div class="sec"><b>熟成中</b><i>${raw.length}</i></div><div class="list">` + raw.map(x => {
+    const w = waitOf(x), el = Math.min(1, (now() - x.at) / w);
+    return `<div class="it raw">${kbadge(kindOf(x.kind))}<div class="nm">${esc(x.name)}</div><div class="grow"><div><i style="width:${Math.round(el * 100)}%"></i></div><small>${leftTxt(ripeAt(x) - now())}</small></div><button class="x" data-drop="${x.id}" aria-label="捨てる">×</button></div>`;
+  }).join("") + `</div>` : "";
+}
+function renderTimeline(){
+  const done = live().filter(x => x.state === "done").sort((a, b) => b.done - a.done);
+  if (!done.length) { $("tl-sec").innerHTML = `<div class="sec"><b>年表</b></div><div class="emp">完成したものがここに積み上がります</div>`; return; }
+  const shown = UI.tlAll ? done : done.slice(0, 12);
+  let h = `<div class="sec"><b>年表</b><i>${done.length}発明</i></div><div class="tl">`, last = "";
+  shown.forEach(x => {
+    const d = ymd(x.done); if (d !== last) { h += `<h4>${md(x.done)}</h4>`; last = d; }
+    h += `<div class="it">${kbadge(kindOf(x.kind))}<div class="nm">${esc(x.name)}</div><span class="tm">${hm(spent(x))}</span></div>`;
+  });
+  h += `</div>` + (done.length > shown.length ? `<button class="more" data-tlall>ぜんぶ見る</button>` : "");
+  $("tl-sec").innerHTML = h;
+}
+function render(){ renderStat(); renderBenches(); renderIdeas(); renderTimeline(); renderSaved(); }
+
+/* ───────── 挙げる ───────── */
+let addKind = "make", addLong = false;
+function openSheet(){
+  addKind = UI.lastKind || "make"; addLong = false;
+  $("sheet-host").innerHTML = `<div class="shade" data-close></div><div class="sheet" role="dialog" aria-label="挙げる">
+    <input class="fi" id="add-name" placeholder="何をよくしたい?" enterkeyhint="done" autocomplete="off">
+    <div class="kinds" id="add-kinds">${KINDS.map(k => `<button data-kind="${k.id}" aria-pressed="${k.id === addKind}">${kbadge(k)}${k.name}</button>`).join("")}</div>
+    <label class="long" id="add-long" ${addKind === "buy" ? "" : "hidden"}><input type="checkbox" id="add-30"> 大きい買い物(30日寝かせる)</label>
+    <div class="row" style="margin:0"><button class="btn" id="add-go" style="flex:1">挙げる</button><button class="btn gh" data-close>やめる</button></div></div>`;
+  setTimeout(() => $("add-name") && $("add-name").focus(), 30);
+}
+function closeSheet(){ $("sheet-host").innerHTML = ""; }
+function submitAdd(){
+  const el = $("add-name"), name = el.value.trim();
+  if (!name) { el.focus(); el.placeholder = "一言で書いてください"; return; }
+  UI.lastKind = addKind; saveUi();
+  add(name, addKind, $("add-30") && $("add-30").checked ? 30 : 1);
+  closeSheet(); toast(addKind === "fix" ? "熟した に入れました" : "熟成に入れました");
+}
+
+/* ───────── 同期(notion-daily) ───────── */
+const NET = { busy: false, again: false, sha: null, state: "", conn: null };
+function findConn(){
+  const mine = lsGet(K_CONN, null); if (mine && mine.token) return mine;
+  const keys = ["sho-conn", "roadmap-conn", "kenseiin-conn", "hyogikai-conn"];
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/conn/i.test(k) && !keys.includes(k) && k !== K_CONN) keys.push(k); } } catch (e) {}
+  for (const k of keys) { const c = lsGet(k, null); if (c && typeof c === "object" && c.token && c.owner && (!c.repo || c.repo === "notion-daily")) {
+    const x = { owner: c.owner, repo: "notion-daily", branch: c.branch || "main", token: c.token }; lsSet(K_CONN, x); return x; } }
+  return null;
+}
+const api = c => "https://api.github.com/repos/" + encodeURIComponent(c.owner) + "/" + encodeURIComponent(c.repo) + "/contents/" + DATA_PATH;
+const hdr = c => ({ "Authorization": "Bearer " + c.token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" });
+const b64e = s => btoa(unescape(encodeURIComponent(s)));
+const b64d = s => decodeURIComponent(escape(atob(String(s).replace(/\s/g, ""))));
+async function fetchRemote(){
+  const c = NET.conn; const r = await fetch(api(c) + "?ref=" + encodeURIComponent(c.branch) + "&t=" + now(), { headers: hdr(c), cache: "no-store" });
+  if (r.status === 404) { NET.sha = null; return null; }
+  if (!r.ok) throw new Error("読込 " + r.status);
+  const j = await r.json(); NET.sha = j.sha; return normData(JSON.parse(b64d(j.content)));
+}
+function merge(a, b){   // 項目ごとに新しいほうを取る
+  if (!b) return a; const m = new Map();
+  [...a.items, ...b.items].forEach(x => { const y = m.get(x.id); if (!y || (x.u || 0) > (y.u || 0)) m.set(x.id, x); });
+  return normData({ items: [...m.values()] });
+}
+async function pull(){
+  if (!NET.conn) return;
+  try { const remote = await fetchRemote(); D = merge(D, remote); saveLocal(); NET.state = "ok"; render(); if (JSON.stringify(remote) !== JSON.stringify(D)) push(); }
+  catch (e) { NET.state = "err"; console.warn(e); renderSaved(); }
+}
+async function push(){
+  if (!NET.conn) return; if (NET.busy) { NET.again = true; return; }
+  NET.busy = true; NET.state = "busy"; renderSaved();
+  try {
+    for (let i = 0; i < 4; i++) {
+      const c = NET.conn, body = { message: "kakushin: 記録", content: b64e(JSON.stringify(D, null, 1)), branch: c.branch };
+      if (NET.sha) body.sha = NET.sha;
+      const r = await fetch(api(c), { method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, hdr(c)), body: JSON.stringify(body) });
+      if (r.ok) { const j = await r.json(); NET.sha = j.content && j.content.sha; NET.state = "ok"; break; }
+      if (r.status === 409 || r.status === 422) { const remote = await fetchRemote(); D = merge(D, remote); saveLocal(); continue; }
+      throw new Error("保存 " + r.status);
+    }
+  } catch (e) { NET.state = "err"; console.warn(e); }
+  NET.busy = false; renderSaved();
+  if (NET.again) { NET.again = false; push(); }
+}
+let pushT = 0;
+function saveLocal(){ lsSet(K_DATA, D); }
+function saveUi(){ lsSet(K_UI, UI); }
+function commit(){ saveLocal(); render(); clearTimeout(pushT); pushT = setTimeout(push, 700); }
+function renderSaved(){
+  const el = $("saved"); if (!el) return;
+  el.className = NET.state === "err" ? "err" : "";
+  el.textContent = !NET.conn ? "この端末だけに保存" : NET.state === "err" ? "同期できませんでした" : NET.state === "busy" ? "同期中…" : NET.state === "ok" ? "同期済み" : "";
+  $("conn-sec").innerHTML = NET.conn ? "" : `<div class="conn">ほかのアプリのトークンが見つかりませんでした。省を一度開くと、同じトークンを使います。</div>`;
+}
+
+let toastT = 0;
+function toast(msg){ let el = document.querySelector(".toast"); if (!el) { el = document.createElement("div"); el.className = "toast"; document.body.appendChild(el); } el.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => el.remove(), 1600); }
+
+/* ───────── 操作 ───────── */
+function bind(){
+  $("fab").addEventListener("click", openSheet);
+  document.addEventListener("click", e => {
+    const t = e.target.closest("button,[data-close]"); if (!t) return;
+    const d = t.dataset;
+    if ("close" in d) return closeSheet();
+    if (d.kind) { addKind = d.kind; document.querySelectorAll("#add-kinds button").forEach(b => b.setAttribute("aria-pressed", b.dataset.kind === addKind)); const l = $("add-long"); if (l) l.hidden = addKind !== "buy"; $("add-name").focus(); return; }
+    if (t.id === "add-go") return submitAdd();
+    if (d.open) { UI.open = UI.open === d.open ? null : d.open; saveUi(); renderBenches(); return; }
+    if (d.run) return toggleRun(d.run);
+    if (d.ck) { const [id, sid] = d.ck.split(":"); return change(id, x => { const s = x.steps.find(s => s.id === sid); if (s) s.ok = !s.ok; }); }
+    if (d.sdel) { const [id, sid] = d.sdel.split(":"); return change(id, x => { x.steps = x.steps.filter(s => s.id !== sid); }); }
+    if (d.fin) return finish(d.fin);
+    if (d.shelf) return shelve(d.shelf);
+    if (d.drop) { const x = byId(d.drop); if (x && confirm("「" + x.name + "」を捨てますか")) drop(d.drop); return; }
+    if (d.start) return start(d.start);
+    if ("tlall" in d) { UI.tlAll = true; saveUi(); renderTimeline(); return; }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && $("sheet-host").innerHTML) return closeSheet();
+    if (e.key !== "Enter" || e.isComposing) return;
+    if (e.target.id === "add-name") { e.preventDefault(); return submitAdd(); }
+    const sid = e.target.dataset && e.target.dataset.sadd;
+    if (sid) { e.preventDefault(); const v = e.target.value.trim(); if (!v) return;
+      change(sid, x => x.steps.push({ id: uid(), t: v, ok: false }));
+      const inp = document.querySelector(`[data-sadd="${sid}"]`); if (inp) inp.focus(); }
+  });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pull(); });
+  setInterval(() => { if (document.visibilityState !== "visible") return; renderStat(); const typing = document.activeElement && document.activeElement.closest && document.activeElement.closest("#bench-sec"); if (live().some(x => x.run) && !typing) renderBenches(); renderIdeas(); }, 30000);
+}
+function boot(){
+  $("ver").textContent = APP_VERSION;
+  NET.conn = findConn();
+  bind(); render();
+  pull();
+}
+window.__kk = { get D(){ return D; }, set D(v){ D = normData(v); render(); }, pct, isRipe, spent, merge, render, add, start, finish, BENCH };
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+</body>
+</html>
