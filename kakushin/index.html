@@ -33,6 +33,30 @@ button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid #3E5FA8
 .grid i.l1{background:#BFDDC8}.grid i.l2{background:#7DBE93}.grid i.l3{background:#3E8E5E}.grid i.l4{background:#1F5C38}
 .grid i.td{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .grid i.fut{visibility:hidden}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:.7rem}
+.wk .col{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;min-height:150px;background:var(--well);border-radius:12px;padding:6px 0}
+.wk .col.td{background:#E3EEDF;box-shadow:inset 0 0 0 2px var(--hot)}
+.wk .col.fut{background:transparent;border:1.5px dashed var(--rule)}
+.wk .aic{width:24px;height:24px;border-radius:7px;font-size:.62rem}
+.wk .more{font-size:.62rem;font-weight:800;color:var(--sub);padding:0;line-height:1}
+.wk .dl{text-align:center;font-size:.68rem;font-weight:800;color:var(--sub);margin-top:2px}
+.hero{display:flex;align-items:baseline;gap:.5rem}
+.hero b{font-size:2.6rem;font-weight:800;line-height:1}.hero span{font-size:.9rem;font-weight:800;color:var(--sub)}
+.hero em{margin-left:auto;font-style:normal;font-size:.78rem;font-weight:800;color:var(--sub)}
+.feed{display:grid;gap:.35rem;grid-template-columns:minmax(0,1fr)}
+.fd{min-width:0;display:flex;align-items:center;gap:.6rem;background:var(--white);border:1.5px solid var(--rule);border-radius:14px;padding:.45rem .6rem;width:100%;text-align:left;cursor:pointer}
+.fd .aic{width:32px;height:32px;border-radius:9px;font-size:.8rem}
+.fd .vc{flex:0 0 auto;background:var(--ink);color:#fff;border-radius:999px;font-size:.66rem;font-weight:800;padding:.05rem .5rem}
+.fd .tx{flex:1;min-width:0;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd .ago{flex:0 0 auto;font-size:.68rem;color:var(--sub);font-weight:700}
+.tile .lv{font-size:1.25rem;font-weight:800;line-height:1;letter-spacing:-.02em}
+.tile .lv small{font-size:.62rem;color:var(--sub);margin-right:1px}
+.tile .up{position:absolute;left:6px;top:6px;background:var(--hot);color:#fff;border-radius:999px;font-size:.66rem;font-weight:800;padding:.05rem .4rem}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:.7rem}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bars i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:var(--hot);min-height:3px}
+.bars i.z{background:var(--well)}.bars div.td i{background:#1F5C38}
+.bars small{font-size:.6rem;color:var(--sub);font-weight:700;margin-top:3px;height:1em}
 .sec{margin:1.3rem 0 .55rem;display:flex;align-items:center;gap:.5rem}
 .sec b{font-size:1rem;font-weight:800}.sec i{font-style:normal;font-size:.78rem;color:var(--sub);font-weight:800}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
@@ -105,7 +129,7 @@ button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid #3E5FA8
 /* 技術革新:直したいことを対象(アプリ・道具・やり方)ごとに挙げて手順で進める。
    各アプリの版の履歴(GitHub のコミット)を読み、何も書かなくても系譜と草ができる。
    データは notion-daily の roadmap/apps/kakushin/data.json。トークンはほかのアプリのものを借りる。 */
-const APP_VERSION = "2026-12-09 v3";
+const APP_VERSION = "2026-12-09 v4";
 const DATA_PATH = "roadmap/apps/kakushin/data.json";
 const K_DATA = "kakushin-data", K_CONN = "kakushin-conn", K_UI = "kakushin-ui", K_LOG = "kakushin-log2";
 const DAY = 86400000, WEEKS = 18;
@@ -187,12 +211,13 @@ function eventsOf(t){
   if (!t.repo) return [];
   return (LOG.repos[t.repo] || []).filter(e => !/^Merge /.test(e.m) && (!t.only || t.only.test(e.m)) && (!t.skip || !t.skip.test(e.m)));
 }
-function allEvents(){
+function allEvents(){   // 全対象の改良(版)+完成した候補 { t, tg, v, tx }
   const out = [];
-  TARGETS.forEach(t => eventsOf(t).forEach(e => out.push({ t: e.t })));
-  live().filter(x => x.state === "done" && x.done).forEach(x => out.push({ t: x.done }));
-  return out;
+  TARGETS.forEach(t => eventsOf(t).forEach(e => out.push({ t: e.t, tg: t.id, v: verOf(e.m), tx: textOf(e.m) })));
+  live().filter(x => x.state === "done" && x.done).forEach(x => out.push({ t: x.done, tg: x.target, v: "", tx: x.name, me: 1 }));
+  return out.sort((a, b) => b.t - a.t);
 }
+const ago = t => { const m = Math.max(0, Math.round((now() - t) / 60000)); if (m < 60) return m < 2 ? "今" : m + "分前"; const h = Math.round(m / 60); if (h < 24) return h + "時間前"; const d = Math.round((day0(now()) - day0(t)) / DAY); return d === 1 ? "昨日" : d + "日前"; };
 async function loadLog(force){
   if (!NET.conn) return;
   if (!force && now() - LOG.at < 10 * 60000) return;
@@ -247,20 +272,31 @@ function ideaHtml(x, showIcon){
   }
   return h + `</div>`;
 }
+function weekHtml(evs){
+  const ws = weekStart(now()), today = day0(now());
+  let cols = "";
+  for (let i = 0; i < 7; i++) {
+    const t = ws + i * DAY, es = evs.filter(e => day0(e.t) === t).reverse(), MAX = 5;
+    cols += `<div><div class="col${t === today ? " td" : ""}${t > today ? " fut" : ""}">${es.slice(0, MAX).map(e => aic(tOf(e.tg))).join("")}${es.length > MAX ? `<span class="more">+${es.length - MAX}</span>` : ""}</div><div class="dl">${"月火水木金土日"[i]}</div></div>`;
+  }
+  const n = evs.filter(e => e.t >= ws).length, prev = evs.filter(e => e.t >= ws - 7 * DAY && e.t < ws).length;
+  return `<div class="card"><div class="hero"><b>${n}</b><span>今週の改良</span><em>先週 ${prev}</em></div><div class="wk">${cols}</div></div>`;
+}
 function renderHome(){
   const evs = allEvents(), ws = weekStart(now()), open = live().filter(x => x.state !== "done");
-  const four = ws - 3 * 7 * DAY;
   const stat = TARGETS.map(t => {
-    const es = eventsOf(t).concat(live().filter(x => x.target === t.id && x.state === "done" && x.done).map(x => ({ t: x.done })));
-    const mine = open.filter(x => x.target === t.id);
+    const es = evs.filter(e => e.tg === t.id), mine = open.filter(x => x.target === t.id);
     const last = Math.max(0, ...es.map(e => e.t), ...mine.map(x => x.u));
-    const wk = [0, 1, 2, 3].map(i => es.some(e => e.t >= four + i * 7 * DAY && e.t < four + (i + 1) * 7 * DAY));
-    const v = eventsOf(t).map(e => verOf(e.m)).find(Boolean) || "";
-    return { t, last, ideas: mine.length, wk, v };
-  }).filter(s => s.last || !s.t.repo).sort((a, b) => (b.ideas > 0) - (a.ideas > 0) || b.last - a.last);
-  let h = `<header class="hd"><h1>技術革新</h1><a class="aic" style="--c:#8A5BA0" href="../#" aria-label="省">${svg("sho")}</a></header>` + heatHtml(evs);
+    const v = es.map(e => e.v).find(Boolean) || "", wk = es.filter(e => e.t >= ws).length;
+    return { t, last, ideas: mine.length, v, wk, n: es.length };
+  }).filter(s => s.last || !s.t.repo).sort((a, b) => b.wk - a.wk || (b.ideas > 0) - (a.ideas > 0) || b.last - a.last);
+  let h = `<header class="hd"><h1>技術革新</h1><a class="aic" style="--c:#8A5BA0" href="../#" aria-label="省">${svg("sho")}</a></header>` + weekHtml(evs);
+  if (evs.length) h += `<div class="sec"><b>最新</b></div><div class="feed">` + evs.slice(0, 3).map(e => `<button class="fd" data-view="${e.tg}">${aic(tOf(e.tg))}${e.v ? `<span class="vc">${esc(e.v)}</span>` : ""}<span class="tx">${esc(e.tx)}</span><span class="ago">${ago(e.t)}</span></button>`).join("") + `</div>`;
   h += `<div class="sec"><b>候補</b><i>${open.length}</i></div>` + (open.length ? `<div class="ideas">${open.slice().sort((a, b) => b.u - a.u).map(x => ideaHtml(x, true)).join("")}</div>` : `<div class="emp">＋で挙げる</div>`);
-  h += `<div class="sec"><b>対象</b></div><div class="tiles">` + stat.map(s => `<button class="tile${!s.ideas && s.last < four ? " quiet" : ""}" data-view="${s.t.id}">${aic(s.t)}<div class="nm">${esc(s.t.name)}</div><div class="vr">${esc(s.v) || "&nbsp;"}</div><div class="spk">${s.wk.map(b => `<i class="${b ? "on" : ""}"></i>`).join("")}</div>${s.ideas ? `<span class="badge">${s.ideas}</span>` : ""}</button>`).join("") + `</div>`;
+  h += `<div class="sec"><b>アプリ</b></div><div class="tiles">` + stat.map(s => {
+    const vn = s.v ? s.v.replace(/^([a-z]+)/i, '<small>$1</small>') : (s.n ? s.n : "");
+    return `<button class="tile${!s.wk && !s.ideas && now() - s.last > 21 * DAY ? " quiet" : ""}" data-view="${s.t.id}">${aic(s.t)}<div class="nm">${esc(s.t.name)}</div><div class="lv">${vn || "&nbsp;"}</div>${s.wk ? `<span class="up">+${s.wk}</span>` : ""}${s.ideas ? `<span class="badge">${s.ideas}</span>` : ""}</button>`;
+  }).join("") + `</div>`;
   return h;
 }
 function renderTarget(id){
@@ -269,7 +305,10 @@ function renderTarget(id){
   const ev = es.map(e => ({ t: e.t, v: verOf(e.m), tx: textOf(e.m) })).concat(mine.filter(x => x.state === "done" && x.done).map(x => ({ t: x.done, v: "", tx: x.name, me: 1 }))).sort((a, b) => b.t - a.t);
   const v = es.map(e => verOf(e.m)).find(Boolean) || "";
   let h = `<header class="hd"><button class="back" data-home aria-label="戻る">${svg("back", 2.4)}</button>${aic(t)}<h1>${esc(t.name)}<small>${esc(v)}${ev.length ? (v ? "　" : "") + ev.length + "回" : ""}</small></h1></header>`;
-  h += heatHtml(ev);
+  const ws = weekStart(now()), W = 12, cnt = Array(W).fill(0);
+  ev.forEach(e => { const k = Math.floor((ws - weekStart(e.t)) / (7 * DAY)); if (k >= 0 && k < W) cnt[W - 1 - k]++; });
+  const mx = Math.max(1, ...cnt);
+  h += `<div class="card"><div class="hero"><b>${cnt[W - 1]}</b><span>今週の改良</span><em>先週 ${cnt[W - 2]}</em></div><div class="bars">${cnt.map((n, i) => `<div class="${i === W - 1 ? "td" : ""}"><i class="${n ? "" : "z"}" style="height:${Math.round(n / mx * 100)}%"></i><small>${n || ""}</small></div>`).join("")}</div></div>`;
   h += `<div class="sec"><b>候補</b><i>${open.length}</i></div>` + (open.length ? `<div class="ideas">${open.map(x => ideaHtml(x, false)).join("")}</div>` : `<div class="emp">＋で挙げる</div>`);
   if (ev.length) {
     const shown = UI.all ? ev : ev.slice(0, 30); let last = "";
