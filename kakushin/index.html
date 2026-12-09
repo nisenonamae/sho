@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>技術革新</title>
-<meta name="theme-color" content="#1F2A44">
+<meta name="theme-color" content="#F6F3EC">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -12,315 +12,296 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F6F3EC;--white:#fff;--ink:#26221E;--sub:#6E665C;--faint:#B3AA9C;--rule:#DCD5C7;--well:#ECE6DA;--gold:#C9952B;
---k-make:#3E5FA8;--k-buy:#B07D2B;--k-chg:#3F7D63;--k-quit:#56607A;--k-try:#7B5BA6;--k-fix:#B5473A}
+:root{--paper:#F6F3EC;--white:#fff;--ink:#26221E;--sub:#6E665C;--faint:#B3AA9C;--rule:#DCD5C7;--well:#ECE6DA;--hot:#3E8E5E}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:"M PLUS Rounded 1c","Hiragino Sans","Noto Sans JP",sans-serif;font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
-button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--k-make);outline-offset:2px}
-#app{max-width:640px;margin:0 auto;padding:0 16px calc(6rem + env(safe-area-inset-bottom))}
-.hd{display:flex;align-items:center;justify-content:space-between;padding:1rem 0 .7rem;border-bottom:2px solid var(--ink);margin-bottom:1rem}
-.hd h1{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:.06em}
-.hd a{display:block;width:38px;height:38px;border-radius:11px;background:#8A5BA0;color:#fff;display:grid;place-items:center}
-.card{background:var(--white);border:1.5px solid var(--rule);border-radius:20px;padding:1rem}
-/* 上の看板 */
-.hero{display:flex;gap:1rem;align-items:center}
-.big{flex:0 0 auto;text-align:center;min-width:84px}
-.big b{display:block;font-size:2.9rem;font-weight:800;line-height:1}.big small{font-size:.75rem;color:var(--sub);font-weight:700}
-.week{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.wd{display:flex;flex-direction:column;align-items:center;gap:3px}
-.wd .cell{width:100%;aspect-ratio:1/1.35;border-radius:9px;background:var(--well);display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:2px;padding:3px 0}
-.wd .cell i{width:68%;height:7px;border-radius:3px;background:var(--kc)}
-.wd.today .cell{box-shadow:inset 0 0 0 2px var(--ink)}
-.wd small{font-size:.66rem;color:var(--sub);font-weight:700}
-.wtime{margin-top:.6rem;display:flex;justify-content:flex-end}
-.pill{border:1.5px solid var(--ink);border-radius:999px;padding:.05rem .7rem;font-size:.78rem;font-weight:800}
-.sec{margin:1.4rem 0 .55rem;display:flex;align-items:center;gap:.5rem}
-.sec b{font-size:1rem;font-weight:800}.sec i{font-style:normal;font-size:.78rem;color:var(--sub);font-weight:700}
-/* 種類のアイコン */
-.ic{flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:var(--kc);color:#fff;display:grid;place-items:center}
-.ic svg{width:58%;height:58%}
-.k-make{--kc:var(--k-make)}.k-buy{--kc:var(--k-buy)}.k-chg{--kc:var(--k-chg)}.k-quit{--kc:var(--k-quit)}.k-try{--kc:var(--k-try)}.k-fix{--kc:var(--k-fix)}
-/* 工房 */
-.benches{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
-.bt{position:relative;background:var(--white);border:1.5px solid var(--rule);border-radius:20px;padding:.75rem .4rem .6rem;display:flex;flex-direction:column;align-items:center;gap:.35rem;cursor:pointer;min-height:176px}
-.bt.on{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
-.bt.empty{border-style:dashed;background:transparent;cursor:default;justify-content:center;color:var(--faint)}
-.bt.empty svg{width:30px;height:30px;opacity:.6}
-.rg{position:relative;width:92px;height:92px}
-.rg>svg{position:absolute;inset:0}
-.rg .ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:14px}
-.rg .pc{position:absolute;right:-6px;top:-4px;background:var(--ink);color:#fff;border-radius:999px;font-size:.72rem;font-weight:800;padding:.05rem .45rem}
-.bt .nm{font-size:.8rem;font-weight:800;line-height:1.35;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.2em}
-.play{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:var(--white);display:grid;place-items:center;cursor:pointer;padding:0}
-.play svg{width:15px;height:15px}
-.play.run{background:var(--ink);color:#fff;animation:pulse 2s ease-in-out infinite}
-.rt{font-size:.68rem;font-weight:800;color:var(--sub);height:1em;line-height:1}
-@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(38,34,30,.1)}}
-@media (prefers-reduced-motion:reduce){.play.run,.tile.ripe .ic::after{animation:none}}
-/* 開いた作業台 */
-.desk{margin-top:.55rem;background:var(--white);border:1.5px solid var(--ink);border-radius:20px;padding:.8rem}
-.desk h3{margin:0 0 .4rem;font-size:1rem;font-weight:800;display:flex;gap:.5rem;align-items:center}
-.desk h3 .ic{width:30px;height:30px;border-radius:9px}
-.seg{display:flex;gap:4px;margin:.2rem 0 .6rem}.seg i{flex:1;height:8px;border-radius:4px;background:var(--well)}.seg i.ok{background:var(--ink)}
-.steps{list-style:none;margin:0;padding:0}
-.steps li{display:flex;align-items:center;gap:.55rem;padding:.28rem 0}
-.steps li button.ck{flex:0 0 auto;width:28px;height:28px;border-radius:9px;border:2px solid var(--ink);background:var(--white);cursor:pointer;display:grid;place-items:center;padding:0}
-.steps li.ok button.ck{background:var(--ink);color:#fff}
-.steps li span{flex:1;font-size:.92rem}.steps li.ok span{color:var(--faint);text-decoration:line-through}
-.x{border:0;background:none;color:var(--faint);cursor:pointer;font-size:1.05rem;padding:.1rem .3rem;line-height:1}
-.fi{display:block;width:100%;border:1.5px solid var(--rule);border-radius:12px;background:var(--paper);padding:.55rem .7rem;font-size:.92rem}
-.row{display:flex;gap:.45rem;margin-top:.65rem;align-items:center}
-.btn{border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:.45rem 1.1rem;font-weight:800;font-size:.88rem;cursor:pointer}
-.btn.gh{background:transparent;color:var(--ink)}.btn:disabled{opacity:.3;cursor:default}
-.row .sp{flex:1}.row .tm{font-size:.75rem;color:var(--sub);font-weight:700}
-/* 熟した・熟成中 */
+body{background:var(--paper);color:var(--ink);font-family:"M PLUS Rounded 1c","Hiragino Sans","Noto Sans JP",sans-serif;font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid #3E5FA8;outline-offset:2px}
+#app{max-width:640px;margin:0 auto;padding:0 16px calc(6.5rem + env(safe-area-inset-bottom))}
+.hd{display:flex;align-items:center;gap:.7rem;padding:1rem 0 .7rem;border-bottom:2px solid var(--ink);margin-bottom:1rem;min-height:66px}
+.hd h1{flex:1;margin:0;font-size:1.45rem;font-weight:800;letter-spacing:.05em;line-height:1.2}
+.hd h1 small{display:block;font-size:.72rem;color:var(--sub);font-weight:700;letter-spacing:0}
+.back{border:0;background:var(--well);border-radius:12px;width:40px;height:40px;cursor:pointer;display:grid;place-items:center}
+.back svg{width:20px;height:20px}
+.hd .aic{width:44px;height:44px}
+.card{background:var(--white);border:1.5px solid var(--rule);border-radius:20px;padding:.9rem}
+.heat{display:flex;gap:.9rem;align-items:flex-end}
+.big{flex:0 0 auto;text-align:center;min-width:64px}
+.big b{display:block;font-size:2.6rem;font-weight:800;line-height:1}
+.big small{font-size:.72rem;color:var(--sub);font-weight:800}
+.grid{flex:1;display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;min-width:0}
+.grid i{display:block;aspect-ratio:1;border-radius:3px;background:var(--well)}
+.grid i.l1{background:#BFDDC8}.grid i.l2{background:#7DBE93}.grid i.l3{background:#3E8E5E}.grid i.l4{background:#1F5C38}
+.grid i.td{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.grid i.fut{visibility:hidden}
+.sec{margin:1.3rem 0 .55rem;display:flex;align-items:center;gap:.5rem}
+.sec b{font-size:1rem;font-weight:800}.sec i{font-style:normal;font-size:.78rem;color:var(--sub);font-weight:800}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
 @media (min-width:560px){.tiles{grid-template-columns:repeat(5,1fr)}}
-.tile{position:relative;background:var(--white);border:1.5px solid var(--rule);border-radius:16px;padding:.6rem .3rem .45rem;display:flex;flex-direction:column;align-items:center;gap:.35rem;cursor:pointer;width:100%}
-.tile .ic{position:relative;width:48px;height:48px;border-radius:14px}
-.tile .nm{font-size:.72rem;font-weight:700;line-height:1.3;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.6em;word-break:break-all}
-.tile.ripe{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.tile.ripe .ic::after{content:"";position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;animation:pop 2.4s ease-in-out infinite}
-@keyframes pop{50%{transform:scale(1.25)}}
-.tile.raw{background:transparent}
-.tile.raw .ic{background:var(--well);color:var(--faint);overflow:hidden}
-.tile.raw .ic .fill{position:absolute;left:0;right:0;bottom:0;background:var(--kc);opacity:.55}
-.tile.raw .ic svg{position:relative}
-.tile.raw .nm{color:var(--sub);font-weight:400}
-.tile .lf{font-size:.66rem;font-weight:800;color:var(--sub);line-height:1}
-.tile.sel{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
-.act{grid-column:1/-1;display:flex;gap:.45rem;align-items:center;background:var(--white);border:1.5px solid var(--ink);border-radius:16px;padding:.55rem .7rem}
-.act .nm2{flex:1;font-weight:800;font-size:.9rem;line-height:1.35}
-.emp{font-size:.82rem;color:var(--faint);padding:.2rem .2rem}
-/* 系譜 */
-.tl{position:relative;padding-left:4px}
-.tl::before{content:"";position:absolute;left:25px;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--rule)}
-.ev{position:relative;display:flex;align-items:center;gap:.75rem;padding:.3rem 0}
-.ev .ic{width:44px;height:44px;border:3px solid var(--paper);box-sizing:content-box;margin-left:-3px}
-.ev .nm{flex:1;font-weight:800;font-size:.92rem;line-height:1.35}
-.ev .tm{font-size:.72rem;color:var(--sub);font-weight:700;white-space:nowrap}
-.dt{position:relative;margin:.5rem 0 .15rem 52px;font-size:.75rem;font-weight:800;color:var(--sub)}
-.more{border:0;background:none;color:var(--sub);font-size:.8rem;text-decoration:underline;cursor:pointer;padding:.4rem 0 0 52px}
-/* 挙げる */
+.tile{position:relative;background:var(--white);border:1.5px solid var(--rule);border-radius:16px;padding:.6rem .3rem .45rem;display:flex;flex-direction:column;align-items:center;gap:.25rem;cursor:pointer;width:100%}
+.tile .nm{font-size:.72rem;font-weight:800;line-height:1.25;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tile .vr{font-size:.66rem;color:var(--sub);font-weight:700;line-height:1}
+.tile .badge{position:absolute;right:6px;top:6px;min-width:20px;height:20px;border-radius:10px;background:#C9952B;color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.tile .spk{display:flex;gap:2px;width:72%;margin-top:.15rem}.tile .spk i{flex:1;height:4px;border-radius:2px;background:var(--well)}.tile .spk i.on{background:var(--hot)}
+.tile.quiet{opacity:.55}
+.aic{position:relative;width:48px;height:48px;border-radius:14px;overflow:hidden;background:var(--c,#8A8275);display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.2rem;flex:0 0 auto}
+.aic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aic svg{width:58%;height:58%}
+.ideas{display:grid;gap:.45rem}
+.idea{display:flex;align-items:center;gap:.65rem;background:var(--white);border:1.5px solid var(--rule);border-radius:16px;padding:.55rem .6rem;cursor:pointer;width:100%;text-align:left}
+.idea .aic{width:38px;height:38px;border-radius:11px;font-size:.95rem}
+.idea .nm{flex:1;min-width:0;font-weight:800;font-size:.92rem;line-height:1.35}
+.idea.done .nm{color:var(--faint);text-decoration:line-through}
+.mring{flex:0 0 auto;width:34px;height:34px;position:relative}
+.mring b{position:absolute;inset:0;display:grid;place-items:center;font-size:.62rem;font-weight:800}
+.emp{font-size:.82rem;color:var(--faint);padding:.2rem}
+.open{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink);cursor:default;flex-wrap:wrap}
+.det{flex-basis:100%;padding:.3rem .1rem 0}
+.seg{display:flex;gap:4px;margin:.1rem 0 .5rem}.seg i{flex:1;height:7px;border-radius:4px;background:var(--well)}.seg i.ok{background:var(--ink)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:.55rem;padding:.22rem 0}
+.steps li button.ck{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--ink);background:var(--white);cursor:pointer;display:grid;place-items:center;padding:0}
+.steps li button.ck svg{width:15px;height:15px}
+.steps li.ok button.ck{background:var(--ink);color:#fff}
+.steps li span{flex:1;font-size:.9rem}.steps li.ok span{color:var(--faint);text-decoration:line-through}
+.x{border:0;background:none;color:var(--faint);cursor:pointer;font-size:1.05rem;padding:.1rem .35rem;line-height:1}
+.fi{display:block;width:100%;border:1.5px solid var(--rule);border-radius:12px;background:var(--paper);padding:.5rem .7rem;font-size:.92rem}
+.row{display:flex;gap:.45rem;margin-top:.6rem;align-items:center}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:800;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.btn svg{width:16px;height:16px}
+.btn.gh{background:transparent;color:var(--ink)}.btn.ai{background:#D97B4A;border-color:#D97B4A}
+.row .sp{flex:1}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:var(--rule)}
+.ev{position:relative;display:flex;align-items:flex-start;gap:.7rem;padding:.35rem 0}
+.ev .dot{flex:0 0 auto;width:40px;display:flex;justify-content:center;padding-top:.15rem}
+.ev .dot span{min-width:36px;height:22px;border-radius:11px;background:var(--ink);color:#fff;font-size:.66rem;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.ev .dot span.me{background:#C9952B}
+.ev .dot span svg{width:12px;height:12px}
+.ev .tx{flex:1;min-width:0;font-size:.86rem;line-height:1.45}
+.ev .tx .m{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}.ev.full .tx .m{-webkit-line-clamp:unset}
+.ev .tx small{display:block;font-size:.68rem;color:var(--sub);font-weight:700}
+.more{border:0;background:none;color:var(--sub);font-size:.8rem;text-decoration:underline;cursor:pointer;padding:.5rem 0 0 52px}
 .fab{position:fixed;right:max(18px,calc(50vw - 302px));bottom:calc(18px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:20px;border:0;background:var(--ink);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(38,34,30,.28);z-index:9;display:grid;place-items:center}
 .fab svg{width:30px;height:30px}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--white);border-radius:22px 22px 0 0;padding:1rem 16px calc(1rem + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;box-shadow:0 -8px 28px rgba(38,34,30,.2)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--white);border-radius:22px 22px 0 0;padding:1rem 16px calc(1rem + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;box-shadow:0 -8px 28px rgba(38,34,30,.2);max-height:86vh;overflow:auto}
 .shade{position:fixed;inset:0;background:rgba(38,34,30,.3);z-index:9}
-.kinds{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;margin:.8rem 0}
-.kinds button{border:2px solid transparent;background:none;border-radius:16px;padding:.3rem 0;cursor:pointer;display:grid;justify-items:center;gap:.2rem;font-size:.7rem;font-weight:700;color:var(--sub)}
-.kinds button .ic{width:46px;height:46px;opacity:.35;transition:opacity .15s,transform .15s}
-.kinds button[aria-pressed="true"]{color:var(--ink)}
-.kinds button[aria-pressed="true"] .ic{opacity:1;transform:scale(1.08)}
-.long{display:flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--sub);margin-bottom:.7rem}
-.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:.45rem 1.1rem;font-weight:800;font-size:.92rem;z-index:20;display:flex;gap:.5rem;align-items:center}
+.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin:.8rem 0}
+.pick button{border:2px solid transparent;background:none;border-radius:14px;padding:.3rem 0 .2rem;cursor:pointer;display:grid;justify-items:center;gap:.15rem;font-size:.64rem;font-weight:800;color:var(--sub);min-width:0}
+.pick button span.n{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.pick button .aic{width:40px;height:40px;border-radius:12px;opacity:.4;transition:opacity .15s,transform .15s}
+.pick button[aria-pressed="true"]{color:var(--ink)}.pick button[aria-pressed="true"] .aic{opacity:1;transform:scale(1.08)}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:.45rem 1.1rem;font-weight:800;font-size:.92rem;z-index:20}
 .foot{display:flex;justify-content:space-between;font-size:.66rem;color:var(--faint);margin-top:1.6rem}
-.foot .err{color:var(--k-fix)}
-.conn{background:var(--white);border:1.5px dashed var(--k-fix);border-radius:12px;padding:.7rem;margin-top:1rem;font-size:.85rem}
+.foot .err{color:#B5473A}
 </style>
 </head>
 <body>
-<div id="app">
-  <header class="hd"><h1>技術革新</h1><a href="../#" aria-label="省へ" id="to-sho"></a></header>
-  <div id="hero"></div>
-  <div id="bench-sec"></div>
-  <div id="ripe-sec"></div>
-  <div id="raw-sec"></div>
-  <div id="tl-sec"></div>
-  <div id="conn-sec"></div>
-  <div class="foot"><span id="saved"></span><span id="ver"></span></div>
-</div>
+<div id="app"></div>
 <button class="fab" id="fab" aria-label="挙げる"></button>
 <div id="sheet-host"></div>
 <script>
 "use strict";
 (function(){
-/* 技術革新:思いついたら挙げる → 一晩熟す → 工房(3つまで)で手順を進める → 年表に発明として積む。
-   データは notion-daily の roadmap/apps/kakushin/data.json。トークンはほかのアプリ(同じ nisenonamae.github.io)のものを借りる。 */
-const APP_VERSION = "2026-12-09 v2";
+/* 技術革新:直したいことを対象(アプリ・道具・やり方)ごとに挙げて手順で進める。
+   各アプリの版の履歴(GitHub のコミット)を読み、何も書かなくても系譜と草ができる。
+   データは notion-daily の roadmap/apps/kakushin/data.json。トークンはほかのアプリのものを借りる。 */
+const APP_VERSION = "2026-12-09 v3";
 const DATA_PATH = "roadmap/apps/kakushin/data.json";
-const K_DATA = "kakushin-data", K_CONN = "kakushin-conn", K_UI = "kakushin-ui";
-const BENCH = 3;               // 同時に進めるのは3つまで(Personal Kanban の目安)
-const DAY = 86400000;
-const KINDS = [
-  { id: "make", ch: "作", name: "作る" }, { id: "buy", ch: "買", name: "買う" }, { id: "chg", ch: "変", name: "変える" },
-  { id: "quit", ch: "止", name: "やめる" }, { id: "try", ch: "試", name: "試す" }, { id: "fix", ch: "直", name: "直す" }];
-const kindOf = id => KINDS.find(k => k.id === id) || KINDS[0];
-
+const K_DATA = "kakushin-data", K_CONN = "kakushin-conn", K_UI = "kakushin-ui", K_LOG = "kakushin-log2";
+const DAY = 86400000, WEEKS = 18;
+const PAGES = "https://nisenonamae.github.io/";
+// 対象:repo があるものは版の履歴を読む。同じ repo の中は頭の言葉で分ける
+const TARGETS = [
+  { id: "roadmap", name: "行軍表", repo: "roadmap", c: "#2F4F8A" },
+  { id: "anki2", name: "Anki2", repo: "anki2", c: "#B5473A" },
+  { id: "sho", name: "省", repo: "sho", c: "#26221E", skip: /^(史記|技術革新)\s/ },
+  { id: "kokuryoku", name: "国力年報", repo: "kokuryoku", c: "#7A5B2E" },
+  { id: "shiki", name: "史記", repo: "sho", only: /^史記\s/, c: "#5B4A3A", icon: "sho/shiki/icon-192.png" },
+  { id: "kakushin", name: "技術革新", repo: "sho", only: /^技術革新\s/, c: "#1F2A44", icon: "sho/kakushin/icon-192.png" },
+  { id: "seisakushitsu", name: "制作室", repo: "seisakushitsu", c: "#8A5BA0" },
+  { id: "sekisho", name: "関所", repo: "yt-sieve-", c: "#3F7D63" },
+  { id: "jinko", name: "人工反射", repo: "jinko", c: "#B07D2B" },
+  { id: "taikei", name: "大計", repo: "taikei", c: "#3E5FA8" },
+  { id: "soroban", name: "そろばん", repo: "soroban", c: "#7A4F2E" },
+  { id: "meihitsu", name: "瞑筆", repo: "meihitsu", c: "#4E5D73" },
+  { id: "shokutaku", name: "食卓", repo: "shokutaku", c: "#C06A3A" },
+  { id: "shian", name: "思案", repo: "shian", c: "#5E7FA8" },
+  { id: "tanren", name: "鍛錬", repo: "Tanren", c: "#3F7D63" },
+  { id: "tejunroku", name: "手順録", repo: "tejunroku", c: "#56607A" },
+  { id: "lens", name: "レンズ", repo: "lens", c: "#7B5BA6" },
+  { id: "pomodoro", name: "ポモドーロ", repo: "pomodoro", c: "#B5473A" },
+  { id: "katsuryoku", name: "活力", repo: "katsuryoku", c: "#C9952B" },
+  { id: "kenseiin", name: "憲政院", repo: "kenseiin", c: "#5B4A3A" },
+  { id: "eiten", name: "栄典", repo: "eiten", c: "#A88A2E" },
+  { id: "mathrange", name: "演習範囲", repo: "math-range", c: "#2F4F8A" },
+  { id: "cards", name: "カードづくり", c: "#B5473A", ic: "cards" },
+  { id: "tool", name: "道具", c: "#B07D2B", ic: "tool" },
+  { id: "way", name: "やり方", c: "#3F7D63", ic: "way" }];
+const tOf = id => TARGETS.find(t => t.id === id) || TARGETS.find(t => t.id === "way");
+const SV = {
+  plus: '<path d="M12 5v14M5 12h14"/>', back: '<path d="M15 6l-6 6 6 6"/>', check: '<path d="M5 12l5 5L20 7"/>',
+  ai: '<path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+  cards: '<rect x="4" y="6" width="13" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/>',
+  tool: '<circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><path d="M17 17H6V3H4"/><path d="M6 5l14 1-1 7H6"/>',
+  way: '<path d="M7 10h14l-4-4"/><path d="M17 14H3l4 4"/>',
+  sho: '<path d="M4 7h9M17 7h3M4 17h4M12 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'
+};
+const svg = (k, sw) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw || 2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SV[k]}</svg>`;
 const lsGet = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function aic(t){
+  const src = t.icon ? PAGES + t.icon : t.repo ? PAGES + t.repo + "/icon-192.png" : "";
+  const inner = t.ic ? svg(t.ic) : esc(t.name.slice(0, 1));
+  return `<span class="aic" style="--c:${t.c}">${inner}${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
+}
 const $ = id => document.getElementById(id);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const now = () => Date.now();
+const ymd = t => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const md = t => { const d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate(); };
+const day0 = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const weekStart = t => { const d = day0(t); return d - ((new Date(d).getDay() + 6) % 7) * DAY; };
 
 let D = normData(lsGet(K_DATA, null));
-let UI = Object.assign({ open: null, tlAll: false }, lsGet(K_UI, {}));
+let UI = Object.assign({ view: "home", open: null }, lsGet(K_UI, {}));
+let LOG = lsGet(K_LOG, { at: 0, repos: {} });   // repo → [{t, m}]
 function normData(d){
   d = d && typeof d === "object" ? d : {};
   const items = Array.isArray(d.items) ? d.items.filter(x => x && x.id) : [];
-  items.forEach(x => { x.steps = Array.isArray(x.steps) ? x.steps : []; x.log = Array.isArray(x.log) ? x.log : []; x.u = x.u || x.at || 0; });
-  return { version: 1, items };
+  items.forEach(x => { x.steps = Array.isArray(x.steps) ? x.steps : []; x.u = x.u || x.at || 0;
+    if (!x.target) x.target = x.kind === "buy" ? "tool" : "way"; if (x.state === "doing") x.state = "idea"; });
+  return { version: 3, items };
 }
 const live = () => D.items.filter(x => !x.del);
 const byId = id => D.items.find(x => x.id === id);
-
-/* ───────── 計算 ───────── */
-const waitOf = x => x.kind === "fix" ? 0 : (x.wait || 1) * DAY;        // 直すは待たない
-const ripeAt = x => x.at + waitOf(x);
-const isRipe = x => now() >= ripeAt(x);
 const pct = x => x.steps.length ? Math.round(100 * x.steps.filter(s => s.ok).length / x.steps.length) : 0;
-const spent = (x, from, to) => {   // from〜to のあいだに使った時間(ミリ秒)
-  let t = 0; const lo = from || 0, hi = to || Infinity;
-  x.log.forEach(l => { const s = Math.max(l.s, lo), e = Math.min(l.e, hi); if (e > s) t += e - s; });
-  if (x.run) { const s = Math.max(x.run, lo), e = Math.min(now(), hi); if (e > s) t += e - s; }
-  return t;
-};
-const hm = ms => { const m = Math.round(ms / 60000); if (m < 60) return m + "分"; const h = Math.floor(m / 60); return h + "時間" + (m % 60 ? (m % 60) + "分" : ""); };
-const weekStart = () => { const d = new Date(); d.setHours(0, 0, 0, 0); const w = (d.getDay() + 6) % 7; return d.getTime() - w * DAY; };
-const ymd = t => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
-const md = t => { const d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate(); };
-const leftTxt = ms => { const h = Math.ceil(ms / 3600000); return h >= 48 ? "あと" + Math.ceil(ms / DAY) + "日" : "あと" + h + "時間"; };
+
+/* ───────── 版の履歴 ───────── */
+const PRE = "(?:(?:史記|技術革新|そろばん)\\s*)?";
+const VER = new RegExp("^" + PRE + "([a-z]{1,2}\\d+(?:\\.\\d+)*)[\\s:：]", "i");
+const VERX = new RegExp("^" + PRE + "[a-z]{1,2}\\d+(?:\\.\\d+)*[\\s:：]+", "i");
+const verOf = m => { const v = m.match(VER); return v ? v[1] : ""; };
+const textOf = m => m.replace(VERX, "").replace(/^Add files via upload$/, "ファイルを置き換え");
+function eventsOf(t){
+  if (!t.repo) return [];
+  return (LOG.repos[t.repo] || []).filter(e => !/^Merge /.test(e.m) && (!t.only || t.only.test(e.m)) && (!t.skip || !t.skip.test(e.m)));
+}
+function allEvents(){
+  const out = [];
+  TARGETS.forEach(t => eventsOf(t).forEach(e => out.push({ t: e.t })));
+  live().filter(x => x.state === "done" && x.done).forEach(x => out.push({ t: x.done }));
+  return out;
+}
+async function loadLog(force){
+  if (!NET.conn) return;
+  if (!force && now() - LOG.at < 10 * 60000) return;
+  const repos = [...new Set(TARGETS.filter(t => t.repo).map(t => t.repo))], c = NET.conn;
+  const page = (r, n) => fetch("https://api.github.com/repos/" + encodeURIComponent(c.owner) + "/" + encodeURIComponent(r) + "/commits?per_page=100&page=" + n, { headers: hdr(c), cache: "no-store" })
+    .then(x => x.ok ? x.json() : null).catch(() => null);
+  const one = async r => { let all = []; for (let n = 1; n <= 5; n++) { const j = await page(r, n); if (!Array.isArray(j)) return n === 1 ? null : all; all = all.concat(j); if (j.length < 100) break; } return all; };
+  const res = await Promise.all(repos.map(one));   // 1つのアプリにつき最大500版
+  repos.forEach((r, i) => { const j = res[i]; if (Array.isArray(j)) LOG.repos[r] = [...new Map(j.map(e => [e.sha, e])).values()].map(e => ({ t: Date.parse(e.commit.author.date), m: String(e.commit.message || "").split("\n")[0] })); });
+  LOG.at = now(); lsSet(K_LOG, LOG); render();
+}
 
 /* ───────── 変更 ───────── */
 function change(id, fn){ const x = byId(id); if (!x) return; fn(x); x.u = now(); commit(); }
-function stopRun(x){ if (x.run) { x.log.push({ s: x.run, e: now() }); x.run = 0; } }
-function add(name, kind, wait){
-  const t = now();
-  D.items.push({ id: uid(), name, kind, wait: kind === "buy" && wait > 1 ? wait : 1, at: t, state: "idea", steps: [], log: [], run: 0, u: t });
-  commit();
+function add(name, target){ const t = now(); const x = { id: uid(), name, target, state: "idea", steps: [], at: t, u: t }; D.items.push(x); UI.open = x.id; commit(); }
+function finish(id){ change(id, x => { x.state = "done"; x.done = now(); }); UI.open = null; render(); toast("完成"); burst(); }
+function promptOf(x){
+  const t = tOf(x.target), left = x.steps.filter(s => !s.ok);
+  return `【技術革新】${t.name}\n${x.name}` + (left.length ? "\n" + left.map(s => "- " + s.t).join("\n") : "");
 }
-function start(id){ UI.sel = null;
-  if (live().filter(x => x.state === "doing").length >= BENCH) return toast("工房がいっぱいです");
-  change(id, x => { x.state = "doing"; x.started = now(); }); UI.open = id; saveUi();
+async function copyAi(id){
+  const x = byId(id); if (!x) return; const s = promptOf(x);
+  try { await navigator.clipboard.writeText(s); toast("コピーしました"); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("コピーしました"); } catch (e2) {} ta.remove(); }
 }
-function toggleRun(id){
-  const t = now();
-  live().forEach(x => { if (x.run && x.id !== id) { stopRun(x); x.u = t; } });   // 測るのは1つだけ
-  change(id, x => { if (x.run) stopRun(x); else x.run = t; });
-}
-function finish(id){
-  change(id, x => { stopRun(x); x.state = "done"; x.done = now(); });
-  if (UI.open === id) { UI.open = null; saveUi(); }
-  toast("発明 ＋1"); burst();
-}
-function shelve(id){ change(id, x => { stopRun(x); x.state = "idea"; }); if (UI.open === id) { UI.open = null; saveUi(); } }
-function drop(id){ change(id, x => { stopRun(x); x.del = true; }); }
 
 /* ───────── 描く ───────── */
-const SVGP = {
-  make: '<path d="M11.4 10l-7.4 7.4a2.1 2.1 0 0 0 3 3l7.4-7.4"/><path d="M18.1 15.3l2.6-2.6a1 1 0 0 0 0-1.4l-7.6-7.6a1 1 0 0 0-1.4 0l-2.6 2.6a1 1 0 0 0 0 1.4l7.6 7.6a1 1 0 0 0 1.4 0z"/>',
-  buy: '<circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><path d="M17 17H6V3H4"/><path d="M6 5l14 1-1 7H6"/>',
-  chg: '<path d="M7 10h14l-4-4"/><path d="M17 14H3l4 4"/>',
-  quit: '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>',
-  try: '<path d="M9 3h6"/><path d="M10 9h4"/><path d="M10 3v6L6 20a.7.7 0 0 0 .5 1h11a.7.7 0 0 0 .5-1L14 9V3"/>',
-  fix: '<path d="M7 10h3V7L6.5 3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1-3 3l-6-6a6 6 0 0 1-8-8L7 10"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>', play: '<path d="M7 4v16l13-8z" fill="currentColor"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
-  check: '<path d="M5 12l5 5L20 7"/>', sho: '<path d="M4 7h9M17 7h3M4 17h4M12 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'
-};
-const svg = (k, sw) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw || 2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVGP[k]}</svg>`;
-const icon = (k, extra) => `<span class="ic k-${k.id}" title="${k.name}">${extra || ""}${svg(k.id)}</span>`;
-function ringSvg(p, color){
-  const r = 41, c = 2 * Math.PI * r, off = c * (1 - p / 100);
-  return `<svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="${r}" fill="none" stroke="#ECE6DA" stroke-width="7"/><circle cx="46" cy="46" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 46 46)"/></svg>`;
-}
-const KC = { make: "#3E5FA8", buy: "#B07D2B", chg: "#3F7D63", quit: "#56607A", try: "#7B5BA6", fix: "#B5473A" };
-
-function renderStat(){
-  const L = live(), ws = weekStart(), done = L.filter(x => x.state === "done");
-  const tday = ymd(now());
-  let w = "";
-  for (let i = 0; i < 7; i++) {
-    const t = ws + i * DAY, d = ymd(t), xs = done.filter(x => ymd(x.done) === d).slice(0, 6);
-    w += `<div class="wd${d === tday ? " today" : ""}"><div class="cell">${xs.map(x => `<i class="k-${x.kind}"></i>`).join("")}</div><small>${"月火水木金土日"[i]}</small></div>`;
+function heatHtml(evs){
+  const ws = weekStart(now()), start = ws - (WEEKS - 1) * 7 * DAY, cnt = {}, today = day0(now());
+  evs.forEach(e => { const k = ymd(e.t); cnt[k] = (cnt[k] || 0) + 1; });
+  let g = "";
+  for (let w = 0; w < WEEKS; w++) for (let d = 0; d < 7; d++) {
+    const t = start + (w * 7 + d) * DAY, n = cnt[ymd(t)] || 0;
+    const l = n === 0 ? "" : n < 2 ? "l1" : n < 4 ? "l2" : n < 8 ? "l3" : "l4";
+    g += `<i class="${l}${t === today ? " td" : ""}${t > today ? " fut" : ""}" title="${md(t)} ${n}"></i>`;
   }
-  const t = L.reduce((a, x) => a + spent(x, ws), 0);
-  $("hero").innerHTML = `<div class="card"><div class="hero"><div class="big"><b>${done.length}</b><small>発明</small></div><div class="week">${w}</div></div>
-    <div class="wtime"><span class="pill">今週 ${hm(t)}</span></div></div>`;
+  const wk = evs.filter(e => e.t >= ws).length;
+  return `<div class="card"><div class="heat"><div class="big"><b>${wk}</b><small>今週</small></div><div class="grid">${g}</div></div></div>`;
 }
-function renderBenches(){
-  const doing = live().filter(x => x.state === "doing").sort((a, b) => (a.started || 0) - (b.started || 0));
-  let h = `<div class="sec"><b>工房</b><i>${doing.length}/${BENCH}</i></div><div class="benches">`;
-  doing.forEach(x => {
-    const k = kindOf(x.kind), p = pct(x);
-    h += `<div class="bt${UI.open === x.id ? " on" : ""}" data-open="${x.id}" role="button" tabindex="0" aria-expanded="${UI.open === x.id}">
-      <div class="rg">${ringSvg(p, KC[k.id])}${icon(k)}<span class="pc">${p}%</span></div>
-      <div class="nm">${esc(x.name)}</div>
-      <button class="play${x.run ? " run" : ""}" data-run="${x.id}" aria-label="${x.run ? "止める" : "測る"}">${svg(x.run ? "stop" : "play")}</button>
-      <div class="rt">${x.run ? hm(spent(x)) : ""}</div></div>`;
-  });
-  for (let i = doing.length; i < BENCH; i++) h += `<div class="bt empty">${svg("plus", 1.5)}</div>`;
-  h += `</div>`;
-  const x = doing.find(d => d.id === UI.open);
-  if (x) {
-    const k = kindOf(x.kind), p = pct(x);
-    h += `<div class="desk"><h3>${icon(k)}<span>${esc(x.name)}</span></h3>
-      <div class="seg">${x.steps.map(s => `<i class="${s.ok ? "ok" : ""}"></i>`).join("")}</div>
-      <ul class="steps">` + x.steps.map(s => `<li class="${s.ok ? "ok" : ""}"><button class="ck" data-ck="${x.id}:${s.id}" aria-label="済み">${s.ok ? svg("check", 3) : ""}</button><span>${esc(s.t)}</span><button class="x" data-sdel="${x.id}:${s.id}" aria-label="消す">×</button></li>`).join("") + `</ul>
-      <input class="fi" data-sadd="${x.id}" placeholder="手順を足す(1〜2日で終わる大きさ)" enterkeyhint="enter" style="margin-top:.45rem">
-      <div class="row"><button class="btn" data-fin="${x.id}" ${x.steps.length && p < 100 ? "disabled" : ""}>完成</button><button class="btn gh" data-shelf="${x.id}">戻す</button><span class="sp"></span><span class="tm">${hm(spent(x))}</span><button class="x" data-drop="${x.id}" aria-label="捨てる">×</button></div></div>`;
+function ringMini(p){
+  const r = 14, c = 2 * Math.PI * r, off = c * (1 - p / 100);
+  return `<span class="mring"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="${r}" fill="none" stroke="#ECE6DA" stroke-width="4"/><circle cx="17" cy="17" r="${r}" fill="none" stroke="#26221E" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 17 17)"/></svg><b>${p}</b></span>`;
+}
+function ideaHtml(x, showIcon){
+  const t = tOf(x.target), p = pct(x), open = UI.open === x.id;
+  let h = `<div class="idea${open ? " open" : ""}${x.state === "done" ? " done" : ""}" data-open="${x.id}" role="button" tabindex="0">${showIcon ? aic(t) : ""}<div class="nm">${esc(x.name)}</div>${x.steps.length ? ringMini(p) : ""}`;
+  if (open) {
+    h += `<div class="det">` + (x.steps.length ? `<div class="seg">${x.steps.map(s => `<i class="${s.ok ? "ok" : ""}"></i>`).join("")}</div>` : "") +
+      `<ul class="steps">` + x.steps.map(s => `<li class="${s.ok ? "ok" : ""}"><button class="ck" data-ck="${x.id}:${s.id}" aria-label="済み">${s.ok ? svg("check", 3) : ""}</button><span>${esc(s.t)}</span><button class="x" data-sdel="${x.id}:${s.id}" aria-label="消す">×</button></li>`).join("") + `</ul>
+      <input class="fi" data-sadd="${x.id}" placeholder="手順" enterkeyhint="enter" style="margin-top:.35rem">
+      <div class="row"><button class="btn ai" data-ai="${x.id}">${svg("ai")}Claude</button>${x.state === "done" ? `<button class="btn gh" data-reopen="${x.id}">戻す</button>` : `<button class="btn" data-fin="${x.id}">完成</button>`}<span class="sp"></span><button class="x" data-drop="${x.id}" aria-label="消す">×</button></div></div>`;
   }
-  $("bench-sec").innerHTML = h;
+  return h + `</div>`;
 }
-function renderIdeas(){
-  const ideas = live().filter(x => x.state === "idea");
-  const ripe = ideas.filter(isRipe).sort((a, b) => ripeAt(a) - ripeAt(b));
-  const raw = ideas.filter(x => !isRipe(x)).sort((a, b) => ripeAt(a) - ripeAt(b));
-  const full = live().filter(x => x.state === "doing").length >= BENCH;
-  let h = `<div class="sec"><b>熟した</b><i>${ripe.length}</i></div>`;
-  if (!ripe.length) h += `<div class="emp">まだありません</div>`;
-  else {
-    h += `<div class="tiles">`;
-    let selRow = -1; const cols = innerWidth >= 560 ? 5 : 4;
-    ripe.forEach((x, i) => {
-      h += `<button class="tile ripe${UI.sel === x.id ? " sel" : ""}" data-sel="${x.id}">${icon(kindOf(x.kind))}<div class="nm">${esc(x.name)}</div></button>`;
-      if (UI.sel === x.id) selRow = Math.floor(i / cols);
-      const endRow = (i + 1) % cols === 0 || i === ripe.length - 1;
-      if (endRow && selRow === Math.floor(i / cols)) {
-        const s = byId(UI.sel);
-        h += `<div class="act">${icon(kindOf(s.kind))}<div class="nm2">${esc(s.name)}</div><button class="btn" data-start="${s.id}" ${full ? "disabled" : ""}>${full ? "工房が満杯" : "着手"}</button><button class="x" data-drop="${s.id}" aria-label="捨てる">×</button></div>`;
-        selRow = -1;
-      }
-    });
-    h += `</div>`;
+function renderHome(){
+  const evs = allEvents(), ws = weekStart(now()), open = live().filter(x => x.state !== "done");
+  const four = ws - 3 * 7 * DAY;
+  const stat = TARGETS.map(t => {
+    const es = eventsOf(t).concat(live().filter(x => x.target === t.id && x.state === "done" && x.done).map(x => ({ t: x.done })));
+    const mine = open.filter(x => x.target === t.id);
+    const last = Math.max(0, ...es.map(e => e.t), ...mine.map(x => x.u));
+    const wk = [0, 1, 2, 3].map(i => es.some(e => e.t >= four + i * 7 * DAY && e.t < four + (i + 1) * 7 * DAY));
+    const v = eventsOf(t).map(e => verOf(e.m)).find(Boolean) || "";
+    return { t, last, ideas: mine.length, wk, v };
+  }).filter(s => s.last || !s.t.repo).sort((a, b) => (b.ideas > 0) - (a.ideas > 0) || b.last - a.last);
+  let h = `<header class="hd"><h1>技術革新</h1><a class="aic" style="--c:#8A5BA0" href="../#" aria-label="省">${svg("sho")}</a></header>` + heatHtml(evs);
+  h += `<div class="sec"><b>候補</b><i>${open.length}</i></div>` + (open.length ? `<div class="ideas">${open.slice().sort((a, b) => b.u - a.u).map(x => ideaHtml(x, true)).join("")}</div>` : `<div class="emp">＋で挙げる</div>`);
+  h += `<div class="sec"><b>対象</b></div><div class="tiles">` + stat.map(s => `<button class="tile${!s.ideas && s.last < four ? " quiet" : ""}" data-view="${s.t.id}">${aic(s.t)}<div class="nm">${esc(s.t.name)}</div><div class="vr">${esc(s.v) || "&nbsp;"}</div><div class="spk">${s.wk.map(b => `<i class="${b ? "on" : ""}"></i>`).join("")}</div>${s.ideas ? `<span class="badge">${s.ideas}</span>` : ""}</button>`).join("") + `</div>`;
+  return h;
+}
+function renderTarget(id){
+  const t = tOf(id), es = eventsOf(t), mine = live().filter(x => x.target === id);
+  const open = mine.filter(x => x.state !== "done").sort((a, b) => b.u - a.u);
+  const ev = es.map(e => ({ t: e.t, v: verOf(e.m), tx: textOf(e.m) })).concat(mine.filter(x => x.state === "done" && x.done).map(x => ({ t: x.done, v: "", tx: x.name, me: 1 }))).sort((a, b) => b.t - a.t);
+  const v = es.map(e => verOf(e.m)).find(Boolean) || "";
+  let h = `<header class="hd"><button class="back" data-home aria-label="戻る">${svg("back", 2.4)}</button>${aic(t)}<h1>${esc(t.name)}<small>${esc(v)}${ev.length ? (v ? "　" : "") + ev.length + "回" : ""}</small></h1></header>`;
+  h += heatHtml(ev);
+  h += `<div class="sec"><b>候補</b><i>${open.length}</i></div>` + (open.length ? `<div class="ideas">${open.map(x => ideaHtml(x, false)).join("")}</div>` : `<div class="emp">＋で挙げる</div>`);
+  if (ev.length) {
+    const shown = UI.all ? ev : ev.slice(0, 30); let last = "";
+    h += `<div class="sec"><b>系譜</b></div><div class="tl">` + shown.map(e => {
+      const d = ymd(e.t), dd = d !== last ? md(e.t) : ""; last = d;
+      return `<div class="ev"><div class="dot"><span class="${e.me ? "me" : ""}">${e.me ? svg("check", 3) : esc(e.v || "・")}</span></div><div class="tx">${dd ? `<small>${dd}</small>` : ""}<span class="m" data-full>${esc(e.tx)}</span></div></div>`;
+    }).join("") + `</div>` + (ev.length > shown.length ? `<button class="more" data-all>ぜんぶ</button>` : "");
   }
-  $("ripe-sec").innerHTML = h;
-  $("raw-sec").innerHTML = raw.length ? `<div class="sec"><b>熟成中</b><i>${raw.length}</i></div><div class="tiles">` + raw.map(x => {
-    const el = Math.min(1, (now() - x.at) / waitOf(x));
-    return `<button class="tile raw" data-rsel="${x.id}">${icon(kindOf(x.kind), `<span class="fill" style="height:${Math.round(el * 100)}%"></span>`)}<div class="nm">${esc(x.name)}</div><div class="lf">${leftTxt(ripeAt(x) - now())}</div></button>`;
-  }).join("") + `</div>` : "";
+  return h;
 }
-function renderTimeline(){
-  const done = live().filter(x => x.state === "done").sort((a, b) => b.done - a.done);
-  if (!done.length) { $("tl-sec").innerHTML = `<div class="sec"><b>系譜</b></div><div class="emp">完成した発明がここに積み上がります</div>`; return; }
-  const shown = UI.tlAll ? done : done.slice(0, 10);
-  let h = `<div class="sec"><b>系譜</b><i>${done.length}</i></div><div class="tl">`, last = "";
-  shown.forEach(x => {
-    const d = ymd(x.done); if (d !== last) { h += `<div class="dt">${md(x.done)}</div>`; last = d; }
-    h += `<div class="ev">${icon(kindOf(x.kind))}<div class="nm">${esc(x.name)}</div><span class="tm">${hm(spent(x))}</span></div>`;
-  });
-  h += `</div>` + (done.length > shown.length ? `<button class="more" data-tlall>ぜんぶ見る</button>` : "");
-  $("tl-sec").innerHTML = h;
+function render(){
+  const y = scrollY;
+  $("app").innerHTML = (UI.view === "home" ? renderHome() : renderTarget(UI.view)) + `<div class="foot"><span id="saved"></span><span>${APP_VERSION}</span></div>`;
+  scrollTo(0, y); renderSaved();
 }
-function render(){ renderStat(); renderBenches(); renderIdeas(); renderTimeline(); renderSaved(); }
 
 /* ───────── 挙げる ───────── */
-let addKind = "make", addLong = false;
+let addTg = null;
 function openSheet(){
-  addKind = UI.lastKind || "make"; addLong = false;
+  addTg = UI.view !== "home" ? UI.view : (UI.lastTg || "roadmap");
+  const order = TARGETS.slice().sort((a, b) => (b.id === addTg) - (a.id === addTg));
   $("sheet-host").innerHTML = `<div class="shade" data-close></div><div class="sheet" role="dialog" aria-label="挙げる">
-    <input class="fi" id="add-name" placeholder="何をよくしたい?" enterkeyhint="done" autocomplete="off">
-    <div class="kinds" id="add-kinds">${KINDS.map(k => `<button data-kind="${k.id}" aria-pressed="${k.id === addKind}">${icon(k)}${k.name}</button>`).join("")}</div>
-    <label class="long" id="add-long" ${addKind === "buy" ? "" : "hidden"}><input type="checkbox" id="add-30"> 大きい買い物(30日寝かせる)</label>
-    <div class="row" style="margin:0"><button class="btn" id="add-go" style="flex:1;padding:.7rem">挙げる</button><button class="btn gh" data-close style="padding:.7rem 1.1rem">やめる</button></div></div>`;
+    <input class="fi" id="add-name" placeholder="直したいこと" enterkeyhint="done" autocomplete="off" style="font-size:1rem;padding:.65rem .8rem">
+    <div class="pick" id="add-pick">${order.map(t => `<button data-tg="${t.id}" aria-pressed="${t.id === addTg}">${aic(t)}<span class="n">${esc(t.name)}</span></button>`).join("")}</div>
+    <div class="row" style="margin:0"><button class="btn" id="add-go" style="flex:1;justify-content:center;padding:.7rem">挙げる</button><button class="btn gh" data-close style="padding:.7rem 1.1rem">やめる</button></div></div>`;
   setTimeout(() => $("add-name") && $("add-name").focus(), 30);
 }
 function closeSheet(){ $("sheet-host").innerHTML = ""; }
 function submitAdd(){
   const el = $("add-name"), name = el.value.trim();
-  if (!name) { el.focus(); el.placeholder = "一言で書いてください"; return; }
-  UI.lastKind = addKind; saveUi();
-  add(name, addKind, $("add-30") && $("add-30").checked ? 30 : 1);
-  closeSheet(); toast(addKind === "fix" ? "熟した に入れました" : "熟成に入れました");
+  if (!name) { el.focus(); return; }
+  UI.lastTg = addTg; saveUi(); add(name, addTg); closeSheet();
 }
 
 /* ───────── 同期(notion-daily) ───────── */
@@ -343,14 +324,15 @@ async function fetchRemote(){
   if (!r.ok) throw new Error("読込 " + r.status);
   const j = await r.json(); NET.sha = j.sha; return normData(JSON.parse(b64d(j.content)));
 }
-function merge(a, b){   // 項目ごとに新しいほうを取る
+function merge(a, b){
   if (!b) return a; const m = new Map();
   [...a.items, ...b.items].forEach(x => { const y = m.get(x.id); if (!y || (x.u || 0) > (y.u || 0)) m.set(x.id, x); });
   return normData({ items: [...m.values()] });
 }
 async function pull(){
   if (!NET.conn) return;
-  try { const remote = await fetchRemote(); D = merge(D, remote); saveLocal(); NET.state = "ok"; render(); if (JSON.stringify(remote) !== JSON.stringify(D)) push(); }
+  try { const remote = await fetchRemote(); const before = JSON.stringify(D); D = merge(D, remote); saveLocal(); NET.state = "ok";
+    if (JSON.stringify(D) !== before) render(); else renderSaved(); if (JSON.stringify(remote) !== JSON.stringify(D)) push(); }
   catch (e) { NET.state = "err"; console.warn(e); renderSaved(); }
 }
 async function push(){
@@ -371,72 +353,77 @@ async function push(){
 }
 let pushT = 0;
 function saveLocal(){ lsSet(K_DATA, D); }
-function saveUi(){ lsSet(K_UI, UI); }
+function saveUi(){ lsSet(K_UI, { view: UI.view, lastTg: UI.lastTg }); }
 function commit(){ saveLocal(); render(); clearTimeout(pushT); pushT = setTimeout(push, 700); }
 function renderSaved(){
   const el = $("saved"); if (!el) return;
   el.className = NET.state === "err" ? "err" : "";
-  el.textContent = !NET.conn ? "この端末だけに保存" : NET.state === "err" ? "同期できませんでした" : NET.state === "busy" ? "同期中…" : NET.state === "ok" ? "同期済み" : "";
-  $("conn-sec").innerHTML = NET.conn ? "" : `<div class="conn">ほかのアプリのトークンが見つかりませんでした。省を一度開くと、同じトークンを使います。</div>`;
+  el.textContent = !NET.conn ? "この端末だけ(省を一度開くと同期)" : NET.state === "err" ? "同期できませんでした" : NET.state === "busy" ? "同期中…" : NET.state === "ok" ? "同期済み" : "";
 }
 
 let toastT = 0;
-function burst(){   // 発明の瞬間:色の粒がはじける(動きを減らす設定なら出さない)
+function toast(msg){ let el = document.querySelector(".toast"); if (!el) { el = document.createElement("div"); el.className = "toast"; document.body.appendChild(el); } el.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => el.remove(), 1500); }
+function burst(){
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const c = document.createElement("canvas"), W = innerWidth, H = innerHeight, r = devicePixelRatio || 1;
   c.width = W * r; c.height = H * r; c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30";
   document.body.appendChild(c); const g = c.getContext("2d"); g.scale(r, r);
-  const cols = Object.values(KC).concat(["#C9952B"]), P = [];
+  const cols = ["#3E8E5E", "#7DBE93", "#C9952B", "#3E5FA8", "#B5473A", "#8A5BA0"], P = [];
   for (let i = 0; i < 90; i++) { const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 8;
-    P.push({ x: W / 2, y: H * .38, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, s: 5 + Math.random() * 6, c: cols[i % cols.length], r: Math.random() * 6, vr: (Math.random() - .5) * .4 }); }
+    P.push({ x: W / 2, y: H * .4, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, s: 5 + Math.random() * 6, c: cols[i % cols.length], r: Math.random() * 6, vr: (Math.random() - .5) * .4 }); }
   let f = 0; (function step(){ g.clearRect(0, 0, W, H); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .35; p.vx *= .98; p.r += p.vr;
     g.save(); g.globalAlpha = Math.max(0, 1 - f / 70); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); g.restore(); });
     if (++f < 70) requestAnimationFrame(step); else c.remove(); })();
 }
-function toast(msg){ let el = document.querySelector(".toast"); if (!el) { el = document.createElement("div"); el.className = "toast"; document.body.appendChild(el); } el.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => el.remove(), 1600); }
 
 /* ───────── 操作 ───────── */
+let homeY = 0;
+function go(view){
+  if (UI.view === "home") homeY = scrollY;
+  UI.view = view; UI.open = null; UI.all = false; saveUi();
+  $("app").innerHTML = ""; render(); scrollTo(0, view === "home" ? homeY : 0);
+}
+function toggleOpen(id){ UI.open = UI.open === id ? null : id; render(); }
 function bind(){
+  $("fab").innerHTML = svg("plus", 2.4);
   $("fab").addEventListener("click", openSheet);
   document.addEventListener("click", e => {
+    const fl = e.target.closest("[data-full]"); if (fl) { fl.closest(".ev").classList.toggle("full"); return; }
     const t = e.target.closest("button,[data-close],[data-open]"); if (!t) return;
     const d = t.dataset;
     if ("close" in d) return closeSheet();
-    if (d.kind) { addKind = d.kind; document.querySelectorAll("#add-kinds button").forEach(b => b.setAttribute("aria-pressed", b.dataset.kind === addKind)); const l = $("add-long"); if (l) l.hidden = addKind !== "buy"; $("add-name").focus(); return; }
+    if (d.tg) { addTg = d.tg; document.querySelectorAll("#add-pick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tg === addTg)); $("add-name").focus(); return; }
     if (t.id === "add-go") return submitAdd();
-
-    if (d.run) return toggleRun(d.run);
-    if (d.open) { UI.open = UI.open === d.open ? null : d.open; saveUi(); renderBenches(); return; }
-    if (d.sel) { UI.sel = UI.sel === d.sel ? null : d.sel; renderIdeas(); return; }
-    if (d.rsel) { const x = byId(d.rsel); if (x) toast(leftTxt(ripeAt(x) - now()) + "で熟します"); return; }
+    if (d.view) return go(d.view);
+    if ("home" in d) return go("home");
+    if ("all" in d) { UI.all = true; return render(); }
     if (d.ck) { const [id, sid] = d.ck.split(":"); return change(id, x => { const s = x.steps.find(s => s.id === sid); if (s) s.ok = !s.ok; }); }
     if (d.sdel) { const [id, sid] = d.sdel.split(":"); return change(id, x => { x.steps = x.steps.filter(s => s.id !== sid); }); }
+    if (d.ai) return copyAi(d.ai);
     if (d.fin) return finish(d.fin);
-    if (d.shelf) return shelve(d.shelf);
-    if (d.drop) { const x = byId(d.drop); if (x && confirm("「" + x.name + "」を捨てますか")) drop(d.drop); return; }
-    if (d.start) return start(d.start);
-    if ("tlall" in d) { UI.tlAll = true; saveUi(); renderTimeline(); return; }
+    if (d.reopen) return change(d.reopen, x => { x.state = "idea"; x.done = 0; });
+    if (d.drop) { const x = byId(d.drop); if (x && confirm("「" + x.name + "」を消しますか")) { UI.open = null; change(d.drop, x => { x.del = true; }); } return; }
+    if (d.open) { if (e.target.closest(".det")) return; return toggleOpen(d.open); }
   });
   document.addEventListener("keydown", e => {
-    if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.open && e.target.classList.contains("bt")) { e.preventDefault(); UI.open = UI.open === e.target.dataset.open ? null : e.target.dataset.open; saveUi(); renderBenches(); return; }
     if (e.key === "Escape" && $("sheet-host").innerHTML) return closeSheet();
     if (e.key !== "Enter" || e.isComposing) return;
     if (e.target.id === "add-name") { e.preventDefault(); return submitAdd(); }
     const sid = e.target.dataset && e.target.dataset.sadd;
     if (sid) { e.preventDefault(); const v = e.target.value.trim(); if (!v) return;
       change(sid, x => x.steps.push({ id: uid(), t: v, ok: false }));
-      const inp = document.querySelector(`[data-sadd="${sid}"]`); if (inp) inp.focus(); }
+      const inp = document.querySelector(`[data-sadd="${sid}"]`); if (inp) inp.focus(); return; }
+    if (e.target.dataset && e.target.dataset.open) { e.preventDefault(); toggleOpen(e.target.dataset.open); }
   });
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pull(); });
-  setInterval(() => { if (document.visibilityState !== "visible") return; renderStat(); const typing = document.activeElement && document.activeElement.closest && document.activeElement.closest("#bench-sec"); if (live().some(x => x.run) && !typing) renderBenches(); renderIdeas(); }, 30000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { pull(); loadLog(false); } });
 }
 function boot(){
-  $("ver").textContent = APP_VERSION; $("fab").innerHTML = svg("plus", 2.4); $("to-sho").innerHTML = svg("sho");
+  if (UI.view !== "home" && !TARGETS.some(t => t.id === UI.view)) UI.view = "home";
   NET.conn = findConn();
   bind(); render();
-  pull();
+  pull(); loadLog(false);
 }
-window.__kk = { get D(){ return D; }, set D(v){ D = normData(v); render(); }, pct, isRipe, spent, merge, render, add, start, finish, BENCH };
+window.__kk = { get D(){ return D; }, set D(v){ D = normData(v); render(); }, get LOG(){ return LOG; }, set LOG(v){ LOG = v; render(); }, pct, merge, render, add, promptOf, verOf, textOf, go, TARGETS };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 </script>
