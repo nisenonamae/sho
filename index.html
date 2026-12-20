@@ -750,7 +750,7 @@ nav.tabs button[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 3px 0 
 #hy .log .ch{margin:-.3rem -.6rem .35rem}
 #hy .say{display:flex;gap:.5rem;padding:.4rem 0;width:100%;border:0;background:none;text-align:left}
 #hy .say:focus-visible{outline:2px solid var(--c)}
-#hy .av{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--c);color:var(--white);display:grid;place-items:center;font-size:.78rem;font-weight:800}
+#hy .av{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--avbg,var(--c));color:var(--white);display:grid;place-items:center;font-size:.78rem;font-weight:800}
 #hy .say .m{flex:1;min-width:0}
 #hy .say .nm{font-size:.66rem;color:var(--c);font-weight:800}
 #hy .say .tx{font-size:.86rem;line-height:1.55;margin-top:.05rem;white-space:pre-wrap;word-break:break-word}
@@ -773,6 +773,17 @@ nav.tabs button[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 3px 0 
 #hy .seats.inseat .sl{flex:none;font-size:.62rem;font-weight:700;color:var(--c);padding:0 .15rem 0 .1rem}
 #hy .seats.inseat .seat{font-size:.66rem}
 #hy .seats.inseat .seat:not(:has(.av)){padding:.2rem .55rem}
+#hy .seat.bl{padding:.12rem}#hy .seat.bl.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+#hy .say .bln{display:block;width:2.4rem;height:.4rem;border-radius:999px;background:var(--bl);margin:.32rem 0 .22rem}
+#hy .mixrow{background:#ECE7DC}#hy .mixpct{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;margin:-.2rem 0 .45rem;padding:.3rem .4rem;background:#ECE7DC;border-radius:10px}
+#hy .mixpct label{display:flex;align-items:center;gap:.2rem;font-size:.72rem;font-weight:700;color:var(--c)}#hy .mixpct .av{width:1.4rem;height:1.4rem;font-size:.6rem}
+#hy .mixpct input{width:3.6rem;border:1.5px solid var(--rule);border-radius:8px;padding:.1rem .3rem;background:var(--white);text-align:right}
+#hy .mixpct small{flex-basis:100%;font-size:.62rem;color:var(--sub)}
+#hy .mixbar{position:relative;display:flex;height:2.3rem;border-radius:10px;overflow:hidden;margin:-.15rem 0 .45rem;touch-action:none;user-select:none;-webkit-user-select:none}
+#hy .mixbar .mseg{display:flex;align-items:center;justify-content:center;gap:.2rem;min-width:0;overflow:hidden;color:#fff;font-size:.72rem;font-weight:800;white-space:nowrap;background:var(--c)}
+#hy .mixbar .mseg b{font-size:.62rem;opacity:.85}
+#hy .mixbar .mhd{position:absolute;top:0;bottom:0;width:1.6rem;margin-left:-.8rem;display:grid;place-items:center;cursor:ew-resize;touch-action:none}
+#hy .mixbar .mhd i{width:.3rem;height:1.4rem;border-radius:3px;background:#fff;box-shadow:0 0 0 1.5px rgba(34,32,28,.35)}
 #hy .seat .nsub{font-style:normal;font-size:.55rem;margin-left:.2rem;opacity:.7}
 #hy .say .nm .fac{font-size:.62rem;font-weight:700;opacity:.65;margin-left:.3rem}
 #hy .facg{border-left:4px solid var(--pc)}
@@ -1821,7 +1832,7 @@ div.rd-tx{cursor:default}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-09 r189";
+const APP_VERSION = "2026-12-21 r190";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -7362,7 +7373,7 @@ SE.init([
 /* ───────── 最高評議会(政府 › 最高評議会 の中身) ───────── */
 (() => {
 "use strict";
-const APP_VERSION = "h5.65";
+const APP_VERSION = "h5.66";
 const DEF_CRITS = [{ id: "c1", name: "目的にきく", w: 3 }, { id: "c2", name: "続けられる", w: 2 }, { id: "c3", name: "負担の軽さ", w: 1 }, { id: "c4", name: "受験に効く", w: 2 }, { id: "c5", name: "長い目で得", w: 2 }];
 const DATA_PATH = "roadmap/apps/hyogikai/data.json";
 const K_DATA = "hyogikai-data", K_CONN = "hyogikai-conn", K_ALIVE = "hyogikai-alive", K_UI = "hyogikai-ui";
@@ -7460,6 +7471,7 @@ function normalize(d){
   if (!Array.isArray(d.settings.crits)) d.settings.crits = DEF_CRITS.map(c => Object.assign({}, c));
   if (d.settings.useGoal == null) d.settings.useGoal = true;
   if (!d.settings.inds || typeof d.settings.inds !== "object") d.settings.inds = {};
+  if (!d.settings.blends || typeof d.settings.blends !== "object") d.settings.blends = {};
   (d.settings.members || []).forEach(m => { if (m.ind == null && !m.p && /^(中立|無所属)$/.test(m.name || "")) m.ind = true; });
   if (!Array.isArray(d.settings.tpls) || !d.settings.tpls.length) d.settings.tpls = defaultTpls(d.settings.limits);
   // 「分ける会」は、あとから足したテンプレート。まだなければ一度だけ足す
@@ -7491,15 +7503,34 @@ function adoptInd(s, fid){ if (!s) return; const es = []; Object.values(s.debate
   const one = indsIn(s, fid).find(x => x.no === 1), id = one ? one.id : newInd(s, fid); es.forEach(e => { e.m = id; }); touch(s); }
 function lastInd(s, fid){ let last = null; Object.values(s.debates || {}).forEach(d => d.e.forEach(e => { const iv = e.k === "say" && indOf(e.m); if (iv && iv.f === fid && (!last || e.at > last.at)) last = e; })); return last ? last.m : null; }
 const facOf = id => { const iv = indOf(id); if (iv) return D.settings.members.find(x => x.id === iv.f) || null; const m = D.settings.members.find(x => x.id === id); return m ? (m.p ? D.settings.members.find(x => x.id === m.p) || null : m) : null; };
+/* 混ぜた発言者:派閥をいくつか選び、割合で混ぜる(省のタスクを省に割り振るのと同じ形)。発言者は "x:<id>"。組んでいる途中は "mix"
+   表示は文字を出さず、派閥の色を割合で分けた丸だけ */
+const blendOf = id => typeof id === "string" && id.slice(0, 2) === "x:" ? (D.settings.blends || {})[id.slice(2)] || null : null;
+const facById = id => D.settings.members.find(m => m.id === id && !m.del && !m.p) || null;
+function bParts(parts){ const ps = (parts || []).filter(p => +p.w > 0 && facById(p.f)), t = ps.reduce((a, p) => a + +p.w, 0) || 1; return ps.map(p => ({ f: p.f, r: +p.w / t })); }
+function bStops(parts){ let a = 0; return bParts(parts).map(p => { const c = facById(p.f).c, s0 = a; a += p.r * 100; return c + " " + s0.toFixed(1) + "% " + a.toFixed(1) + "%"; }).join(","); }
+const bGrad = parts => "conic-gradient(" + bStops(parts) + ")", bLine = parts => "linear-gradient(90deg," + bStops(parts) + ")";
+const bName = parts => bParts(parts).map(p => facById(p.f).name + Math.round(p.r * 100) + "%").join("・");
+function blendId(parts){
+  const ps = bParts(parts), key = ps.map(p => p.f + ":" + Math.round(p.r * 100)).sort().join(","), B = D.settings.blends;
+  let id = Object.keys(B).find(k => B[k].key === key);
+  if (!id) { id = rid(); B[id] = { key, parts: ps.map(p => ({ f: p.f, w: Math.round(p.r * 100) })) }; }
+  B[id].used = now(); touch(D.settings); return "x:" + id;
+}
+const recentBlends = () => Object.entries(D.settings.blends || {}).filter(([, b]) => bParts(b.parts).length >= 2).sort((a, b) => (b[1].used || 0) - (a[1].used || 0)).slice(0, 5);
+const mcs = m => "--c:" + m.c + (m.bg ? ";--avbg:" + m.bg : "");
 const _mo = {};
 const memberOf = id => { if (id === "C") return CLAUDE;
+  const bl = id === "mix" ? { parts: U.mix || [] } : blendOf(id);
+  if (bl) { const ps = bParts(bl.parts), top = ps.slice().sort((a, b) => b.r - a.r)[0]; return { id, blend: true, s: "", short: "", fac: "", d: "", on: true, name: bName(bl.parts) || "混ぜた立場", c: top ? facById(top.f).c : "#7A7266", bg: ps.length ? bGrad(bl.parts) : "", line: bLine(bl.parts) }; }
   const iv = indOf(id); if (iv) { const f = D.settings.members.find(x => x.id === iv.f) || {}, num = (f.name || "?") + circ(iv.no), k = id + "|" + iv.name + "|" + num + "|" + f.c, o = _mo[id];
     if (o && o._k === k) return o; return _mo[id] = { id, p: f.id, _k: k, short: iv.name || num, fac: iv.name ? num : "", name: iv.name ? iv.name + "(" + num + ")" : num, s: circ(iv.no), c: f.c || "#888", d: f.d || "", on: true }; }
   const m = D.settings.members.find(x => x.id === id); if (!m) return { id, name: "?", s: "?", c: "#888" }; if (!m.p) return m;
   const f = D.settings.members.find(x => x.id === m.p) || {}, k = id + "|" + m.name + "|" + m.s + "|" + m.d + "|" + f.name + "|" + f.c, o = _mo[id];
   if (o && o._k === k) return o; return _mo[id] = { id, p: m.p, _k: k, short: m.name, fac: f.name || "", name: m.name + "(" + (f.name || "?") + ")", s: m.s || f.s || "?", c: f.c || "#888", d: m.d || f.d || "", on: m.on }; };
 const seatOK = id => { if (U.view === "sess" && outOf(S(), id)) return false; return seatOK0(id); };
-const seatOK0 = id => { const iv = indOf(id); if (iv) { const f = facOf(id); return !!(f && !f.del && f.on); } const m = D.settings.members.find(x => x.id === id); if (!m || m.del || !m.on) return false; if (!m.p) return true; const f = facOf(id); return !!(f && !f.del && f.on); };
+const seatOK0 = id => { if (id === "mix") return bParts(U.mix).length >= 2; const bl = blendOf(id); if (bl) return bParts(bl.parts).length >= 2 && bParts(bl.parts).every(p => facById(p.f).on);
+  const iv = indOf(id); if (iv) { const f = facOf(id); return !!(f && !f.del && f.on); } const m = D.settings.members.find(x => x.id === id); if (!m || m.del || !m.on) return false; if (!m.p) return true; const f = facOf(id); return !!(f && !f.del && f.on); };
 // Claude に座ってもらえる席:派閥と、その中の議員
 const seatList = () => members().filter(m => m.on).flatMap(f => [f].concat(subsOf(f.id).filter(m => m.on).map(m => memberOf(m.id))));
 const agendaList = () => Object.values(D.agendas).filter(a => !a.del);
@@ -7508,7 +7539,7 @@ const closedSessions = () => Object.values(D.sessions).filter(s => !s.del && s.c
 
 function saveLocal(){ lsSet(K_DATA, D); }
 if (U.len === "auto") U.len = "full";
-function saveUI(){ lsSet(K_UI, { autoV: U.autoV, view: U.view, seat: U.seat, smode: U.smode, len: U.len, drafts: U.drafts, recapOff: U.recapOff, histOpen: U.histOpen }); }
+function saveUI(){ lsSet(K_UI, { mix: U.mix, autoV: U.autoV, view: U.view, seat: U.seat, smode: U.smode, len: U.len, drafts: U.drafts, recapOff: U.recapOff, histOpen: U.histOpen }); }
 function mut(fn, opt){
   fn();
   const s = S(); if (s) touch(s);
@@ -8279,7 +8310,8 @@ function partPick(s, p, i, n, nx){
 function sayHTML(e, opts){
   const m = memberOf(e.m), hl = (opts && opts.hl ? " hl" : "") + (e.k === "say" && cardedIds(S())[e.id] ? " carded" : e.k === "say" && warnedIds(S())[e.id] ? " warned" : "");
   if (e.m === "C") return '<button class="note2 tp' + (e.kind === "info" ? " info" : "") + hl + '" data-ha="entry" data-hv="' + e.id + '"><span class="nh">' + (e.kind === "info" ? "議長・専門家の情報" : "議長・第三者の目") + '<b>Claude</b>' + (e.mine ? "・要約" : e.as ? "・" + esc(e.as) : "") + "</span>" + (e.g ? '<span class="tg ' + tagCls(e.g) + '" title="' + esc(tagTitle(e.g)) + '">' + esc(tagSym(e.g)) + "</span>" : "") + esc(e.x) + "</button>";
-  if (e.think) return '<button class="say think' + hl + '" style="--c:' + m.c + '" data-ha="entry" data-hv="' + e.id + '"><span class="av">' + esc(m.s) + '</span><span class="m"><span class="nm" style="display:block">💭 ' + (m.p ? esc(m.short) : esc(m.name)) + "の心の声</span><span class=\"tx\" style=\"display:block\">" + (e.g ? '<span class="tg ' + tagCls(e.g) + '">' + esc(tagSym(e.g)) + "</span>" : "") + esc(e.x) + "</span></span></button>";
+  if (e.think) return '<button class="say think' + hl + '" style="' + mcs(m) + '" data-ha="entry" data-hv="' + e.id + '"><span class="av">' + esc(m.s) + '</span><span class="m"><span class="nm" style="display:block">💭 ' + (m.blend ? "" : (m.p ? esc(m.short) : esc(m.name)) + "の") + "心の声</span><span class=\"tx\" style=\"display:block\">" + (e.g ? '<span class="tg ' + tagCls(e.g) + '">' + esc(tagSym(e.g)) + "</span>" : "") + esc(e.x) + "</span></span></button>";
+  if (m.blend) return '<button class="say' + hl + '" style="' + mcs(m) + '" data-ha="entry" data-hv="' + e.id + '" title="' + esc(m.name) + '"><span class="av"></span><span class="m"><span class="bln" style="--bl:' + m.line + '"></span><span class="tx" style="display:block">' + (e.g ? '<span class="tg ' + tagCls(e.g) + '" title="' + esc(e.g) + '">' + esc(tagSym(e.g)) + "</span>" : "") + esc(e.x) + "</span></span></button>";
   return '<button class="say' + hl + '" style="--c:' + m.c + '" data-ha="entry" data-hv="' + e.id + '"><span class="av">' + esc(m.s) + '</span><span class="m"><span class="nm" style="display:block">' + (m.p ? esc(m.short) + (m.fac ? '<small class="fac">' + esc(m.fac) + "</small>" : "") : esc(m.name)) + (e.mine ? "・自分で要約" : e.as ? "・" + esc(e.as) : "") + '</span><span class="tx" style="display:block">' + (e.g ? '<span class="tg ' + tagCls(e.g) + '" title="' + esc(e.g) + '">' + esc(tagSym(e.g)) + "</span>" : "") + esc(e.x) + "</span></span></button>";
 }
 function entryHTML(e, opts){
@@ -8330,14 +8362,14 @@ function partDebate(s, p, i, n, nx){
   const seatsHTML = '<div class="seats"><button class="seat sh' + (seat === "sh" || seat === "C" ? " on" : "") + '" style="--c:#22201C" data-ha="seat" data-hv="sh"><span class="av">議</span>議長' + (d.ask && d.ask.wait ? '<i class="dot" style="background:' + CLAUDE.c + '"></i>' : "") + '</button>' +
     members().filter(m => m.on).map(m => { const has = subsOf(m.id).some(x => x.on); if (outOf(S(), m.id)) return '<button class="seat out" style="--c:' + m.c + '" disabled><span class="av">' + esc(m.s) + "</span>" + esc(m.name) + '<i class="yc"></i><i class="yc"></i>退場</button>'; return '<button class="seat' + (seat === m.id || (facOf(seat) || {}).id === m.id ? " on" : "") + '" style="--c:' + m.c + '" data-ha="seat" data-hv="' + m.id + '"><span class="av">' + esc(m.s) + "</span>" + esc(m.name) + cardMarks(m.id) + (has ? '<i class="nsub">' + subsOf(m.id).filter(x => x.on).length + "</i>" : "") + "</button>"; }).join("") +
 
-    '<button class="seat plus" style="--c:var(--sub)" data-ha="sheet" data-hs="members" aria-label="派閥と議員の設定">+</button></div>' + subSeatsHTML(seat);
+    blendSeatHTML(seat) + '<button class="seat plus" style="--c:var(--sub)" data-ha="sheet" data-hs="members" aria-label="派閥と議員の設定">+</button></div>' + subSeatsHTML(seat) + mixRowHTML(seat);
   const dk = d.id + ":" + seat, draft = U.drafts[dk] || "";
   const cw = cardWait(s);
   let inp;
   const sm = U.smode === "sum" || U.smode === "q" || U.smode === "mind" ? U.smode : "fact";
   if (seat === "sh") inp = '<div class="inp tall" style="--c:#22201C"><div class="bot" style="margin:0 0 .35rem"><span class="cmpk">' + chairModes(sm) + '</span></div><textarea id="hy-comp" rows="3" placeholder="' + ({ fact: "議長として:わかっている事実を置く", q: "議長として:いま何を決めるのか、問いを出す", sum: "議長として:ここまでを整理する(議決に出る)", mind: "議長の心の声(口には出していない)" })[sm] + '…" data-hdk="' + dk + '">' + esc(draft) + '</textarea><div class="bot"><span></span><button class="send" data-ha="post">書く</button></div></div>';
   else if (seat === "C") inp = '<div class="inp tall" style="--c:#22201C"><div class="bot" style="margin:0 0 .35rem"><span class="cmpk">' + chairModes("C") + '</span><button class="mini" data-ha="sheet" data-hs="ask">相談する</button></div><div class="cmpk tpk" style="margin:0 0 .35rem">' + Object.entries(TPK).map(([k, l]) => '<button class="' + (tpKind() === k ? "on" : "") + '" data-ha="cpk" data-hv="' + k + '">' + l + "</button>").join("") + '</div><textarea id="hy-comp" rows="3" placeholder="' + (tpKind() === "info" ? "議長として:専門家(Claude)にもらった情報を書く…" : "議長として:第三者(Claude)の意見を、要約して書く…") + '" data-hdk="' + dk + '">' + esc(draft) + '</textarea><div class="bot"><span class="tgs">' + TAGS.map(([t, c]) => '<button class="' + c + (U.tag === t ? " on" : "") + '" data-ha="tag" data-hv="' + t + '" aria-label="' + tagTitle(t) + '" title="' + tagTitle(t) + '">' + tagSym(t) + "</button>").join("") + '</span><button class="send" data-ha="post">書く</button></div></div>';
-  else { const m = memberOf(seat); inp = '<div class="inp tall' + (U.think ? " think" : "") + '" style="--c:' + m.c + '"><textarea id="hy-comp" rows="3" placeholder="' + (U.think ? esc(m.name) + "の心の声(口には出していない)…" : esc(m.name) + "として発言…(Enter で改行)") + '" data-hdk="' + dk + '">' + esc(draft) + '</textarea><div class="bot"><span class="tgs">' + TAGS.map(([t, c]) => '<button class="' + c + (U.tag === t ? " on" : "") + '" data-ha="tag" data-hv="' + t + '" aria-label="' + tagTitle(t) + '" title="' + tagTitle(t) + '">' + tagSym(t) + "</button>").join("") + '<button class="thk' + (U.think ? " on" : "") + '" data-ha="think" aria-label="心の声" title="心の声(口には出していない)">💭</button></span><button class="send" data-ha="post">' + (U.think ? "思う" : "発言") + "</button></div></div>"; }
+  else { const m = memberOf(seat); inp = '<div class="inp tall' + (U.think ? " think" : "") + '" style="--c:' + m.c + '"><textarea id="hy-comp" rows="3" placeholder="' + (m.blend ? (U.think ? "心の声(口には出していない)…" : "混ぜた立場で発言…") : U.think ? esc(m.name) + "の心の声(口には出していない)…" : esc(m.name) + "として発言…(Enter で改行)") + '" data-hdk="' + dk + '">' + esc(draft) + '</textarea><div class="bot"><span class="tgs">' + TAGS.map(([t, c]) => '<button class="' + c + (U.tag === t ? " on" : "") + '" data-ha="tag" data-hv="' + t + '" aria-label="' + tagTitle(t) + '" title="' + tagTitle(t) + '">' + tagSym(t) + "</button>").join("") + '<button class="thk' + (U.think ? " on" : "") + '" data-ha="think" aria-label="心の声" title="心の声(口には出していない)">💭</button></span><button class="send" data-ha="post">' + (U.think ? "思う" : "発言") + "</button></div></div>"; }
   if (cw) { const m = memberOf(cw.m); inp = '<div class="cardwait"><div class="ct"><i class="yc big"></i><b>' + esc(m.name) + "にイエローカード(" + cw.no + "枚目)</b></div><div class=\"cw\">議長の指摘:" + esc(cw.why) + "</div>" + (cw.no >= 2 ? '<div class="cw" style="font-weight:800">2枚目なので、' + esc(m.name) + "はこの会から退場する。</div>" : '<div class="cw">もう1枚で、この会から退場。</div>') + '<button class="bigbtn" data-ha="cardok" data-hv="' + cw.id + '">OK(受け止めた)</button></div>'; }
   const sub = !hasSum && d.e.length ? "まとめがまだ" + (U.nextArm === p.id ? "・もう一度押すと進む" : "") : (hasSum ? "まとめが書けた" : "");
   // 世論は、スマホでは発言録の上、PC では右の列(入力欄の上)に出す
@@ -8351,6 +8383,36 @@ function partDebate(s, p, i, n, nx){
     foot(s, nx, nextLabel(s, nx), sub, seatsHTML + inp + '<div style="height:.45rem"></div>');
   return '<div class="body" style="padding-top:.7rem">' + issue + recap + (nested ? nestPrem(s, d) : "") + tray + yoM + log + other + closeCard + "</div>" +
     foot(s, nx, nextLabel(s, nx), sub, yoP + seatsHTML + inp + '<div style="height:.45rem"></div>');
+}
+// 混ぜる席:文字は出さず、今組んでいる混ぜ方の色の丸だけ
+function blendSeatHTML(seat){ const ps = bParts(U.mix), bg = ps.length >= 2 ? bGrad(U.mix) : "conic-gradient(" + members().filter(m => m.on && !isInd(m)).slice(0, 4).map((m, i, a) => m.c + " " + (i * 100 / a.length) + "% " + ((i + 1) * 100 / a.length) + "%").join(",") + ")";
+  return '<button class="seat bl' + (seat === "mix" ? " on" : "") + '" style="--c:var(--ink);--avbg:' + bg + '" data-ha="seat" data-hv="mix" aria-label="派閥を混ぜて話す" title="派閥を混ぜて話す"><span class="av"></span></button>'; }
+// 混ぜ方を組む段:派閥を選ぶ(いくつでも)→ 2つ以上なら割合(%)。前に使った混ぜ方は丸だけで並ぶ
+function mixRowHTML(seat){
+  if (seat !== "mix") return ""; const on = {}; (U.mix || []).forEach(p => { on[p.f] = p; });
+  const facs = members().filter(m => m.on && !isInd(m)), sel = (U.mix || []).filter(p => facById(p.f) && facById(p.f).on);
+  const rec = recentBlends();
+  return '<div class="seats inseat mixrow" style="--c:var(--ink)">' + facs.map(f => '<button class="seat' + (on[f.id] ? " on" : "") + '" style="--c:' + f.c + '" data-ha="mixf" data-hv="' + f.id + '"><span class="av">' + esc(f.s) + "</span>" + esc(f.name) + "</button>").join("") +
+    (rec.length ? '<span class="sl" style="color:var(--faint);padding:0 .1rem 0 .4rem">|</span>' + rec.map(([id, b]) => '<button class="seat bl" style="--c:var(--ink);--avbg:' + bGrad(b.parts) + '" data-ha="mixuse" data-hv="' + id + '" title="' + esc(bName(b.parts)) + '"><span class="av"></span></button>').join("") : "") + "</div>" +
+    (sel.length >= 2 ? mixBarHTML(sel) : '<div class="mixpct"><small>混ぜる派閥を2つ以上選ぶ</small></div>');
+}
+/* 割合は数直線で:区切りを左右に動かす(5%きざみ・どれも5%以上)。いくつ混ぜても区切りが増えるだけ */
+function mixNorm(){ const ps = (U.mix || []).filter(p => facById(p.f)); if (ps.length < 2) return ps; const t = ps.reduce((a, p) => a + Math.max(0, +p.w || 0), 0) || 1;
+  ps.forEach(p => { p.w = Math.max(5, Math.round((Math.max(0, +p.w || 0) / t * 100) / 5) * 5); });
+  let d = 100 - ps.reduce((a, p) => a + p.w, 0); const big = () => ps.reduce((m, p) => p.w > m.w ? p : m, ps[0]); while (d !== 0) { const b = big(); const st = d > 0 ? 5 : -5; if (d < 0 && b.w <= 5) break; b.w += st; d -= st; }
+  U.mix = ps; return ps; }
+function mixBarHTML(){ const ps = mixNorm(); let acc = 0;
+  return '<div class="mixbar" id="hy-mixbar">' + ps.map(p => { const f = facById(p.f); return '<span class="mseg" style="--c:' + f.c + ';width:' + p.w + '%">' + esc(f.s) + "<b>" + p.w + "</b></span>"; }).join("") +
+    ps.slice(0, -1).map((p, i) => { acc += p.w; return '<span class="mhd" data-mixh="' + i + '" style="left:' + acc + '%"><i></i></span>'; }).join("") + "</div>"; }
+function mixDrag(e){
+  const h = e.target.closest && e.target.closest("[data-mixh]"); if (!h) return false; e.preventDefault();
+  const bar = h.parentElement, i = +h.dataset.mixh; try { bar.setPointerCapture(e.pointerId); } catch (x) {}
+  const paint = () => { const segs = bar.querySelectorAll(".mseg"), hs = bar.querySelectorAll(".mhd"); let a = 0; U.mix.forEach((p, k) => { if (segs[k]) { segs[k].style.width = p.w + "%"; segs[k].querySelector("b").textContent = p.w; } a += p.w; if (hs[k]) hs[k].style.left = a + "%"; });
+    const av = ROOT.querySelector('.seat.bl[data-hv="mix"]'); if (av) av.style.setProperty("--avbg", bGrad(U.mix)); };
+  const mv = q => { const r = bar.getBoundingClientRect(), pos = Math.round(((q.clientX - r.left) / r.width * 100) / 5) * 5, before = U.mix.slice(0, i).reduce((a, p) => a + p.w, 0), pair = U.mix[i].w + U.mix[i + 1].w;
+    const a = Math.max(5, Math.min(pair - 5, pos - before)); if (a !== U.mix[i].w) { U.mix[i].w = a; U.mix[i + 1].w = pair - a; paint(); } };
+  const up = () => { bar.removeEventListener("pointermove", mv); bar.removeEventListener("pointerup", up); bar.removeEventListener("pointercancel", up); saveUI(); };
+  bar.addEventListener("pointermove", mv); bar.addEventListener("pointerup", up); bar.addEventListener("pointercancel", up); return true;
 }
 // 選んだ派閥の中の議員(いなければ出さない)
 /* イエローカード:汚い言動は議長が指摘する。出された側は OK(受け止めた)を押すまで次に進めない。
@@ -8405,6 +8467,7 @@ function buildPrompt(s){
   const L = [];
   L.push("自分の生活と勉強のしかたを決める会議「最高評議会」の第" + s.no + "回(" + titleOf(s) + ")です。自分の中の立場を「議員」として座らせて議論しています。");
   if (D.settings.members.some(m => m.p && !m.del)) L.push("議員は派閥(属性)ごとにまとまっていて、派閥の中の議員は「名前(派閥)」と書いています。");
+  if (Object.keys(D.settings.blends || {}).length) L.push("「推進派60%・慎重派40%」のような発言者は、その割合で派閥の考えが混ざった立場です(どれか1つの派閥とは言えない意見)。");
   if (Object.keys(D.settings.inds || {}).length) L.push("「推進派①」「中立②」のような番号つきの発言者は、それぞれ別の人です(同じ派閥の中で意見が割れたときに分けている。中立・無所属の人はどの派閥にも入らない)。");
   L.push(m ? "あなたは議員「" + m.name + "」(" + (m.d || "") + ")の席に座って、この議論に加わってください。発言録の穴と、反対意見を出してください。" : "あなたは、議長がこの議論に招いた第三者(外の目)です。どの派閥にも入らず、この議論の穴と、見落としている案を出してください。");
   L.push("");
@@ -8459,6 +8522,7 @@ function buildAsk(s, d){
   const a = askOf(d), m = a.seat === "neutral" ? null : memberOf(a.seat), gk = gkeyOfDebate(s, d), r = s.res[gk], L = [];
   L.push("自分の生活と勉強のしかたを決める会議「最高評議会」の第" + s.no + "回(" + titleOf(s) + ")です。自分の中の立場を「議員」として座らせて議論しています。いま審議の途中で、ひとつ聞きたいことがあります。");
   if (D.settings.members.some(m => m.p && !m.del)) L.push("議員は派閥(属性)ごとにまとまっていて、派閥の中の議員は「名前(派閥)」と書いています。");
+  if (Object.keys(D.settings.blends || {}).length) L.push("「推進派60%・慎重派40%」のような発言者は、その割合で派閥の考えが混ざった立場です(どれか1つの派閥とは言えない意見)。");
   if (Object.keys(D.settings.inds || {}).length) L.push("「推進派①」「中立②」のような番号つきの発言者は、それぞれ別の人です(同じ派閥の中で意見が割れたときに分けている。中立・無所属の人はどの派閥にも入らない)。");
   if (a.kind === "info") L.push("あなたは、議長がこの議論に招いた専門家です。どの派閥にも入らず、判断に要る事実・知見・一般的なデータだけを出してください。どれがよいかの意見は言わないでください。確かでないことは「たぶん」と書いてください。");
   else L.push(m ? "あなたは議員「" + m.name + "」(" + (m.d || "") + ")の席に座って答えてください。" : "あなたは、議長がこの議論に招いた第三者(外の目)です。どの派閥にも入らずに答えてください。議長は、議論が一方に偏っていないかを確かめたいと思っています。偏り・見落とした見方・弱いところを出してください。");
@@ -8913,11 +8977,12 @@ function insertAfterCur(s, part){ const i = s.parts.indexOf(curPart(s)); s.parts
 function postEntry(){
   const s = S(), cp = s && curPart(s), d = cp && s.debates[cp.d]; if (!d) return;
   const el = $("#hy-comp"); if (!el) return; const x = el.value.trim(); if (!x) { el.focus(); return; }
+  if (U.seat === "mix" && !seatOK("mix")) { toast("混ぜる派閥を2つ以上選ぶ"); return; }
   const seat = U.seat === "C" ? "C" : U.seat === "sh" || !seatOK(U.seat) ? "sh" : U.seat;
   U.logStick = true;
   mut(() => {
     if (seat === "sh") d.e.push(U.smode === "sum" ? { id: rid(), k: "sum", x, at: now() } : { id: rid(), k: "shingi", g: U.smode === "q" ? "問い" : U.smode === "mind" ? "心の声" : "事実", think: U.smode === "mind" || undefined, x, at: now() });
-    else { let who = seat; const f0 = seat !== "C" && !indOf(seat) && facOf(seat); if (f0 && isInd(f0)) { adoptInd(s, f0.id); who = lastInd(s, f0.id) || newInd(s, f0.id); U.seat = who; }
+    else { let who = seat === "mix" ? blendId(U.mix) : seat; const f0 = seat !== "C" && seat !== "mix" && !indOf(seat) && facOf(seat); if (f0 && isInd(f0)) { adoptInd(s, f0.id); who = lastInd(s, f0.id) || newInd(s, f0.id); U.seat = who; }
       d.e.push(Object.assign({ id: rid(), k: "say", m: who, x, g: U.tag, at: now() }, seat === "C" ? { mine: true, kind: tpKind() } : U.think ? { think: true } : {})); }
     delete U.drafts[d.id + ":" + seat]; U.tag = null; U.think = false;
     if (U.smode === "sum") U.smode = "fact";
@@ -9238,7 +9303,11 @@ function onClick(ev){
     case "reasonsave": { const el = $("#hy-reasonedit"), x = el && el.value.trim(); U.editReason = null; mut(() => { const r = D.settings.reasons.find(y => y.id === v); if (r && x) r.x = x; touch(D.settings); }); return; }
     case "reasondel": U.editReason = null; mut(() => { const r = D.settings.reasons.find(y => y.id === v); if (r) r.del = true; touch(D.settings); }); return;
     case "laterdone": mut(() => touch(Object.assign(D.later[v], { done: true }))); return;
-    case "seat": { const f = !indOf(v) && D.settings.members.find(x => x.id === v); if (f && isInd(f) && s) { adoptInd(s, f.id); saveLocal(); queuePush(); U.seat = lastInd(s, f.id) || v; } else U.seat = v; } saveUI(); render(); { const c = $("#hy-comp"); if (c) c.focus({ preventScroll: true }); } return;
+    case "mixf": { const i = (U.mix || []).findIndex(p => p.f === v); U.mix = (U.mix || []).filter(p => facById(p.f));
+      if (i >= 0) U.mix = U.mix.filter(p => p.f !== v); else { U.mix.push({ f: v, w: 0 }); const n = U.mix.length; U.mix.forEach(p => { p.w = Math.round(100 / n); }); }
+      saveUI(); render(); return; }
+    case "mixuse": { const b = D.settings.blends[v]; if (!b) return; U.mix = b.parts.map(p => ({ f: p.f, w: p.w })); U.seat = "mix"; saveUI(); render(); { const c = $("#hy-comp"); if (c) c.focus({ preventScroll: true }); } return; }
+    case "seat": { if (v === "mix" && bParts(U.mix).length < 2) { const r = recentBlends()[0]; U.mix = r ? r[1].parts.map(p => ({ f: p.f, w: p.w })) : members().filter(m => m.on && !isInd(m)).slice(0, 2).map(m => ({ f: m.id, w: 50 })); } const f = !indOf(v) && D.settings.members.find(x => x.id === v); if (f && isInd(f) && s) { adoptInd(s, f.id); saveLocal(); queuePush(); U.seat = lastInd(s, f.id) || v; } else U.seat = v; } saveUI(); render(); { const c = $("#hy-comp"); if (c) c.focus({ preventScroll: true }); } return;
     case "cpk": U.cKind = v; saveUI(); render(); { const c = $("#hy-comp"); if (c) c.focus({ preventScroll: true }); } return;
     case "smode": if (v === "C") U.seat = "C"; else { U.seat = "sh"; U.smode = v; } saveUI(); render(); { const c = $("#hy-comp"); if (c) c.focus({ preventScroll: true }); } return;
     case "think": U.think = !U.think; render(); { const c = $("#hy-comp"); if (c) c.focus({ preventScroll: true }); } return;
@@ -9366,6 +9435,7 @@ function onInput(ev){
   if (t.id === "hy-paste" && s) { s.consult.paste = t.value; saveLocal(); return; }
   if (t.id === "hy-dtitle") return;
   const k = t.dataset.hin; if (!k) return;
+  if (k === "mixw") { const p = (U.mix || []).find(x => x.f === t.dataset.hk); if (p) p.w = Math.max(0, +t.value || 0); saveUI(); const a = ROOT.querySelector('.seat.bl[data-hv="mix"]'); if (a && bParts(U.mix).length >= 2) a.style.setProperty("--avbg", bGrad(U.mix)); return; }   // 打っている途中は描き直さない(数字が消えないように)
   const quiet = fn => { fn(); if (s) touch(s); saveLocal(); queuePush(); };
   switch (k) {
     case "checknote": quiet(() => { const c = s.checks[t.dataset.hd] || (applyCheck(s, D.decisions[t.dataset.hd], null), s.checks[t.dataset.hd]); c.note = t.value; const r = (D.decisions[t.dataset.hd].results || []).find(x => x.sess === s.id); if (r) { r.note = t.value; touch(D.decisions[t.dataset.hd]); } }); return;
@@ -9520,6 +9590,7 @@ function start(){
   document.addEventListener("click", ev => { if (inRoot(ev)) onClick(ev); });
   document.addEventListener("mousedown", ev => { const ae = document.activeElement; if (ae && ae.id === "hy-comp" && ev.target.closest && ev.target.closest("#hy .dock button")) ev.preventDefault(); });
   document.addEventListener("input", ev => { if (inRoot(ev)) onInput(ev); });
+  document.addEventListener("pointerdown", ev => { if (inRoot(ev)) mixDrag(ev); });
   document.addEventListener("keydown", ev => { if (inRoot(ev)) onKey(ev); });
   document.addEventListener("change", ev => { if (inRoot(ev)) onChange(ev); });
   document.addEventListener("visibilitychange", () => {
