@@ -779,6 +779,61 @@ nav.tabs button[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 3px 0 
 #hy .mixpct label{display:flex;align-items:center;gap:.2rem;font-size:.72rem;font-weight:700;color:var(--c)}#hy .mixpct .av{width:1.4rem;height:1.4rem;font-size:.6rem}
 #hy .mixpct input{width:3.6rem;border:1.5px solid var(--rule);border-radius:8px;padding:.1rem .3rem;background:var(--white);text-align:right}
 #hy .mixpct small{flex-basis:100%;font-size:.62rem;color:var(--sub)}
+#hy .bmap{position:relative;height:520px;margin:10px 12px 0;background:radial-gradient(#d8d0c0 1px,transparent 1.2px) 0 0/16px 16px;border:1px solid var(--rule);border-radius:14px;touch-action:none;overflow:hidden}
+#hy .bmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hy .bk{position:absolute;min-width:96px;max-width:150px;background:var(--white);border:1.5px solid var(--c);border-radius:12px;padding:5px 9px 6px;cursor:grab;user-select:none;touch-action:none}
+#hy .bk .k{font-size:.62rem;font-weight:800;color:var(--c)}#hy .bk .n{font-size:.8rem;font-weight:700;line-height:1.35}
+#hy .bk.now{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent);border-width:2.5px}
+#hy .bk.sel{outline:2px dashed var(--ink);outline-offset:3px}
+#hy .bk.bpast{background:color-mix(in srgb,var(--c) 10%,var(--white))}
+#hy .bk.bdim{opacity:.55}
+#hy .bk .in{display:flex;gap:3px;margin-top:4px}#hy .bk .in i{width:14px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--c) 35%,transparent)}
+#hy .bpal{display:flex;flex-wrap:wrap;gap:5px;padding:10px 12px 0}
+#hy .bpal button{border:1.5px solid var(--c);color:var(--c);background:var(--white);border-radius:999px;padding:3px 9px;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer}
+#hy .bmenu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 12px 14px;font-size:.74rem;color:var(--sub)}
+#hy .bmenu button{font:inherit;font-size:.74rem;border:1px solid var(--rule);background:var(--white);border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--ink)}
+#hy .bmenu button.on{background:var(--ink);color:var(--paper)}
+#hy .tplrow{display:flex;gap:.7rem;align-items:center;width:100%;text-align:left;border:1.5px solid var(--rule);background:var(--white);border-radius:12px;padding:.55rem .6rem;margin:.3rem 0;cursor:pointer;font:inherit;color:inherit}
+#hy .tplrow.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+#hy .tplrow b{display:block;font-size:.9rem}#hy .tplrow small{display:block;font-size:.7rem;color:var(--sub)}
+#hy .mini-map{display:flex;gap:3px;align-items:center;flex:none;width:5.2rem}#hy .mini-map i{width:12px;height:12px;border-radius:4px}
+#hy .brch{background:var(--white);border:2px solid var(--ink);border-radius:14px;padding:.5rem .6rem .6rem;margin-bottom:.5rem}
+#hy .brch b{display:block;font-size:.78rem;margin-bottom:.35rem}
+#hy .brch button{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 8%,var(--white));border-radius:12px;padding:.35rem .7rem;margin-right:.35rem;font:inherit;cursor:pointer}
+#hy .brch button span{font-weight:800;font-size:.86rem;color:var(--c)}#hy .brch button small{font-size:.66rem;color:var(--sub)}
+#hy .trail{display:flex;gap:4px;align-items:center;flex-wrap:wrap}#hy .trail i{font-style:normal;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:.7rem;font-weight:800}
+#hy .sc{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:8px;border:1.5px solid var(--rule);background:var(--white);font-weight:800}
+#hy .shift{display:block;text-align:left}
+#hy .bkc{display:flex;gap:2px;margin-top:4px}#hy .bkc i{font-style:normal;font-size:.55rem;line-height:1;padding:2px 3px;border-radius:4px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font-weight:800}
+#hy .bk.nest{border-style:double;border-width:4px}
+#hy .alab{position:absolute;font-size:.6rem;font-weight:700;background:var(--white);border:1px solid var(--rule);border-radius:999px;padding:0 6px;color:var(--sub);transform:translate(-50%,-50%);white-space:nowrap;pointer-events:auto;cursor:pointer}
+#hy .crumb{display:flex;gap:.3rem;align-items:center;font-size:.74rem;padding:8px 14px 0;color:var(--sub)}#hy .crumb b{color:var(--ink)}#hy .crumb button{border:0;background:none;color:var(--p4);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+#hy .zoom{position:absolute;right:8px;bottom:8px;display:flex;gap:4px;z-index:3}#hy .zoom button{width:30px;height:30px;border-radius:8px;border:1px solid var(--rule);background:var(--white);font:inherit;cursor:pointer}
+#hy .ed-h{display:flex;gap:.5rem;align-items:center;padding:.7rem 16px .3rem}
+#hy .ed-h input{flex:1;font:inherit;font-size:1.15rem;font-weight:800;border:0;border-bottom:2px solid var(--c);background:transparent;color:var(--ink);padding:.1rem 0}
+#hy .cols{display:flex;gap:.35rem;padding:0 16px .5rem;flex-wrap:wrap}#hy .cols button{width:1.5rem;height:1.5rem;border-radius:50%;border:2px solid var(--white);box-shadow:0 0 0 1px var(--rule);cursor:pointer}#hy .cols button.on{box-shadow:0 0 0 2px var(--ink)}
+#hy .seg2{display:flex;margin:0 16px .6rem;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}#hy .seg2 button{flex:1;border:0;background:var(--white);font:inherit;font-size:.8rem;font-weight:800;padding:.35rem 0;cursor:pointer;color:var(--ink)}#hy .seg2 button.on{background:var(--ink);color:var(--paper)}
+#hy .comp{display:flex;align-items:center;gap:.5rem;background:var(--white);border:1px solid var(--rule);border-left:4px solid var(--c);border-radius:10px;padding:.45rem .5rem .45rem .6rem;margin:.35rem 16px}
+#hy .comp .ic{width:1.9rem;height:1.9rem;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--white));color:var(--c);font-weight:800;font-size:.8rem;flex:none}
+#hy .comp .tt{flex:1;min-width:0}#hy .comp .tt b{display:block;font-size:.86rem}#hy .comp .tt small{display:block;font-size:.68rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hy .comp .ops{display:flex;gap:2px}#hy .comp .ops button{width:1.7rem;height:1.7rem;border:1px solid var(--rule);border-radius:7px;background:var(--paper);cursor:pointer;font:inherit;font-size:.75rem;color:var(--ink)}
+#hy .comp.open{box-shadow:0 0 0 2px var(--c)}
+#hy .cset{margin:-.2rem 16px .5rem;background:color-mix(in srgb,var(--c) 7%,var(--white));border:1px solid var(--rule);border-top:0;border-radius:0 0 10px 10px;padding:.55rem .65rem}
+#hy .cset .lbl{margin-top:.35rem}
+#hy .ppal{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;padding:.3rem 16px .6rem}
+#hy .ppal button{display:flex;gap:.4rem;align-items:center;text-align:left;border:1px dashed var(--rule);background:var(--white);border-radius:10px;padding:.35rem .45rem;font:inherit;font-size:.76rem;cursor:pointer;color:var(--ink)}
+#hy .ppal button i{font-style:normal;width:1.5rem;height:1.5rem;border-radius:6px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--white));color:var(--c);font-weight:800;font-size:.7rem;flex:none}
+#hy .sech{font-size:.72rem;font-weight:800;color:var(--sub);padding:.6rem 16px .1rem;letter-spacing:.05em}
+#hy .exitr{margin:.2rem 16px .8rem;display:flex;gap:.3rem;flex-wrap:wrap}
+#hy .bt-row{display:flex;gap:.5rem;align-items:center;margin:.3rem 16px;padding:.5rem .6rem;border:1.5px solid var(--rule);border-radius:12px;background:var(--white)}
+#hy .bt-row b{font-size:.86rem;display:block}#hy .bt-row small{font-size:.68rem;color:var(--sub)}
+#hy .bt-row .sw{width:.6rem;align-self:stretch;border-radius:4px;background:var(--c)}
+#hy .chkx{display:flex;gap:.5rem;align-items:center;padding:.35rem 0;font-size:.86rem}
+#hy .bmap{margin:10px 12px 0;position:relative;overflow:auto}#hy .binner{position:absolute;left:0;top:0;width:1000px;height:1000px;transform-origin:0 0}#hy .blines{position:absolute;left:0;top:0;width:1000px;height:1000px;pointer-events:none;overflow:visible}
+#hy .alab{position:absolute;font-size:.6rem;font-weight:700;background:var(--white);border:1px solid var(--rule);border-radius:999px;padding:0 6px;color:var(--sub);transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer;font-family:inherit}#hy .alab.empty{opacity:.55}
+#hy .pill.on2{background:var(--paper);color:var(--ink)}
+#hy .bk .k:empty{display:none}
+
 #hy .mixbar{position:relative;display:flex;height:2.3rem;border-radius:10px;overflow:hidden;margin:-.15rem 0 .45rem;touch-action:none;user-select:none;-webkit-user-select:none}
 #hy .mixbar .mseg{display:flex;align-items:center;justify-content:center;gap:.2rem;min-width:0;overflow:hidden;color:#fff;font-size:.72rem;font-weight:800;white-space:nowrap;background:var(--c)}
 #hy .mixbar .mseg b{font-size:.62rem;opacity:.85}
@@ -1832,7 +1887,7 @@ div.rd-tx{cursor:default}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-21 r190";
+const APP_VERSION = "2026-12-21 r191";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -7373,7 +7428,7 @@ SE.init([
 /* ───────── 最高評議会(政府 › 最高評議会 の中身) ───────── */
 (() => {
 "use strict";
-const APP_VERSION = "h5.66";
+const APP_VERSION = "h5.67";
 const DEF_CRITS = [{ id: "c1", name: "目的にきく", w: 3 }, { id: "c2", name: "続けられる", w: 2 }, { id: "c3", name: "負担の軽さ", w: 1 }, { id: "c4", name: "受験に効く", w: 2 }, { id: "c5", name: "長い目で得", w: 2 }];
 const DATA_PATH = "roadmap/apps/hyogikai/data.json";
 const K_DATA = "hyogikai-data", K_CONN = "hyogikai-conn", K_ALIVE = "hyogikai-alive", K_UI = "hyogikai-ui";
@@ -7414,7 +7469,8 @@ const T = {
   detail:  { n: "細部の審議", c: "#3F6E8C", d: "" },
   splitsum:{ n: "分けた結果の確認", c: "#9A3B5A", d: "今日分けた議題と、小さい論点を見直す。名前を直したり、足したり消したりできる。分けた論点は議題箱の親の下に入る。" },
   resolve: { n: "勢力図",     c: "#9A3B5A", d: "審議ごとのまとめを見ながら、決めたことを勢力図にする。" },
-  close:   { n: "閉会",       c: "#4A4540", d: "今日のまとめ。気になったことを片付けて閉じる。" }
+  close:   { n: "閉会",       c: "#4A4540", d: "今日のまとめ。気になったことを片付けて閉じる。" },
+  blk:     { n: "ブロック",   c: "#4A4540", d: "" }
 };
 /* 構成のテンプレート。parts の "goal" と "debate" は「議題ごとに入る」目印 */
 const TPL_TYPES = ["place", "verify", "pick", "goal", "debate", "consult", "compare", "verdict", "resolve", "close"];
@@ -7472,6 +7528,7 @@ function normalize(d){
   if (d.settings.useGoal == null) d.settings.useGoal = true;
   if (!d.settings.inds || typeof d.settings.inds !== "object") d.settings.inds = {};
   if (!d.settings.blends || typeof d.settings.blends !== "object") d.settings.blends = {};
+  ["maps", "btypes"].forEach(k => { if (!d.settings[k] || typeof d.settings[k] !== "object") d.settings[k] = {}; });
   (d.settings.members || []).forEach(m => { if (m.ind == null && !m.p && /^(中立|無所属)$/.test(m.name || "")) m.ind = true; });
   if (!Array.isArray(d.settings.tpls) || !d.settings.tpls.length) d.settings.tpls = defaultTpls(d.settings.limits);
   // 「分ける会」は、あとから足したテンプレート。まだなければ一度だけ足す
@@ -7611,7 +7668,7 @@ const isTalk = p => p && (p.t === "debate" || p.t === "goal" || p.t === "detail"
 function subEnd(s, i){ let j = i + 1; while (j < s.parts.length && lvOf(s.parts[j]) > lvOf(s.parts[i])) j++; return j; }
 function parentPart(s, p){ const i = s.parts.indexOf(p); if (i < 0 || !lvOf(p)) return null; for (let k = i - 1; k >= 0; k--) if (lvOf(s.parts[k]) < lvOf(p)) return s.parts[k]; return null; }
 // 入れ子の審議の上に出す前提:親の論点と、いちばん新しいまとめ(目的の審議なら目的)
-function partTitle(s, p){ const d = p && p.d && s.debates[p.d]; return d ? (d.title || (p.t === "goal" ? "目的の審議" : "審議" + circ(dn(s, d)))) : p ? T[p.t].n : ""; }
+function partTitle(s, p){ if (p && p.t === "blk") return (blkOf(s, p) || {}).n || "ブロック"; const d = p && p.d && s.debates[p.d]; return d ? (d.title || (p.t === "goal" ? "目的の審議" : "審議" + circ(dn(s, d)))) : p ? T[p.t].n : ""; }
 // p の親たち(外から順)
 function ancestors(s, p){ const out = []; let q = p, g = 0; while ((q = parentPart(s, q)) && g++ < 9) out.unshift(q); return out; }
 // 群れ(比べる・裁定の1つのタブ)の親の審議の名前と深さ
@@ -8156,18 +8213,21 @@ function scrKey(){ const s = S(); if (U.view === "sess" && s) { const cp = curPa
   return U.view === "done" ? "d:" + U.doneId : U.view; }
 function render(){
   if (!mounted()) { document.body.classList.remove("hy-full"); return; }
-  document.body.classList.toggle("hy-full", (U.view === "sess" && !!S()) || U.view === "done");
+  document.body.classList.toggle("hy-full", (U.view === "sess" && !!S()) || U.view === "done" || ((U.view === "map" || U.view === "block") && !!mapRef()));
   const nav = document.querySelector("nav.tabs"); if (nav && nav.offsetHeight) ROOT.style.setProperty("--navh", nav.offsetHeight + "px");
   const app = $("#hy-app"), y = window.scrollY, ae = document.activeElement, aid = ae && ae.id;
   const lb0 = $("#hy-logbody"), lbs = lb0 ? { d: lb0.dataset.d, top: lb0.scrollTop, bottom: lb0.scrollHeight - lb0.scrollTop - lb0.clientHeight < 40 } : null;
   let sel = null; try { if (aid && ae.selectionStart != null) sel = [ae.selectionStart, ae.selectionEnd]; } catch (e) {}
   let html;
-  if (U.view === "set") html = viewSettings();
+  if (U.view === "map" && mapRef()) html = viewMap();
+  else if (U.view === "block" && blkRef()) html = viewBlock();
+  else if (U.view === "set") html = viewSettings();
   else if (U.view === "done" && U.doneId && D.sessions[U.doneId]) html = viewDone(D.sessions[U.doneId]);
   else if (U.view === "sess" && S()) html = viewSession();
   else { U.view = "home"; html = viewHome(); }
   setHTML(app, html, ae);
   setHTML($("#hy-sheet"), U.sheet ? viewSheet() : "", ae);
+  if ($("#hy-bmap")) mapLines();
   const dock = $(".dock"); const sp = $(".spacer"); if (dock && sp) sp.style.setProperty("--sp", (dock.offsetHeight + 12) + "px");
   const sv = $(".sv"), tp = $(".sv>.top"); if (sv && tp) sv.style.setProperty("--toph", tp.offsetHeight + "px");
   // 選んでいる席が横に隠れていたら、席の並びだけを横に動かして見せる
@@ -8194,7 +8254,7 @@ function savedLabel(){
 function stepsBar(s, cls){
   const cp = curPart(s);
   const anc = cp ? ancestors(s, cp) : [], top0 = onParts(s).filter(p => !lvOf(p));
-  return '<div class="' + (cls || "steps") + '">' + top0.map(p => '<i class="' + (p === cp ? "c" : anc[0] === p ? "p" : p.done ? "d" : "") + '" style="--c:' + T[p.t].c + '"></i>').join("") + "</div>";
+  return '<div class="' + (cls || "steps") + '">' + top0.map(p => '<i class="' + (p === cp ? "c" : anc[0] === p ? "p" : p.done ? "d" : "") + '" style="--c:' + partColor(s, p) + '"></i>').join("") + "</div>";
 }
 function zoomBar(s, cp){
   if (!cp || !lvOf(cp)) return "";
@@ -8215,7 +8275,7 @@ function parentPrem(s, d){
   return pgoal && pgoal.text ? '<div class="prem"><small>大きい論点「' + esc(cut(parentTitle(s, d.parent), 18)) + '」の目的(前提)</small><b>' + esc(pgoal.text) + "</b></div>" : "";
 }
 function parentTitle(s, key){ const g = groups(s).find(x => x.key === key); if (g) return g.title; if (/^a:/.test(key) && D.agendas[key.slice(2)]) return D.agendas[key.slice(2)].x; const d = /^d:/.test(key) && s.debates[key.slice(2)]; return d ? d.title || "論点" : "論点"; }
-function partName(s, p){ if (p.t === "goal") return "目的の審議"; if (p.t === "detail") return "細部の審議"; if (p.t === "debate") { const d = s.debates[p.d]; return "審議" + (d ? circ(dn(s, d)) : ""); } return T[p.t].n; }
+function partName(s, p){ if (p.t === "blk") return (blkOf(s, p) || {}).n || "ブロック"; if (p.t === "goal") return "目的の審議"; if (p.t === "detail") return "細部の審議"; if (p.t === "debate") { const d = s.debates[p.d]; return "審議" + (d ? circ(dn(s, d)) : ""); } return T[p.t].n; }
 function partLabel(s, p){ if (p.t === "detail") { const d = s.debates[p.d]; return "細部" + (d && d.title ? "「" + cut(d.title, 10) + "」" : ""); } if (p.t === "goal") { const d = s.debates[p.d]; return "目的" + (d && d.title ? "「" + cut(d.title, 10) + "」" : ""); } if (p.t === "debate") { const d = s.debates[p.d]; return "審議" + (d ? circ(dn(s, d)) : "") + (d && d.title ? "「" + cut(d.title, 10) + "」" : ""); } return T[p.t].n; }
 function nextPart(s){ const on = onParts(s), cp = curPart(s), i = on.indexOf(cp); return on.slice(i + 1).find(p => !p.done) || on[i + 1] || null; }
 
@@ -8223,10 +8283,11 @@ function viewSession(){
   const s = S(), cp = curPart(s), on = onParts(s), idx = on.indexOf(cp) + 1, nx = nextPart(s);
   const top = '<div class="top"><div class="wrap"><div class="r1"><button class="ttl" data-ha="sheet" data-hs="title" aria-label="会の名前を直す"><b>第' + s.no + "回</b>" + esc(titleOf(s)) + '</button><button class="tm" data-ha="sheet" data-hs="limit" aria-label="会の時間を変える"><small>会の時間</small><span id="hy-tm" class="' + (s.limit && liveElapsed(s) > s.limit * 60000 ? "over" : "") + '">' + hms(liveElapsed(s)) + '</span><small class="lim">' + (s.limit ? "/ " + s.limit + "分" : "時間は決めない") + "</small></button></div>" +
     stepsBar(s) + zoomBar(s, cp) + (lvOf(cp) > 1 ? '<div class="path">' + ancestors(s, cp).map(q => "<span>" + esc(cut(partTitle(s, q), 14)) + "</span>").join("<i>›</i>") + "<i>›</i><b>" + esc(cut(partTitle(s, cp), 14)) + "</b></div>" : "") + '<div class="r2"><span></span><span class="bt">' + savedLabel() +
-    '<button class="pill" data-ha="pause">❚❚ 休会</button><button class="pill" data-ha="sheet" data-hs="parts">✎ 構成</button></span></div></div></div>';
-  const pc = T[cp.t].c, nc = nx ? T[nx.t].c : "#4A4540";
+    '<button class="pill" data-ha="pause">❚❚ 休会</button>' + (s.map ? '<button class="pill" data-ha="mapopen">⌖ 地図</button>' : '<button class="pill" data-ha="sheet" data-hs="parts">✎ 構成</button>') + '</span></div></div></div>';
+  const mo = cp.t === "blk" && s.map ? s.map.links.filter(l => l.f === cp.b).map(l => s.map.blocks.find(x => x.id === l.t)).filter(Boolean) : null;
+  const pc = partColor(s, cp), nc = mo ? (mo.length === 1 ? mo[0].c : "#4A4540") : nx ? partColor(s, nx) : "#4A4540";
   let body = "";
-  try { body = ({ place: partPlace, verify: partVerify, pick: partPick, debate: partDebate, goal: partDebate, detail: partDebate, splitsum: partSplitsum, compare: partCompare, verdict: partVerdict, consult: partConsult, resolve: partResolve, close: partClose })[cp.t](s, cp, idx, on.length, nx); }
+  try { body = ({ place: partPlace, verify: partVerify, pick: partPick, debate: partDebate, goal: partDebate, detail: partDebate, splitsum: partSplitsum, compare: partCompare, verdict: partVerdict, consult: partConsult, resolve: partResolve, close: partClose, blk: partBlock })[cp.t](s, cp, idx, on.length, nx); }
   catch (e) { body = '<div class="body"><div class="card"><div class="cb">表示でつまずきました:' + esc(e.message) + "</div></div></div>"; console.error(e); }
   return '<div class="sv' + (cp.t === "debate" || cp.t === "goal" || cp.t === "detail" ? " talk" : "") + '" style="--pc:' + pc + ";--nc:" + nc + '">' + top + '<div class="wrap">' + body + "</div></div>";
 }
@@ -8328,6 +8389,304 @@ function entryHTML(e, opts){
   return sayHTML(e, opts);
 }
 function ago2(ms){ const m = Math.round(ms / 60000); if (m < 1) return "すぐ"; if (m < 60) return m + "分"; const h = Math.round(m / 60); if (h < 48) return h + "時間"; return Math.round(h / 24) + "日"; }
+/* ───────── 自分で組む会(h5.67):地図とブロック ─────────
+   会の流れを、ブロックを地図に置いて矢印でつないで自分で作る。ブロックは決まった中身を持たず、部品を足して組む。
+   矢印には「どんなときに通るか」を書ける。会では、いまのブロックから出ている矢印の先が「次へ」になる(2つ以上なら選ぶ)。
+   組んだ地図は「組んだ会」として残し、そこから開会する。ブロックも型として残せる */
+const COMP = { talk: ["発言録", "言", "#6B4C9A", "議員の席と発言録。印(案・反論…)も付く"], yoron: ["世論の丸", "丸", "#22808A", "案の勢力を丸の大きさで"], line: ["数直線", "％", "#2F6FB0", "いくつかに割合で分ける"],
+  crit: ["物差し", "尺", "#A9761C", "何で比べるかと重み"], score: ["採点表", "表", "#2F4F8A", "案を物差しで1〜5"], text: ["文の欄", "文", "#4A4540", "名前を付けた書く欄"], choice: ["選ぶ", "選", "#3F7A55", "選択肢から選ぶ"],
+  q: ["問い", "問", "#6B4C9A", "問いを立てて、答えを書く"], check: ["チェック", "✓", "#3F7A55", "やったら印を付ける"], ask: ["第三者に頼む", "C", "#22808A", "頼む文をコピーして答えを貼る"],
+  judge: ["理由つきの決め", "決", "#B8432F", "どれにするかと理由"], todo: ["やることにする", "→", "#3F7A55", "決定に残り、確かめる日に検証に出る"], timer: ["時間", "時", "#7A7266", "このブロックの持ち時間"] };
+const BCOLS = ["#6B4C9A", "#22808A", "#2F4F8A", "#A9761C", "#B8432F", "#3F7A55", "#4A4540", "#9A3B5A"];
+const maps = () => D.settings.maps || (D.settings.maps = {});
+const btypes = () => D.settings.btypes || (D.settings.btypes = {});
+function newComp(t){ const c = { id: rid(), t }; if (t === "text") c.label = "メモ"; if (t === "q") c.label = "何が一番困っている?"; if (t === "choice") { c.items = ["する", "しない"]; c.multi = false; } if (t === "check") c.items = ["やった"];
+  if (t === "line") c.src = "fac"; if (t === "judge") c.why = true; if (t === "timer") c.min = 10; return c; }
+const newBlock = (o) => Object.assign({ id: rid(), n: "新しいブロック", c: "#4A4540", x: 24, y: 24, comps: [], exit: "any" }, o || {});
+function newMapTpl(){ const b1 = newBlock({ n: "審議", c: "#6B4C9A", comps: [newComp("talk")] }), b2 = newBlock({ n: "議長が決める", c: "#B8432F", x: 24, y: 140, comps: [newComp("judge"), newComp("todo")] });
+  return { id: rid(), name: "新しく組んだ会", place: true, limit: 60, blocks: [b1, b2], links: [{ f: b1.id, t: b2.id, l: "" }], start: b1.id, u: now() }; }
+// 編集している地図:組んだ会(型)か、いまの会
+function mapRef(){ const me = U.me || {}; if (me.src === "sess") { const s = S(); return s && s.map || null; } return maps()[me.id] || null; }
+const blkOf = (s, p) => s && s.map && p && p.t === "blk" ? s.map.blocks.find(b => b.id === p.b) || null : null;
+const partColor = (s, p) => p.t === "blk" ? ((blkOf(s, p) || {}).c || "#4A4540") : T[p.t].c;
+/* 開会:組んだ会から。場づくり(選べる)→ ブロック(地図の順)→ 閉会 */
+function openMapSession(mid){
+  const m = maps()[mid]; if (!m) return; const st = D.settings;
+  const s = { id: rid(), no: nextNo(), kind: "map", tpl: null, splitMain: false, title: (st.nextTitle || "").trim() || m.name, limit: m.limit != null ? m.limit : 60, at: now(), date: today(), elapsed: 0, run: true, since: now(), parts: [], cur: null,
+    place: null, prep: {}, checks: {}, picks: {}, debates: {}, consult: { seat: null, ans: [], link: "", skip: false, paste: "" }, res: {}, kini: [], focus: 0, pauses: [], recap: null, u: now(),
+    map: JSON.parse(JSON.stringify(m)), mapFrom: mid, bd: {}, mopts: [], trail: [] };
+  if (m.place) s.parts.push(mkPart("place"));
+  syncParts(s); s.parts.push(mkPart("close"));
+  const first = s.parts.find(p => p.t === "blk" && p.b === s.map.start) || s.parts[0]; s.cur = (s.parts[0].t === "place" ? s.parts[0] : first).id;
+  if (st.noManual) st.nextNo = s.no + 1; st.nextTitle = ""; touch(st);
+  D.sessions[s.id] = s; D.cur = s.id; D.curU = now(); U.view = "sess"; U.seat = "sh"; U.smode = "shingi"; U.choose = null;
+}
+// 地図のブロックと、会のパーツをそろえる(途中で足した・外したブロックも)
+function syncParts(s){
+  const have = {}; s.parts.forEach(p => { if (p.t === "blk") have[p.b] = p; });
+  s.map.blocks.forEach(b => { let p = have[b.id];
+    if (!p) { p = mkPart("blk", { b: b.id }); const ci = s.parts.findIndex(q => q.t === "close"); s.parts.splice(ci < 0 ? s.parts.length : ci, 0, p); }
+    p.on = true; if (b.comps.some(c => c.t === "talk") && !(p.d && s.debates[p.d])) { const d = newDebate(s, { title: b.n, min: 20 }); p.d = d.id; } else if (p.d && s.debates[p.d]) s.debates[p.d].title = b.n; });
+  s.parts.forEach(p => { if (p.t === "blk" && !s.map.blocks.some(b => b.id === p.b)) p.on = false; });
+}
+const bdata = (s, b) => (s.bd = s.bd || {})[b.id] || (s.bd[b.id] = {});
+// 案:この会の発言で「案」を付けたものと、手で足したもの
+function mOpts(s){ const out = []; Object.values(s.debates || {}).forEach(d => d.e.forEach(e => { if (e.k === "say" && e.g === "案") out.push({ id: e.id, x: e.x }); })); (s.mopts || []).forEach(o => out.push(o)); return out; }
+function lineItems(s, c){ if (c.src === "opt") return mOpts(s).map((o, i) => ({ id: o.id, n: cut(o.x, 8), c: GCOL[i % GCOL.length] }));
+  if (c.src === "own") return (c.items || []).map((x, i) => ({ id: "o" + i, n: x, c: GCOL[i % GCOL.length] })); return members().filter(m => m.on && !isInd(m)).map(m => ({ id: m.id, n: m.s, c: m.c })); }
+function compHTML(s, p, b, c, prev){
+  const v = prev ? {} : (bdata(s, b)[c.id] || {}), C = COMP[c.t], card = (h, sub, body) => '<div class="card" style="--pc:' + C[2] + '"><div class="ch"><b>' + h + "</b><span>" + (sub || "") + '</span></div><div class="cb">' + body + "</div></div>";
+  const ta = (val, ph, rows) => '<textarea class="fi" style="min-height:' + (rows || 2.6) + 'rem"' + (prev ? "" : ' data-hin="bv" data-hk="' + b.id + ":" + c.id + '"') + ' placeholder="' + esc(ph || "") + '">' + esc(val || "") + "</textarea>";
+  const opts = prev ? [{ id: "a", x: "週3日45分" }, { id: "b", x: "毎日30分" }] : mOpts(s);
+  switch (c.t) {
+    case "talk": { if (prev) return card("発言録", "議員の席から", '<div class="empty">ここに発言が並ぶ。席と入力は下に出る。</div>'); const d = s.debates[p.d]; if (!d) return "";
+      return '<div class="log"><div class="ch"><b>発言録</b><span>' + (d.e.length > 6 ? d.e.length + " 件" : "議員の発言と審議を混ぜて書ける") + '</span></div><div class="logbody" id="hy-logbody" data-d="' + d.id + '">' + (d.e.length ? d.e.map(e => entryHTML(e)).join("") : '<div class="empty" style="padding:.6rem .1rem">まず議長として事実か問いを置く。</div>') + '</div><button class="lognew" data-ha="logbottom">↓ 新しい発言へ</button></div>'; }
+    case "q": return card("問い", "", "<b>" + esc(c.label || "問い") + "</b>" + '<div style="margin-top:.4rem">' + ta(v.x, "答え") + "</div>");
+    case "text": return card(esc(c.label || "文の欄"), "", ta(v.x, c.ph || "", 3.4));
+    case "check": return card("チェック", "", (c.items || []).map((x, i) => '<button class="chk" ' + (prev ? "" : 'data-ha="bchk" data-hk="' + b.id + ":" + c.id + '" data-hv="' + i + '"') + '><span class="box' + ((v.on || {})[i] ? " on" : "") + '">' + ((v.on || {})[i] ? "✓" : "") + "</span><span><b>" + esc(x) + "</b></span></button>").join(""));
+    case "choice": return card("選ぶ", c.multi ? "いくつでも" : "1つ", '<div class="chips">' + (c.items || []).map((x, i) => '<button class="chip' + ((v.on || {})[i] ? " on" : "") + '" ' + (prev ? "" : 'data-ha="bpick" data-hk="' + b.id + ":" + c.id + '" data-hv="' + i + '"') + ">" + esc(x) + "</button>").join("") + "</div>");
+    case "yoron": { const w = v.w || {}, has = opts.length && opts.every(o => w[o.id] != null), top = has ? opts.slice().sort((a, b2) => w[b2.id] - w[a.id])[0] : null;
+      return card("世論", "押すと大きくなる", opts.length ? '<div class="bubs">' + opts.map((o, i) => { const val = has ? w[o.id] : Math.round(100 / opts.length), sz = 62 + Math.sqrt(val) * 6.5;
+        return '<button class="bb' + (top && top.id === o.id ? " lead" : "") + '" style="--c:' + GCOL[i % GCOL.length] + ";width:" + sz + "px;height:" + sz + 'px" ' + (prev ? "" : 'data-ha="byo" data-hk="' + b.id + ":" + c.id + '" data-hv="' + o.id + '"') + "><b>" + val + "%</b><span>" + esc(cut(o.x, 12)) + "</span></button>"; }).join("") + "</div>" +
+        (prev ? "" : '<div class="links" style="margin:.4rem 0 0"><button data-ha="byo0" data-hk="' + b.id + ":" + c.id + '">均す</button><button data-ha="madd">＋ 案を足す</button></div>') : '<div class="empty">「案」を付けた発言か「＋ 案を足す」で、案がここに並ぶ。</div>' + (prev ? "" : '<div class="links"><span></span><button data-ha="madd">＋ 案を足す</button></div>')); }
+    case "line": { const it = prev ? members().filter(m => m.on && !isInd(m)).slice(0, 3).map(m => ({ id: m.id, n: m.s, c: m.c })) : lineItems(s, c); if (it.length < 2) return card("数直線", "", '<div class="empty">分けるものが2つ以上いる。</div>');
+      let w = (v.w && v.w.length === it.length) ? v.w.slice() : it.map((_, i) => i === 0 ? 100 - Math.floor(100 / it.length / 5) * 5 * (it.length - 1) : Math.floor(100 / it.length / 5) * 5); let acc = 0;
+      return card("数直線", "区切りを動かす", '<div class="mixbar"' + (prev ? "" : ' data-bline="' + b.id + ":" + c.id + '"') + ">" + it.map((x, i) => '<span class="mseg" style="--c:' + x.c + ";width:" + w[i] + '%">' + esc(x.n) + "<b>" + w[i] + "</b></span>").join("") + it.slice(0, -1).map((x, i) => { acc += w[i]; return '<span class="mhd" data-bh="' + i + '" style="left:' + acc + '%"><i></i></span>'; }).join("") + "</div>"); }
+    case "crit": { const w = v.w || {}; return '<div class="card" style="--pc:' + C[2] + '"><div class="ch"><b>物差し</b><span>重み 0〜5</span></div>' + crits().map(cr => { const cur = w[cr.id] != null ? w[cr.id] : cr.w;
+      return '<div class="wrow"><span class="nm2">' + esc(cr.name) + '</span><span class="wsel">' + [0, 1, 2, 3, 4, 5].map(k => '<button class="' + (cur === k ? "on" : "") + '" ' + (prev ? "" : 'data-ha="bcw" data-hk="' + b.id + ":" + c.id + '" data-hd="' + cr.id + '" data-hv="' + k + '"') + ">" + (k ? k : "外す") + "</button>").join("") + "</span></div>"; }).join("") + "</div>"; }
+    case "score": { const cw = critW(s, b), cs = crits().filter(cr => cw[cr.id] > 0), sc = v.sc || {}; if (!opts.length || !cs.length) return card("採点表", "", '<div class="empty">' + (!opts.length ? "案がまだない。" : "物差しの重みが全部0。") + "</div>");
+      const tot = o => cs.reduce((a, cr) => a + ((sc[o.id] || {})[cr.id] || 0) * cw[cr.id], 0), best = opts.slice().sort((a, b2) => tot(b2) - tot(a))[0];
+      return '<div class="card" style="--pc:' + C[2] + '"><div class="ch"><b>採点表</b><span>押すと1〜5が回る</span></div><div class="tblw"><table class="tbl"><tr><th></th>' + opts.map(o => "<th>" + esc(cut(o.x, 8)) + "</th>").join("") + "</tr>" +
+        cs.map(cr => "<tr><td>" + esc(cr.name) + '<small style="color:var(--sub)"> ×' + cw[cr.id] + "</small></td>" + opts.map(o => '<td><button class="sc" ' + (prev ? "" : 'data-ha="bsc" data-hk="' + b.id + ":" + c.id + '" data-hd="' + o.id + '" data-hv="' + cr.id + '"') + ">" + ((sc[o.id] || {})[cr.id] || "·") + "</button></td>").join("") + "</tr>").join("") +
+        "<tr><td><b>合計</b></td>" + opts.map(o => '<td class="' + (best && o.id === best.id && tot(o) ? "best2" : "") + '"><b>' + tot(o) + "</b></td>").join("") + "</tr></table></div></div>"; }
+    case "ask": return card("第三者に頼む", "", '<button class="copy" ' + (prev ? "" : 'data-ha="bask" data-hk="' + b.id + ":" + c.id + '"') + '><span>⧉</span><span>頼む文をコピー<small>このブロックの発言と欄をまとめる</small></span></button><div style="margin-top:.5rem">' + ta(v.x, "答えを貼る", 3) + "</div>");
+    case "judge": { return '<div class="verdict"><div class="vh"><span>理由つきの決め</span><span>' + (c.why ? "理由は必ず" : "") + '</span></div><div class="vb"><div class="chips" style="margin-bottom:.5rem">' + opts.map(o => '<button class="chip' + (v.pick === o.id ? " on" : "") + '" ' + (prev ? "" : 'data-ha="bjp" data-hk="' + b.id + ":" + c.id + '" data-hv="' + o.id + '"') + ">" + esc(cut(o.x, 16)) + "</button>").join("") +
+      "</div>" + (prev ? '<input class="fi" placeholder="別の答えを書く">' : '<input class="fi" data-hin="bjo" data-hk="' + b.id + ":" + c.id + '" value="' + esc(v.own || "") + '" placeholder="別の答えを書く(案から選ばないとき)">') + '<div class="lbl" style="margin-top:.5rem">理由</div>' + (prev ? '<textarea class="fi"></textarea>' : '<textarea class="fi" style="min-height:2.6rem" data-hin="bjw" data-hk="' + b.id + ":" + c.id + '" placeholder="何を見て決めたか">' + esc(v.why || "") + "</textarea>") + "</div></div>"; }
+    case "todo": return card("やることにする", "閉会で決定に残る", (prev ? '<input class="fi" placeholder="やること">' : '<input class="fi" data-hin="btx" data-hk="' + b.id + ":" + c.id + '" value="' + esc(v.x || "") + '" placeholder="やること(空なら決めの答え)">') + '<div class="lbl" style="margin-top:.5rem">確かめる日</div><div class="chips">' + [[7, "1週間後"], [14, "2週間後"], [30, "1か月後"]].map(([dd, l]) => '<button class="chip' + ((v.days || 14) === dd ? " on" : "") + '" ' + (prev ? "" : 'data-ha="bdays" data-hk="' + b.id + ":" + c.id + '" data-hv="' + dd + '"') + ">" + l + "</button>").join("") + "</div>");
+    case "timer": { const st0 = v.at || 0, left = st0 ? c.min * 60000 - (now() - st0) : c.min * 60000; return card("時間", c.min + "分", '<b style="font-size:1.4rem;font-variant-numeric:tabular-nums">' + (left <= 0 ? "時間が来た" : ms2(left)) + "</b>"); }
+  }
+  return "";
+}
+function critW(s, b){ const out = {}; crits().forEach(cr => { out[cr.id] = cr.w; }); b.comps.filter(c => c.t === "crit").forEach(c => { const w = (bdata(s, b)[c.id] || {}).w || {}; Object.assign(out, w); }); return out; }
+function partBlock(s, p, i, n, nx){
+  const b = blkOf(s, p); if (!b) return '<div class="body">このブロックは地図から外れています。</div>' + foot(s, nx, nextLabel(s, nx));
+  const bd = bdata(s, b); b.comps.filter(c => c.t === "timer").forEach(c => { bd[c.id] = bd[c.id] || {}; if (!bd[c.id].at) bd[c.id].at = now(); });
+  const outs = s.map.links.filter(l => l.f === b.id).map(l => ({ l, b: s.map.blocks.find(x => x.id === l.t) })).filter(x => x.b);
+  const d = p.d && s.debates[p.d], si = d ? seatInput(s, d) : null;
+  const ch = U.choose === p.id && outs.length > 1 ? '<div class="brch"><b>次はどこへ?</b>' + outs.map(o => '<button style="--c:' + o.b.c + '" data-ha="mgo" data-hv="' + o.b.id + '"><span>' + esc(o.b.n) + "</span><small>" + esc(o.l.l || "") + "</small></button>").join("") + "</div>" : "";
+  const label = !outs.length ? "次へ:閉会" : outs.length === 1 ? "次へ:" + cut(outs[0].b.n, 10) : "次へ", sub = outs.length > 1 ? "行き先が" + outs.length + "つ" : outs.length === 1 && outs[0].l.l ? outs[0].l.l : "";
+  return '<div class="ptitle"><small>ブロック</small><h2>' + esc(b.n) + '</h2></div><div class="body">' + (b.comps.length ? b.comps.map(c => compHTML(s, p, b, c)).join("") : '<div class="card"><div class="cb"><div class="empty">部品がまだない。上の「⌖ 地図」から中身を組む。</div></div></div>') + "</div>" +
+    foot(s, null, label, sub, ch + (si ? si.seatsHTML + si.inp + '<div style="height:.45rem"></div>' : ""));
+}
+// 次へ:矢印が1つならそこへ、2つ以上なら選ぶ、なければ閉会へ
+function mapNext(s, cp){
+  const b = blkOf(s, cp); if (!b) return false;
+  const bd = bdata(s, b);
+  if (b.exit === "judge" && b.comps.some(c => c.t === "judge" && (!(bd[c.id] || {}).pick && !((bd[c.id] || {}).own || "").trim() || (c.why && !((bd[c.id] || {}).why || "").trim())))) { toast("決めと理由を書くと、このブロックを出られる"); return true; }
+  if (b.exit === "timer" && U.nextArm !== cp.id) { const tc = b.comps.find(c => c.t === "timer"), at = tc && (bd[tc.id] || {}).at; if (tc && at && now() - at < tc.min * 60000) { U.nextArm = cp.id; render(); toast("まだ時間が残っている。もう一度押すと進む"); return true; } }
+  const outs = s.map.links.filter(l => l.f === b.id && s.map.blocks.some(x => x.id === l.t));
+  if (outs.length > 1) { U.choose = U.choose === cp.id ? null : cp.id; render(); return true; }
+  const to = outs.length ? s.parts.find(p => p.t === "blk" && p.b === outs[0].t) : s.parts.find(p => p.t === "close");
+  mut(() => { cp.done = true; (s.trail = s.trail || []).push(b.id); if (to) goPart(s, to.id); U.choose = null; }); return true;
+}
+// 閉会:「やることにする」を決定に残す(確かめる日に検証に出る)
+function mapFinalize(s){
+  if (!s.map) return;
+  s.map.blocks.forEach(b => { const bd = (s.bd || {})[b.id] || {}, jc = b.comps.find(c => c.t === "judge"), jv = jc ? bd[jc.id] || {} : {}, opts = mOpts(s), pick = (opts.find(o => o.id === jv.pick) || {}).x || (jv.own || "").trim();
+    b.comps.filter(c => c.t === "todo").forEach(c => { const v = bd[c.id] || {}, text = (v.x || "").trim() || pick; if (!text) return; const days = v.days || 14;
+      const dec = { id: rid(), text, map: null, at: today(), under: null, lv: 0, pdec: null, goal: null, kijun: null, verdict: { why: (jv.why || "").trim(), opts: pick ? [pick] : [], yo: [] }, no: s.no, sess: s.id, agenda: null, mode: "", how: "", every: days, checkAt: addDays(today(), days), results: [], st: "active", u: now(), block: b.n };
+      D.decisions[dec.id] = dec; }); });
+}
+function mapPrompt(s, b){
+  const L = ["最高評議会の「" + b.n + "」について、第三者の目で意見をください。", "", "会:" + (s.title || "")];
+  const p = s.parts.find(q => q.t === "blk" && q.b === b.id), d = p && p.d && s.debates[p.d];
+  if (d && d.e.length) { L.push("", "発言録:"); d.e.forEach(e => { if (e.k === "say") L.push("- " + memberOf(e.m).name + ":" + e.x + (e.g ? "〔" + e.g + "〕" : "")); else if (e.k === "shingi" || e.k === "sum") L.push("- 議長:" + e.x); }); }
+  const bd = bdata(s, b); b.comps.forEach(c => { const v = bd[c.id] || {}; if ((c.t === "text" || c.t === "q") && (v.x || "").trim()) L.push("", (c.label || COMP[c.t][0]) + ":" + v.x.trim()); });
+  if (Object.keys(D.settings.blends || {}).length) L.push("", "「推進派60%・慎重派40%」のような発言者は、その割合で派閥の考えが混ざった立場です。");
+  L.push("", "見落としている点・別の案・反対の立場からの意見を、短く箇条書きで。"); return L.join("\n");
+}
+/* ── 地図の画面 ── */
+function viewMap(){
+  const m = mapRef(), me = U.me; if (!m) { U.view = "home"; return viewHome(); }
+  const sess = me.src === "sess", s = sess ? S() : null, sel = me.sel && m.blocks.find(b => b.id === me.sel), z = me.zoom || 1;
+  const cur = s ? blkOf(s, curPart(s)) : null, trail = s ? s.trail || [] : [];
+  let h = '<div class="sv" style="--pc:#22201C;--nc:#22201C"><div class="top"><div class="wrap"><div class="r1"><button class="ttl" data-ha="mapback"><b>‹</b>' + (sess ? "会に戻る" : "最高評議会") + '</button><button class="tm"><small>' + (sess ? "いまの会の地図" : "組んだ会") + '</small><span style="font-size:.85rem">' + esc(cut(sess ? (s.title || "第" + s.no + "回") : m.name, 14)) + "</span></button></div>" +
+    '<div class="r2"><span></span><span class="bt">' + (sess ? "" : '<button class="pill" data-ha="mapren">名前</button>') + '<button class="pill" data-ha="mapplace">場づくり ' + (m.place ? "あり" : "なし") + "</button>" + (sess ? '<button class="pill" data-ha="mapsave">組んだ会として残す</button>' : '<button class="pill" data-ha="mapdel">消す</button>') + "</span></div></div></div>";
+  h += '<div class="wrap"><div class="bmap" id="hy-bmap" style="height:' + Math.max(460, Math.max(0, ...m.blocks.map(b => b.y)) * z + 120) + 'px"><div class="binner" style="transform:scale(' + z + ')"><svg class="blines" id="hy-blines"><defs><marker id="hy-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7A7266"/></marker></defs></svg>' +
+    m.blocks.map(b => '<div class="bk' + (me.sel === b.id ? " sel" : "") + (cur && cur.id === b.id ? " now" : "") + (s && trail.includes(b.id) && !(cur && cur.id === b.id) ? " bpast" : "") + '" data-bid="' + b.id + '" style="--c:' + b.c + ";left:" + b.x + "px;top:" + b.y + 'px"><div class="k">' + (m.start === b.id ? "はじめ" : "") + (cur && cur.id === b.id ? "・いま" : "") + '</div><div class="n">' + esc(b.n) + '</div><div class="bkc">' + b.comps.map(c => "<i>" + COMP[c.t][1] + "</i>").join("") + "</div></div>").join("") +
+    '<div id="hy-blabs"></div></div><div class="zoom"><button data-ha="mapz" data-hv="-1">−</button><button data-ha="mapz" data-hv="1">＋</button></div></div>';
+  h += '<div class="bmenu">' + (sel ? '<b style="color:' + sel.c + '">' + esc(cut(sel.n, 12)) + '</b><button data-ha="mapedit">中身を組む</button><button data-ha="maplink" class="' + (me.link ? "on" : "") + '">' + (me.link ? "つなぐ先を押す" : "矢印でつなぐ") + "</button>" + (m.start === sel.id ? "" : '<button data-ha="mapstart">はじめにする</button>') + (s && !(cur && cur.id === sel.id) ? '<button data-ha="mapgo">ここへ行く</button>' : "") + '<button data-ha="mapbdel">外す</button>'
+    : "<span>ブロックを押す。矢印の札を押すと、通るときの言葉を書ける・外せる</span>") + "</div>";
+  h += '<div class="sech">足す</div><div class="ppal"><button data-ha="mapnew" style="--c:#4A4540"><i>＋</i>白紙のブロック</button><button data-ha="sheet" data-hs="btypes" style="--c:#6B4C9A"><i>型</i>ブロックの型から</button></div>';
+  if (!sess) h += '<div style="padding:.6rem 16px 1.2rem"><div class="lbl">会の時間</div><div class="chips">' + [15, 30, 45, 60, 90, 120].map(x => '<button class="chip' + (m.limit === x ? " on" : "") + '" data-ha="maplim" data-hv="' + x + '">' + x + "分</button>").join("") + '<button class="chip' + (!m.limit ? " on" : "") + '" data-ha="maplim" data-hv="0">決めない</button></div><button class="bigbtn" style="--bc:var(--ink);margin-top:.8rem" data-ha="mapopensess" data-hv="' + m.id + '">この地図で開会</button></div>';
+  return h + "</div></div>";
+}
+// 矢印は描いたあとにブロックの大きさから引く
+function mapLines(){
+  const box = $("#hy-bmap"), svg = $("#hy-blines"), labs = $("#hy-blabs"), m = mapRef(); if (!box || !svg || !m) return;
+  svg.querySelectorAll("path").forEach(x => x.remove()); labs.innerHTML = "";
+  const el = id => box.querySelector('[data-bid="' + id + '"]'), s = U.me.src === "sess" ? S() : null, trail = s ? (s.trail || []).concat(((blkOf(s, curPart(s)) || {}).id) || []) : [];
+  m.links.forEach((k, i) => { const A = el(k.f), C = el(k.t); if (!A || !C) return;
+    const a = [A.offsetLeft + A.offsetWidth / 2, A.offsetTop + A.offsetHeight / 2], c = [C.offsetLeft + C.offsetWidth / 2, C.offsetTop + C.offsetHeight / 2];
+    const clip = (p0, e, q) => { const dx = q[0] - p0[0], dy = q[1] - p0[1], t = Math.min(Math.abs((e.offsetWidth / 2 + 5) / (dx || 1e-6)), Math.abs((e.offsetHeight / 2 + 5) / (dy || 1e-6))); return [p0[0] + dx * t, p0[1] + dy * t]; };
+    const p1 = clip(a, A, c), p2 = clip(c, C, a), back = m.links.some(z => z.f === k.t && z.t === k.f), nx = -(p2[1] - p1[1]), ny = p2[0] - p1[0], nl = Math.hypot(nx, ny) || 1, off = back ? 14 : 0, mx = (p1[0] + p2[0]) / 2 + nx / nl * off, my = (p1[1] + p2[1]) / 2 + ny / nl * off;
+    const walked = s && trail.includes(k.f) && trail.includes(k.t), pth = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    pth.setAttribute("d", "M" + p1[0] + " " + p1[1] + " Q" + mx + " " + my + " " + p2[0] + " " + p2[1]); pth.setAttribute("fill", "none"); pth.setAttribute("stroke", walked ? "#22201C" : "#7A7266"); pth.setAttribute("stroke-width", walked ? "2.6" : "1.6"); pth.setAttribute("marker-end", "url(#hy-ar)"); svg.appendChild(pth);
+    const t = document.createElement("button"); t.className = "alab" + (k.l ? "" : " empty"); t.textContent = k.l || "＋"; t.style.left = mx + "px"; t.style.top = my + "px"; t.dataset.ha = "maplab"; t.dataset.hv = i; labs.appendChild(t); });
+}
+// ドラッグで動かす。動かさずに離したら選ぶ(つなぐ途中なら、そこへ矢印)
+function mapDrag(ev){
+  const bk = ev.target.closest && ev.target.closest("#hy-bmap .bk"); if (!bk) return false; ev.preventDefault();
+  const m = mapRef(); if (!m) return false; const b = m.blocks.find(x => x.id === bk.dataset.bid); if (!b) return false;
+  const z = (U.me && U.me.zoom) || 1, sx = ev.clientX, sy = ev.clientY, ox = b.x, oy = b.y; let moved = false;
+  const mv = q => { const dx = (q.clientX - sx) / z, dy = (q.clientY - sy) / z; if (Math.abs(dx) + Math.abs(dy) > 4) moved = true; if (!moved) return; b.x = Math.max(0, Math.round(ox + dx)); b.y = Math.max(0, Math.round(oy + dy)); bk.style.left = b.x + "px"; bk.style.top = b.y + "px"; mapLines(); };
+  const up = () => { document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up);
+    if (moved) { mapTouch(); return; }
+    if (U.me.link && U.me.sel && U.me.sel !== b.id) { const f = U.me.sel; if (!m.links.some(l => l.f === f && l.t === b.id)) m.links.push({ f, t: b.id, l: "" }); U.me.link = false; U.me.sel = b.id; mapTouch(); render(); return; }
+    U.me.sel = U.me.sel === b.id ? null : b.id; U.me.link = false; render(); };
+  document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up); return true;
+}
+function mapTouch(){ const m = mapRef(); if (!m) return; m.u = now(); if (U.me.src === "sess") { const s = S(); syncParts(s); touch(s); } else touch(D.settings); saveLocal(); queuePush(); }
+/* ── ブロックの中身を組む ── */
+function blkRef(){ const m = mapRef(); return m && U.be && m.blocks.find(b => b.id === U.be.bid) || null; }
+function viewBlock(){
+  const b = blkRef(); if (!b) { U.view = "map"; return viewMap(); }
+  let h = '<div class="sv" style="--pc:' + b.c + ";--nc:" + b.c + ";--c:" + b.c + '"><div class="top"><div class="wrap"><div class="r1"><button class="ttl" data-ha="blkback"><b>‹</b>地図</button><button class="tm"><small>ブロック</small><span style="font-size:.85rem">中身を組む</span></button></div></div></div><div class="wrap" style="padding-bottom:1.2rem">';
+  h += '<div class="ed-h"><input data-hin="bname" value="' + esc(b.n) + '" aria-label="ブロックの名前"></div><div class="cols">' + BCOLS.map(c => '<button style="background:' + c + '" class="' + (c === b.c ? "on" : "") + '" data-ha="bcol" data-hv="' + c + '" aria-label="色"></button>').join("") + "</div>";
+  h += '<div class="seg2"><button class="' + (U.be.see ? "" : "on") + '" data-ha="bsee" data-hv="0">組む</button><button class="' + (U.be.see ? "on" : "") + '" data-ha="bsee" data-hv="1">会での見え方</button></div>';
+  if (U.be.see) return h + '<div class="body" style="padding-top:0">' + b.comps.map(c => compHTML(null, null, b, c, true)).join("") + "</div></div></div>";
+  h += '<div class="sech">中の部品(上から順に出る)</div>' + (b.comps.length ? "" : '<p class="note" style="margin:0 16px">まだ何もない。下から足す。</p>');
+  b.comps.forEach((c, i) => { const C = COMP[c.t]; h += '<div class="comp' + (U.be.open === i ? " open" : "") + '" style="--c:' + C[2] + '"><span class="ic">' + C[1] + '</span><span class="tt"><b>' + esc((c.t === "text" || c.t === "q") && c.label ? c.label : C[0]) + "</b><small>" + C[3] + '</small></span><span class="ops"><button data-ha="cset" data-hv="' + i + '" aria-label="設定">⚙</button><button data-ha="cmove" data-hv="' + i + '" data-hd="-1" aria-label="上へ">↑</button><button data-ha="cmove" data-hv="' + i + '" data-hd="1" aria-label="下へ">↓</button><button data-ha="cdel" data-hv="' + i + '" aria-label="外す">×</button></span></div>' + (U.be.open === i ? compSetHTML(c, i) : ""); });
+  h += '<div class="sech">部品を足す</div><div class="ppal">' + Object.entries(COMP).map(([k, C]) => '<button data-ha="cadd" data-hv="' + k + '" style="--c:' + C[2] + '"><i>' + C[1] + "</i>" + C[0] + "</button>").join("") + "</div>";
+  h += '<div class="sech">このブロックを出るとき</div><div class="exitr">' + [["any", "いつでも出られる"], ["judge", "決めと理由が書けたら"], ["timer", "時間が来たら"]].map(([k, l]) => '<button class="chip' + ((b.exit || "any") === k ? " on" : "") + '" data-ha="bexit" data-hv="' + k + '">' + l + "</button>").join("") + "</div>";
+  h += '<div style="padding:0 16px"><button class="bigbtn" style="--bc:' + b.c + '" data-ha="bsavetype">ブロックの型として残す<small>次から「ブロックの型から」で足せる</small></button></div>';
+  return h + "</div></div>";
+}
+function compSetHTML(c, i){
+  const inp = (k, v, ph) => '<input class="fi" data-hin="cset" data-hk="' + i + '" data-hd="' + k + '" value="' + esc(v || "") + '" placeholder="' + esc(ph || "") + '">';
+  const chips = (k, arr, cur) => '<div class="chips">' + arr.map(([v, l]) => '<button class="chip' + (String(cur) === String(v) ? " on" : "") + '" data-ha="csetv" data-hk="' + i + '" data-hd="' + k + '" data-hv="' + v + '">' + l + "</button>").join("") + "</div>";
+  let x = "";
+  if (c.t === "text") x = '<div class="lbl">欄の名前</div>' + inp("label", c.label, "例:前回の決定はどうなった") + '<div class="lbl">書く前に出す例</div>' + inp("ph", c.ph, "例:3日しか守れなかった");
+  else if (c.t === "q") x = '<div class="lbl">問い</div>' + inp("label", c.label, "例:何が一番困っている?");
+  else if (c.t === "choice") x = '<div class="lbl">選択肢(・で区切る)</div>' + inp("items", (c.items || []).join("・")) + '<div class="lbl">選べる数</div>' + chips("multi", [[false, "1つ"], [true, "いくつでも"]], !!c.multi);
+  else if (c.t === "check") x = '<div class="lbl">項目(・で区切る)</div>' + inp("items", (c.items || []).join("・"), "例:効いた・続いた");
+  else if (c.t === "line") x = '<div class="lbl">分けるもの</div>' + chips("src", [["fac", "派閥"], ["opt", "案"], ["own", "自分で書く"]], c.src || "fac") + (c.src === "own" ? '<div class="lbl">分けるもの(・で区切る)</div>' + inp("items", (c.items || []).join("・")) : "");
+  else if (c.t === "judge") x = '<div class="lbl">理由</div>' + chips("why", [[true, "必ず書く"], [false, "なくてよい"]], c.why !== false);
+  else if (c.t === "timer") x = '<div class="lbl">持ち時間</div>' + chips("min", [[5, "5分"], [10, "10分"], [20, "20分"], [30, "30分"]], c.min || 10);
+  else x = '<p class="note" style="margin:0">設定はない</p>';
+  return '<div class="cset" style="--c:' + COMP[c.t][2] + '">' + x + "</div>";
+}
+function viewBtypesSheet(){
+  const ts = Object.values(btypes()).filter(t => !t.del).sort((a, b) => (b.u || 0) - (a.u || 0));
+  return sheetWrap("<h3>ブロックの型から足す</h3>" + (ts.length ? ts.map(t => '<div class="bt-row" style="--c:' + t.c + '"><span class="sw"></span><span style="flex:1"><b>' + esc(t.n) + "</b><small>" + t.comps.map(c => COMP[c.t][0]).join("・") + '</small></span><button class="mini" data-ha="btadd" data-hv="' + t.id + '">足す</button><button class="mini" data-ha="btdel" data-hv="' + t.id + '">消す</button></div>').join("") : '<p class="note">まだない。ブロックの中身を組んで「ブロックの型として残す」を押すと、ここに並ぶ。</p>') +
+    '<div class="bt-row" style="--c:#4A4540"><span class="sw"></span><span style="flex:1"><b>白紙</b><small>部品なし</small></span><button class="mini" data-ha="mapnew">足す</button></div>');
+}
+// 組んだ会の一覧(ホーム)
+function mapsCard(){
+  const ms = Object.values(maps()).filter(m => !m.del).sort((a, b) => (b.u || 0) - (a.u || 0));
+  return '<div class="card" style="--pc:var(--p4)"><div class="ch"><b>組んだ会</b><span>地図とブロックで、自分で作った会の流れ</span></div>' +
+    ms.map(m => '<div class="tplrow"><span class="mini-map">' + m.blocks.slice(0, 6).map(b => '<i style="background:' + b.c + '"></i>').join("") + '</span><span style="flex:1;min-width:0"><b>' + esc(m.name) + "</b><small>" + m.blocks.length + "ブロック・" + (m.limit ? m.limit + "分" : "時間は決めない") + '</small></span><button class="mini" data-ha="mapeditT" data-hv="' + m.id + '">組む</button><button class="mini" data-ha="mapopensess" data-hv="' + m.id + '">開会</button></div>').join("") +
+    '<button class="addbtn" data-ha="mapnewT">＋ 地図で新しく組む</button></div>';
+}
+function mapAction(a, v, b, s){
+  const m = mapRef(), me = U.me || {};
+  switch (a) {
+    case "mapnewT": { const t = newMapTpl(); maps()[t.id] = t; touch(D.settings); U.me = { src: "tpl", id: t.id, sel: null }; U.view = "map"; saveLocal(); queuePush(); render(); return true; }
+    case "mapeditT": U.me = { src: "tpl", id: v, sel: null }; U.view = "map"; render(); return true;
+    case "mapopen": U.me = { src: "sess", sel: null }; U.view = "map"; render(); return true;
+    case "mapopensess": if (S()) { toast("いま開いている会がある"); return true; } mut(() => openMapSession(v)); return true;
+    case "mapback": U.view = me.src === "sess" ? "sess" : "home"; U.me = null; render(); return true;
+    case "mapz": me.zoom = Math.max(.5, Math.min(1.6, (me.zoom || 1) + (+v) * .2)); render(); return true;
+  }
+  if (!m) return false;
+  switch (a) {
+    case "mapren": { const x = prompt("組んだ会の名前", m.name); if (x == null) return true; m.name = x.trim() || m.name; mapTouch(); render(); return true; }
+    case "mapplace": m.place = !m.place; if (me.src === "sess") toast("場づくりは、次にこの地図で開く会から"); mapTouch(); render(); return true;
+    case "maplim": m.limit = +v || null; mapTouch(); render(); return true;
+    case "mapdel": if (!confirm("この組んだ会を消しますか。")) return true; m.del = true; mapTouch(); U.view = "home"; U.me = null; render(); return true;
+    case "mapsave": { const t = JSON.parse(JSON.stringify(m)); t.id = rid(); t.name = (S().title || "組んだ会") + "の地図"; t.u = now(); delete t.del; maps()[t.id] = t; touch(D.settings); saveLocal(); queuePush(); toast("「" + t.name + "」として残した"); return true; }
+    case "mapnew": { const nb = newBlock({ x: 24 + (m.blocks.length * 37) % 200, y: Math.max(0, ...m.blocks.map(x => x.y)) + 110 }); m.blocks.push(nb); if (!m.start) m.start = nb.id; me.sel = nb.id; U.sheet = null; mapTouch(); render(); return true; }
+    case "btadd": { const t = btypes()[v]; if (!t) return true; const nb = newBlock({ n: t.n, c: t.c, exit: t.exit || "any", comps: t.comps.map(c => Object.assign({}, c, { id: rid() })), x: 24, y: Math.max(0, ...m.blocks.map(x => x.y)) + 110 }); m.blocks.push(nb); me.sel = nb.id; U.sheet = null; mapTouch(); render(); return true; }
+    case "btdel": { const t = btypes()[v]; if (t && confirm("この型を消しますか(もう足したブロックはそのまま)。")) { t.del = true; touch(D.settings); saveLocal(); queuePush(); render(); } return true; }
+    case "maplink": me.link = !me.link; render(); return true;
+    case "mapstart": m.start = me.sel; mapTouch(); render(); return true;
+    case "mapbdel": { const id = me.sel; if (!id || !confirm("このブロックを地図から外しますか。")) return true; m.blocks = m.blocks.filter(x => x.id !== id); m.links = m.links.filter(l => l.f !== id && l.t !== id); if (m.start === id) m.start = (m.blocks[0] || {}).id || null; me.sel = null; mapTouch(); render(); return true; }
+    case "maplab": { const k = m.links[+v]; if (!k) return true; const x = prompt("この矢印を通るのは、どんなとき?(空でもよい。「外す」と書くと矢印を外す)", k.l || ""); if (x == null) return true; if (x.trim() === "外す") m.links.splice(+v, 1); else k.l = x.trim(); mapTouch(); render(); return true; }
+    case "mapgo": { const s0 = S(); if (!s0) return true; const p = s0.parts.find(q => q.t === "blk" && q.b === me.sel); if (!p) return true; mut(() => { goPart(s0, p.id); }); U.view = "sess"; U.me = null; render(); return true; }
+    case "mapedit": U.be = { bid: me.sel, open: -1, see: false }; U.view = "block"; render(); return true;
+  }
+  const bk = blkRef();
+  if (bk) switch (a) {
+    case "blkback": U.view = "map"; render(); return true;
+    case "bcol": bk.c = v; mapTouch(); render(); return true;
+    case "bsee": U.be.see = v === "1"; render(); return true;
+    case "cadd": bk.comps.push(newComp(v)); U.be.open = bk.comps.length - 1; mapTouch(); render(); return true;
+    case "cset": U.be.open = U.be.open === +v ? -1 : +v; render(); return true;
+    case "cmove": { const i = +v, j = i + (+b.dataset.hd); if (j < 0 || j >= bk.comps.length) return true; [bk.comps[i], bk.comps[j]] = [bk.comps[j], bk.comps[i]]; U.be.open = -1; mapTouch(); render(); return true; }
+    case "cdel": bk.comps.splice(+v, 1); U.be.open = -1; mapTouch(); render(); return true;
+    case "csetv": { const c = bk.comps[+b.dataset.hk]; if (!c) return true; const k = b.dataset.hd; c[k] = v === "true" ? true : v === "false" ? false : /^\d+$/.test(v) ? +v : v; mapTouch(); render(); return true; }
+    case "bexit": bk.exit = v; mapTouch(); render(); return true;
+    case "bsavetype": { const t = { id: rid(), n: bk.n, c: bk.c, exit: bk.exit, comps: bk.comps.map(c => Object.assign({}, c)), u: now() }; btypes()[t.id] = t; touch(D.settings); saveLocal(); queuePush(); toast("「" + bk.n + "」を型として残した"); return true; }
+  }
+  return false;
+}
+// 会の中の部品の操作
+function compAction(a, v, b, s){
+  if (!s || !s.map) return false; const [bid, cid] = String(b.dataset.hk || "").split(":"), blk = s.map.blocks.find(x => x.id === bid), c = blk && blk.comps.find(x => x.id === cid);
+  if (a === "madd") { const x = prompt("案を足す"); if (x && x.trim()) mut(() => { (s.mopts = s.mopts || []).push({ id: rid(), x: x.trim() }); }); return true; }
+  if (a === "mgo") { const cp = curPart(s), to = s.parts.find(p => p.t === "blk" && p.b === v); if (to) mut(() => { cp.done = true; (s.trail = s.trail || []).push((blkOf(s, cp) || {}).id); goPart(s, to.id); U.choose = null; }); return true; }
+  if (!c) return false; const bd = bdata(s, blk), val = bd[c.id] || (bd[c.id] = {});
+  switch (a) {
+    case "bchk": mut(() => { val.on = val.on || {}; val.on[v] = !val.on[v]; }); return true;
+    case "bpick": mut(() => { val.on = c.multi ? (val.on || {}) : {}; val.on[v] = !(c.multi && (val.on || {})[v]) ; if (c.multi && !val.on[v]) delete val.on[v]; }); return true;
+    case "byo": mut(() => { const os = mOpts(s), w = val.w && os.every(o => val.w[o.id] != null) ? Object.assign({}, val.w) : Object.fromEntries(os.map(o => [o.id, Math.round(100 / os.length)]));
+      const up = Math.min(100 - w[v], 10), rest = os.filter(o => o.id !== v), tot = rest.reduce((t, o) => t + w[o.id], 0) || 1; w[v] += up; rest.forEach(o => { w[o.id] = Math.max(0, Math.round(w[o.id] - up * w[o.id] / tot)); });
+      const sum = os.reduce((t, o) => t + w[o.id], 0); w[v] += 100 - sum; val.w = w; }); return true;
+    case "byo0": mut(() => { delete val.w; }); return true;
+    case "bcw": mut(() => { val.w = val.w || {}; val.w[b.dataset.hd] = +v; }); return true;
+    case "bsc": mut(() => { val.sc = val.sc || {}; const o = val.sc[b.dataset.hd] = val.sc[b.dataset.hd] || {}; o[v] = ((o[v] || 0) % 5) + 1; }); return true;
+    case "bjp": mut(() => { val.pick = val.pick === v ? null : v; }); return true;
+    case "bdays": mut(() => { val.days = +v; }); return true;
+    case "bask": { copyText(mapPrompt(s, blk)).then(ok => { toast(ok ? "頼む文をコピーした" : "コピーできなかった"); }); return true; }
+  }
+  return false;
+}
+function compInput(t){
+  const k = t.dataset.hin, s = S(); if (!["bv", "bjo", "bjw", "btx", "bname", "cset"].includes(k)) return false;
+  if (k === "bname") { const b = blkRef(); if (b) { b.n = t.value; mapTouch(); } return true; }
+  if (k === "cset") { const b = blkRef(), c = b && b.comps[+t.dataset.hk]; if (!c) return true; const f = t.dataset.hd; c[f] = f === "items" ? t.value.split(/[・、,]/).map(x => x.trim()).filter(Boolean) : t.value; mapTouch(); return true; }
+  if (!s || !s.map) return true; const [bid, cid] = String(t.dataset.hk || "").split(":"), blk = s.map.blocks.find(x => x.id === bid); if (!blk) return true;
+  const bd = bdata(s, blk), val = bd[cid] || (bd[cid] = {}); ({ bv: () => { val.x = t.value; }, bjo: () => { val.own = t.value; }, bjw: () => { val.why = t.value; }, btx: () => { val.x = t.value; } })[k](); touch(s); saveLocal(); queuePush(); return true;
+}
+// 会の中の数直線
+function lineDrag(ev){
+  const h = ev.target.closest && ev.target.closest("[data-bline] [data-bh]"); if (!h) return false; ev.preventDefault();
+  const bar = h.parentElement, s = S(), [bid, cid] = bar.dataset.bline.split(":"), blk = s && s.map && s.map.blocks.find(x => x.id === bid), c = blk && blk.comps.find(x => x.id === cid); if (!c) return false;
+  const it = lineItems(s, c), val = bdata(s, blk)[cid] || (bdata(s, blk)[cid] = {}), i = +h.dataset.bh;
+  if (!(val.w && val.w.length === it.length)) val.w = it.map((_, k) => k === 0 ? 100 - Math.floor(100 / it.length / 5) * 5 * (it.length - 1) : Math.floor(100 / it.length / 5) * 5);
+  const w = val.w, segs = bar.querySelectorAll(".mseg"), hs = bar.querySelectorAll(".mhd");
+  const mv = q => { const r = bar.getBoundingClientRect(), pos = Math.round(((q.clientX - r.left) / r.width * 100) / 5) * 5, before = w.slice(0, i).reduce((a, x) => a + x, 0), pair = w[i] + w[i + 1], a = Math.max(5, Math.min(pair - 5, pos - before));
+    if (a !== w[i]) { w[i] = a; w[i + 1] = pair - a; let acc = 0; w.forEach((x, k) => { if (segs[k]) { segs[k].style.width = x + "%"; segs[k].querySelector("b").textContent = x; } acc += x; if (hs[k]) hs[k].style.left = acc + "%"; }); } };
+  const up = () => { document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); touch(s); saveLocal(); queuePush(); };
+  document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up); return true;
+}
+
+function seatInput(s, d){
+  const seat = U.seat === "C" ? "C" : U.seat === "sh" || !seatOK(U.seat) ? "sh" : U.seat;
+  const seatsHTML = '<div class="seats"><button class="seat sh' + (seat === "sh" || seat === "C" ? " on" : "") + '" style="--c:#22201C" data-ha="seat" data-hv="sh"><span class="av">議</span>議長' + (d.ask && d.ask.wait ? '<i class="dot" style="background:' + CLAUDE.c + '"></i>' : "") + '</button>' +
+    members().filter(m => m.on).map(m => { const has = subsOf(m.id).some(x => x.on); if (outOf(S(), m.id)) return '<button class="seat out" style="--c:' + m.c + '" disabled><span class="av">' + esc(m.s) + "</span>" + esc(m.name) + '<i class="yc"></i><i class="yc"></i>退場</button>'; return '<button class="seat' + (seat === m.id || (facOf(seat) || {}).id === m.id ? " on" : "") + '" style="--c:' + m.c + '" data-ha="seat" data-hv="' + m.id + '"><span class="av">' + esc(m.s) + "</span>" + esc(m.name) + cardMarks(m.id) + (has ? '<i class="nsub">' + subsOf(m.id).filter(x => x.on).length + "</i>" : "") + "</button>"; }).join("") +
+
+    blendSeatHTML(seat) + '<button class="seat plus" style="--c:var(--sub)" data-ha="sheet" data-hs="members" aria-label="派閥と議員の設定">+</button></div>' + subSeatsHTML(seat) + mixRowHTML(seat);
+  const dk = d.id + ":" + seat, draft = U.drafts[dk] || "";
+  const cw = cardWait(s);
+  let inp;
+  const sm = U.smode === "sum" || U.smode === "q" || U.smode === "mind" ? U.smode : "fact";
+  if (seat === "sh") inp = '<div class="inp tall" style="--c:#22201C"><div class="bot" style="margin:0 0 .35rem"><span class="cmpk">' + chairModes(sm) + '</span></div><textarea id="hy-comp" rows="3" placeholder="' + ({ fact: "議長として:わかっている事実を置く", q: "議長として:いま何を決めるのか、問いを出す", sum: "議長として:ここまでを整理する(議決に出る)", mind: "議長の心の声(口には出していない)" })[sm] + '…" data-hdk="' + dk + '">' + esc(draft) + '</textarea><div class="bot"><span></span><button class="send" data-ha="post">書く</button></div></div>';
+  else if (seat === "C") inp = '<div class="inp tall" style="--c:#22201C"><div class="bot" style="margin:0 0 .35rem"><span class="cmpk">' + chairModes("C") + '</span><button class="mini" data-ha="sheet" data-hs="ask">相談する</button></div><div class="cmpk tpk" style="margin:0 0 .35rem">' + Object.entries(TPK).map(([k, l]) => '<button class="' + (tpKind() === k ? "on" : "") + '" data-ha="cpk" data-hv="' + k + '">' + l + "</button>").join("") + '</div><textarea id="hy-comp" rows="3" placeholder="' + (tpKind() === "info" ? "議長として:専門家(Claude)にもらった情報を書く…" : "議長として:第三者(Claude)の意見を、要約して書く…") + '" data-hdk="' + dk + '">' + esc(draft) + '</textarea><div class="bot"><span class="tgs">' + TAGS.map(([t, c]) => '<button class="' + c + (U.tag === t ? " on" : "") + '" data-ha="tag" data-hv="' + t + '" aria-label="' + tagTitle(t) + '" title="' + tagTitle(t) + '">' + tagSym(t) + "</button>").join("") + '</span><button class="send" data-ha="post">書く</button></div></div>';
+  else { const m = memberOf(seat); inp = '<div class="inp tall' + (U.think ? " think" : "") + '" style="--c:' + m.c + '"><textarea id="hy-comp" rows="3" placeholder="' + (m.blend ? (U.think ? "心の声(口には出していない)…" : "混ぜた立場で発言…") : U.think ? esc(m.name) + "の心の声(口には出していない)…" : esc(m.name) + "として発言…(Enter で改行)") + '" data-hdk="' + dk + '">' + esc(draft) + '</textarea><div class="bot"><span class="tgs">' + TAGS.map(([t, c]) => '<button class="' + c + (U.tag === t ? " on" : "") + '" data-ha="tag" data-hv="' + t + '" aria-label="' + tagTitle(t) + '" title="' + tagTitle(t) + '">' + tagSym(t) + "</button>").join("") + '<button class="thk' + (U.think ? " on" : "") + '" data-ha="think" aria-label="心の声" title="心の声(口には出していない)">💭</button></span><button class="send" data-ha="post">' + (U.think ? "思う" : "発言") + "</button></div></div>"; }
+  if (cw) { const m = memberOf(cw.m); inp = '<div class="cardwait"><div class="ct"><i class="yc big"></i><b>' + esc(m.name) + "にイエローカード(" + cw.no + "枚目)</b></div><div class=\"cw\">議長の指摘:" + esc(cw.why) + "</div>" + (cw.no >= 2 ? '<div class="cw" style="font-weight:800">2枚目なので、' + esc(m.name) + "はこの会から退場する。</div>" : '<div class="cw">もう1枚で、この会から退場。</div>') + '<button class="bigbtn" data-ha="cardok" data-hv="' + cw.id + '">OK(受け止めた)</button></div>'; }
+  return { seat, seatsHTML, inp };
+}
 function partDebate(s, p, i, n, nx){
   const d = s.debates[p.d]; if (!d) return '<div class="body">この審議は消えています。</div>' + foot(s, nx, nextLabel(s, nx));
   const left = d.min * 60000 - debUsed(s, d), from = d.from && s.debates[d.from];
@@ -8358,19 +8717,7 @@ function partDebate(s, p, i, n, nx){
   const near = s.limit ? left < 180000 : d.e.filter(e => e.k === "say" || e.k === "shingi").length >= 4;
   const closeCard = near ? '<div class="card" style="margin-top:.6rem"><div class="ch"><b>この審議を閉じる前に</b><span>' + (s.limit ? "時間が近づくと出る" : "発言がたまると出る") + '</span></div><div class="cb"><div class="empty">' + (hasSum ? "まとめは書けている。残った問いがあれば、新しい審議か議題箱へ。" : "議長の書き方の「整理」で、ここまでを2〜3行でまとめる。整理は議決に出る。") + '</div><div class="chips" style="margin-top:.5rem">' + (hasSum ? "" : '<button class="chip on" data-ha="sumgo">まとめを書く(議長・整理)</button>') + '<button class="chip' + (hasSum ? " on" : "") + '" data-ha="sheet" data-hs="issue">新しい論点で審議を足す</button><button class="chip" data-ha="sheet" data-hs="issue" data-hv="box">議題箱へ</button>' + (s.limit ? '<button class="chip" data-ha="extend">5分のばす</button>' : "") + "</div></div></div>" : "";
   // 入力
-  const seat = U.seat === "C" ? "C" : U.seat === "sh" || !seatOK(U.seat) ? "sh" : U.seat;
-  const seatsHTML = '<div class="seats"><button class="seat sh' + (seat === "sh" || seat === "C" ? " on" : "") + '" style="--c:#22201C" data-ha="seat" data-hv="sh"><span class="av">議</span>議長' + (d.ask && d.ask.wait ? '<i class="dot" style="background:' + CLAUDE.c + '"></i>' : "") + '</button>' +
-    members().filter(m => m.on).map(m => { const has = subsOf(m.id).some(x => x.on); if (outOf(S(), m.id)) return '<button class="seat out" style="--c:' + m.c + '" disabled><span class="av">' + esc(m.s) + "</span>" + esc(m.name) + '<i class="yc"></i><i class="yc"></i>退場</button>'; return '<button class="seat' + (seat === m.id || (facOf(seat) || {}).id === m.id ? " on" : "") + '" style="--c:' + m.c + '" data-ha="seat" data-hv="' + m.id + '"><span class="av">' + esc(m.s) + "</span>" + esc(m.name) + cardMarks(m.id) + (has ? '<i class="nsub">' + subsOf(m.id).filter(x => x.on).length + "</i>" : "") + "</button>"; }).join("") +
-
-    blendSeatHTML(seat) + '<button class="seat plus" style="--c:var(--sub)" data-ha="sheet" data-hs="members" aria-label="派閥と議員の設定">+</button></div>' + subSeatsHTML(seat) + mixRowHTML(seat);
-  const dk = d.id + ":" + seat, draft = U.drafts[dk] || "";
-  const cw = cardWait(s);
-  let inp;
-  const sm = U.smode === "sum" || U.smode === "q" || U.smode === "mind" ? U.smode : "fact";
-  if (seat === "sh") inp = '<div class="inp tall" style="--c:#22201C"><div class="bot" style="margin:0 0 .35rem"><span class="cmpk">' + chairModes(sm) + '</span></div><textarea id="hy-comp" rows="3" placeholder="' + ({ fact: "議長として:わかっている事実を置く", q: "議長として:いま何を決めるのか、問いを出す", sum: "議長として:ここまでを整理する(議決に出る)", mind: "議長の心の声(口には出していない)" })[sm] + '…" data-hdk="' + dk + '">' + esc(draft) + '</textarea><div class="bot"><span></span><button class="send" data-ha="post">書く</button></div></div>';
-  else if (seat === "C") inp = '<div class="inp tall" style="--c:#22201C"><div class="bot" style="margin:0 0 .35rem"><span class="cmpk">' + chairModes("C") + '</span><button class="mini" data-ha="sheet" data-hs="ask">相談する</button></div><div class="cmpk tpk" style="margin:0 0 .35rem">' + Object.entries(TPK).map(([k, l]) => '<button class="' + (tpKind() === k ? "on" : "") + '" data-ha="cpk" data-hv="' + k + '">' + l + "</button>").join("") + '</div><textarea id="hy-comp" rows="3" placeholder="' + (tpKind() === "info" ? "議長として:専門家(Claude)にもらった情報を書く…" : "議長として:第三者(Claude)の意見を、要約して書く…") + '" data-hdk="' + dk + '">' + esc(draft) + '</textarea><div class="bot"><span class="tgs">' + TAGS.map(([t, c]) => '<button class="' + c + (U.tag === t ? " on" : "") + '" data-ha="tag" data-hv="' + t + '" aria-label="' + tagTitle(t) + '" title="' + tagTitle(t) + '">' + tagSym(t) + "</button>").join("") + '</span><button class="send" data-ha="post">書く</button></div></div>';
-  else { const m = memberOf(seat); inp = '<div class="inp tall' + (U.think ? " think" : "") + '" style="--c:' + m.c + '"><textarea id="hy-comp" rows="3" placeholder="' + (m.blend ? (U.think ? "心の声(口には出していない)…" : "混ぜた立場で発言…") : U.think ? esc(m.name) + "の心の声(口には出していない)…" : esc(m.name) + "として発言…(Enter で改行)") + '" data-hdk="' + dk + '">' + esc(draft) + '</textarea><div class="bot"><span class="tgs">' + TAGS.map(([t, c]) => '<button class="' + c + (U.tag === t ? " on" : "") + '" data-ha="tag" data-hv="' + t + '" aria-label="' + tagTitle(t) + '" title="' + tagTitle(t) + '">' + tagSym(t) + "</button>").join("") + '<button class="thk' + (U.think ? " on" : "") + '" data-ha="think" aria-label="心の声" title="心の声(口には出していない)">💭</button></span><button class="send" data-ha="post">' + (U.think ? "思う" : "発言") + "</button></div></div>"; }
-  if (cw) { const m = memberOf(cw.m); inp = '<div class="cardwait"><div class="ct"><i class="yc big"></i><b>' + esc(m.name) + "にイエローカード(" + cw.no + "枚目)</b></div><div class=\"cw\">議長の指摘:" + esc(cw.why) + "</div>" + (cw.no >= 2 ? '<div class="cw" style="font-weight:800">2枚目なので、' + esc(m.name) + "はこの会から退場する。</div>" : '<div class="cw">もう1枚で、この会から退場。</div>') + '<button class="bigbtn" data-ha="cardok" data-hv="' + cw.id + '">OK(受け止めた)</button></div>'; }
+  const { seat, seatsHTML, inp } = seatInput(s, d);
   const sub = !hasSum && d.e.length ? "まとめがまだ" + (U.nextArm === p.id ? "・もう一度押すと進む" : "") : (hasSum ? "まとめが書けた" : "");
   // 世論は、スマホでは発言録の上、PC では右の列(入力欄の上)に出す
   const yo = yoCard(s, gObj, rr, isGoal ? "crit" : "opt"), yoM = '<div class="mbonly">' + yo + "</div>", yoP = '<div class="pconly">' + yo + "</div>";
@@ -8717,7 +9064,7 @@ function viewHome(){
       (hs.length > 10 ? '<button class="addbtn" data-ha="histall">' + (U.histAll ? "新しい10回だけにする" : "すべて見る(" + hs.length + "回)") + "</button>" : "") +
       (pauseStat ? '<div class="cb" style="border-top:1px solid var(--rule)"><p class="note" style="margin:0">' + pauseStat + "</p></div>" : "") : "") + "</div>" : "";
   return '<div class="home">' + (EMB.back || "") + '<header class="head"><h1>最高評議会</h1><button data-ha="view" data-hv="set">設定・議員 ⚙</button></header>' +
-    '<div class="stack">' + resume + activeCard() + nextCard + reasonCard + stateCard + todayCard + boxCard + laterCard + histCard + "</div>" +
+    '<div class="stack">' + resume + activeCard() + nextCard + mapsCard() + reasonCard + stateCard + todayCard + boxCard + laterCard + histCard + "</div>" +
     '<p class="note" style="margin:.4rem 0 .3rem">最高評議会 ' + APP_VERSION + "・" + (NET.conn ? "同期:" + esc(NET.conn.repo) + (NET.state === "err" ? "(つながらない)" : "") : "同期していない(省の設定でつなぐ)") + "</p>" +
     "</div>" + (paused ? "" : '<div class="dock"><div class="wrap"><div class="foot"><button class="go" data-ha="open">開 会<small>第' + nextNo() + "回 " + esc(cut((st.nextTitle || "").trim() || nextAutoTitle() || tpSel.n, 18)) + "・" + limTx(tpSel.limit) + "。押すと会の時計が動き出す</small></button></div></div></div>");
 }
@@ -8786,6 +9133,7 @@ function viewSheet(){
   const s = S();
   switch (U.sheet) {
     case "parts": return sheetParts(s);
+    case "btypes": return viewBtypesSheet();
     case "members": return sheetMembers();
     case "pause": return sheetPause(s);
     case "kini": return sheetKini(s);
@@ -9006,6 +9354,7 @@ function deleteSession(s){
   U.view = "home";
 }
 function finalize(s){
+  mapFinalize(s);
   flush(s);
   const gs = groups(s), decOfKey = {};
   let nDec = 0;
@@ -9075,6 +9424,7 @@ function doResume(s){
 function onClick(ev){
   const b = ev.target.closest("[data-ha]"); if (!b) return;
   const a = b.dataset.ha, v = b.dataset.hv, s = S();
+  if (mapAction(a, v, b, s) || compAction(a, v, b, s)) return;
   switch (a) {
     case "view": U.view = v; saveUI(); render(); return;
     case "len": U.len = v; saveUI(); render(); return;
@@ -9090,6 +9440,8 @@ function onClick(ev){
     case "hist": U.open[v] = !U.open[v]; render(); return;
     case "next": {
       const cp = curPart(s);
+      if (s.map && cp.t === "blk" && mapNext(s, cp)) return;
+      if (s.map && cp.t === "place") { const to = s.parts.find(p => p.t === "blk" && p.b === s.map.start && p.on) || s.parts.find(p => p.t === "blk" && p.on) || s.parts.find(p => p.t === "close"); if (to) { mut(() => { cp.done = true; goPart(s, to.id); }); return; } }
       if (cp.t === "verify") { const list = verifyList(s); if (list.length && U.verifyIdx < list.length - 1) { U.verifyIdx++; render(); return; } }
       if (cp.t === "pick" && !Object.keys(s.picks).some(id => D.agendas[id]) && !freeDeb(s) && !s.parts.some(p => (p.t === "debate" || p.t === "goal") && p.on) && (!s.tpl || s.tpl.includes("debate") || s.tpl.includes("goal"))) { mut(() => setFree(s, true), { render: false }); }
       if (cp.t === "goal") { const d0 = s.debates[cp.d], g0 = d0 && goalOf(resOf(s, gkeyOfDebate(s, d0))); if (g0 && g0.mode === "split" && false) { if ((g0.subs || []).some(x => !x.made)) { toast("「分けて進む」を押すと、小さい論点が入る"); return; } if (!(g0.reason || "").trim()) { toast("分ける理由を書く"); return; } } }
@@ -9435,6 +9787,7 @@ function onInput(ev){
   if (t.id === "hy-paste" && s) { s.consult.paste = t.value; saveLocal(); return; }
   if (t.id === "hy-dtitle") return;
   const k = t.dataset.hin; if (!k) return;
+  if (compInput(t)) return;
   if (k === "mixw") { const p = (U.mix || []).find(x => x.f === t.dataset.hk); if (p) p.w = Math.max(0, +t.value || 0); saveUI(); const a = ROOT.querySelector('.seat.bl[data-hv="mix"]'); if (a && bParts(U.mix).length >= 2) a.style.setProperty("--avbg", bGrad(U.mix)); return; }   // 打っている途中は描き直さない(数字が消えないように)
   const quiet = fn => { fn(); if (s) touch(s); saveLocal(); queuePush(); };
   switch (k) {
@@ -9590,7 +9943,7 @@ function start(){
   document.addEventListener("click", ev => { if (inRoot(ev)) onClick(ev); });
   document.addEventListener("mousedown", ev => { const ae = document.activeElement; if (ae && ae.id === "hy-comp" && ev.target.closest && ev.target.closest("#hy .dock button")) ev.preventDefault(); });
   document.addEventListener("input", ev => { if (inRoot(ev)) onInput(ev); });
-  document.addEventListener("pointerdown", ev => { if (inRoot(ev)) mixDrag(ev); });
+  document.addEventListener("pointerdown", ev => { if (inRoot(ev)) { if (!mixDrag(ev) && !mapDrag(ev)) lineDrag(ev); } });
   document.addEventListener("keydown", ev => { if (inRoot(ev)) onKey(ev); });
   document.addEventListener("change", ev => { if (inRoot(ev)) onChange(ev); });
   document.addEventListener("visibilitychange", () => {
