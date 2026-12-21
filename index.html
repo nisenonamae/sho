@@ -834,6 +834,14 @@ nav.tabs button[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 3px 0 
 #hy .pill.on2{background:var(--paper);color:var(--ink)}
 #hy .bk .k:empty{display:none}
 
+#hy [hidden]{display:none!important}
+#hy .ptitle p,#hy .ptitle>small,#hy p.note,#hy .ch>span:not(.keep){display:none}
+#hy .ch .mini.keep{margin-left:auto;min-width:2rem}#hy .ch .mini.keep.on{background:var(--ink);color:#fff}
+#hy .mtt{display:flex;align-items:center;gap:.4rem}#hy .mname{font:inherit;font-weight:800;color:#fff;background:none;border:0;font-size:.9rem;padding:0;cursor:pointer}
+#hy .madd{position:absolute;left:8px;bottom:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:1.5rem;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;z-index:3}
+#hy .bmenu:empty{display:none}
+#hy .ed-h{display:flex;align-items:center;gap:.6rem}#hy .cdot{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--rule);cursor:pointer}
+#hy .comp .tt{display:flex;align-items:center;gap:.6rem;flex:1;min-width:0;background:none;border:0;font:inherit;text-align:left;padding:0;cursor:pointer;color:inherit}
 #hy .mixbar{position:relative;display:flex;height:2.3rem;border-radius:10px;overflow:hidden;margin:-.15rem 0 .45rem;touch-action:none;user-select:none;-webkit-user-select:none}
 #hy .mixbar .mseg{display:flex;align-items:center;justify-content:center;gap:.2rem;min-width:0;overflow:hidden;color:#fff;font-size:.72rem;font-weight:800;white-space:nowrap;background:var(--c)}
 #hy .mixbar .mseg b{font-size:.62rem;opacity:.85}
@@ -1887,7 +1895,7 @@ div.rd-tx{cursor:default}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-21 r191";
+const APP_VERSION = "2026-12-21 r192";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -7428,7 +7436,7 @@ SE.init([
 /* ───────── 最高評議会(政府 › 最高評議会 の中身) ───────── */
 (() => {
 "use strict";
-const APP_VERSION = "h5.67";
+const APP_VERSION = "h5.68";
 const DEF_CRITS = [{ id: "c1", name: "目的にきく", w: 3 }, { id: "c2", name: "続けられる", w: 2 }, { id: "c3", name: "負担の軽さ", w: 1 }, { id: "c4", name: "受験に効く", w: 2 }, { id: "c5", name: "長い目で得", w: 2 }];
 const DATA_PATH = "roadmap/apps/hyogikai/data.json";
 const K_DATA = "hyogikai-data", K_CONN = "hyogikai-conn", K_ALIVE = "hyogikai-alive", K_UI = "hyogikai-ui";
@@ -7473,22 +7481,22 @@ const T = {
   blk:     { n: "ブロック",   c: "#4A4540", d: "" }
 };
 /* 構成のテンプレート。parts の "goal" と "debate" は「議題ごとに入る」目印 */
-const TPL_TYPES = ["place", "verify", "pick", "goal", "debate", "consult", "compare", "verdict", "resolve", "close"];
+const TPL_TYPES = ["place", "pick", "goal", "debate", "consult", "compare", "verdict", "resolve", "close"];
 const TPL_NAME = { goal: "目的の審議(議題ごと)", debate: "審議(議題ごと)", detail: "細部の審議(議題ごと)" };
 const tplTypeName = t => TPL_NAME[t] || T[t].n;
 function defaultTpls(lim){
   lim = lim || {};
   return [
-    { id: "full", n: "標準", d: "検証してから、議題ごとに「目的→手段」の順で審議し、物差しで比べて議長が裁定する。決めたことを勢力図にして閉じる。", parts: ["place", "verify", "pick", "goal", "debate", "compare", "verdict", "resolve", "close"], limit: lim.full != null ? lim.full : 60 },
-    { id: "short", n: "短い会", d: "確かめる日が来た決定の検証だけして閉じる。", parts: ["place", "verify", "close"], limit: lim.short != null ? lim.short : 15 },
+    { id: "full", n: "標準", d: "議題ごとに「目的→手段」の順で審議し、物差しで比べて議長が裁定する。決めたことを勢力図にして閉じる。", parts: ["place", "pick", "goal", "debate", "compare", "verdict", "resolve", "close"], limit: lim.full != null ? lim.full : 60 },
+    { id: "short", n: "短い会", d: "議題を選ばずにすぐ審議して閉じる。", parts: ["place", "debate", "close"], limit: lim.short != null ? lim.short : 15 },
     { id: "consult", n: "相談つき", d: "議題を選ばずにすぐ審議し、Claude に相談してから議長が裁定する。", parts: ["place", "goal", "debate", "consult", "compare", "verdict", "resolve", "close"], limit: lim.consult != null ? lim.consult : 30 }
   ];
 }
 const tpls = () => (D.settings.tpls || []).filter(t => !t.del);
 const tplOf = id => tpls().find(t => t.id === id) || tpls()[0];
 const PRESETS = {
-  full:    { n: "本会議",   parts: ["place", "verify", "pick", "consult", "compare", "verdict", "resolve", "close"] },
-  short:   { n: "短い会",   parts: ["place", "verify", "close"] },
+  full:    { n: "本会議",   parts: ["place", "pick", "consult", "compare", "verdict", "resolve", "close"] },
+  short:   { n: "短い会",   parts: ["place", "close"] },
   consult: { n: "相談だけ", parts: ["place", "debate", "consult", "verdict", "resolve", "close"] }
 };
 const PALETTE = ["#2F6FB0", "#9A5B2E", "#2E7D6B", "#C08A1E", "#5B6B7A", "#8A4C7A", "#3F7A55", "#B8432F", "#4A6FA5", "#6B6B2E"];
@@ -7606,8 +7614,8 @@ function mut(fn, opt){
 
 /* ───────── 会の時計 ───────── */
 const partOf = (s, id) => s.parts.find(p => p.id === id);
-const curPart = s => partOf(s, s.cur) || s.parts.find(p => p.on) || null;
-const onParts = s => s.parts.filter(p => p.on);
+const curPart = s => { const p = partOf(s, s.cur); return p && p.t !== "verify" ? p : s.parts.find(q => q.on && q.t !== "verify" && !q.done) || s.parts.find(q => q.on && q.t !== "verify") || null; };
+const onParts = s => s.parts.filter(p => p.on && p.t !== "verify");
 function liveElapsed(s){ return s.elapsed + (s.run ? now() - s.since : 0); }
 function debUsed(s, d){ const cp = curPart(s); return d.used + (s.run && cp && cp.d === d.id ? now() - s.since : 0); }
 function flush(s){
@@ -7617,14 +7625,13 @@ function flush(s){
 function alive(){ try { localStorage.setItem(K_ALIVE, String(now())); } catch (e) {} }
 
 /* ───────── 議題・決定の見方 ───────── */
-function dueDecisions(){ const t = today(); return decisionList().filter(x => x.st === "active" && x.checkAt && x.checkAt <= t).sort((a, b) => a.checkAt < b.checkAt ? -1 : 1); }
+function dueDecisions(){ return []; const t = today(); return decisionList().filter(x => x.st === "active" && x.checkAt && x.checkAt <= t).sort((a, b) => a.checkAt < b.checkAt ? -1 : 1); }
 /* おまかせ:いまの状態から、次の会でやることを決める(どの会を開くか覚えなくていい) */
 function recNext(){
   const due = dueDecisions(), cont = contAgendas(), max = D.settings.maxPick || 3;
   const kids = agendaList().filter(a => a.st === "box" && a.parent && D.agendas[a.parent] && D.agendas[a.parent].st === "split")
     .sort((a, b) => (((D.agendas[a.parent].split || {}).at || "") < ((D.agendas[b.parent].split || {}).at || "") ? -1 : ((D.agendas[a.parent].split || {}).at || "") > ((D.agendas[b.parent].split || {}).at || "") ? 1 : a.at - b.at));
   const box = boxAgendas().filter(a => !a.parent), pk = cont.concat(kids).slice(0, max), why = [];
-  if (due.length) why.push(["検証", "確かめる日が来た決定が " + due.length + " つ。はじめに確かめる"]);
   pk.forEach(a => why.push([a.st === "cont" ? "継続" : "分けた論点", a.x + (a.parent && D.agendas[a.parent] ? "(「" + cut(D.agendas[a.parent].x, 12) + "」から)" : "")]));
   if (!pk.length && box.length) why.push(["議題", "議題箱から選ぶ。何も選ばなければ、議題を決めずに話せる"]);
   if (!pk.length && !box.length && !due.length) why.push(["議題", "議題を決めずに話し始める"]);
@@ -8110,7 +8117,7 @@ function goalCard(s, g, r){
       (subs.some(x => !x.made) ? '<button class="bigbtn" style="margin-top:.8rem;--bc:#22201C" data-ha="dosplit" data-hk="' + K + '">分けて進む(今日の論点は、このすぐ後に入る)</button>' : "") +
       "</div></div>";
   }
-  return '<div class="card" style="--pc:#22201C"><div class="ch"><b>議長が決める目的</b><span>' + (mode === "tent" ? "仮の目的・確かめる日に見直す" : "何がよくなれば成功か") + "</span></div>" + modes + '<div class="cb">' +
+  return '<div class="card" style="--pc:#22201C"><div class="ch"><b>議長が決める目的</b><span>' + (mode === "tent" ? "仮の目的" : "何がよくなれば成功か") + "</span></div>" + modes + '<div class="cb">' +
     (kj.length ? '<div class="lbl">基準から引く</div><div class="chips" style="margin-bottom:.5rem;--pc:var(--ink)">' + kj.slice(0, 6).map(k => '<button class="chip' + (goal.kijunFrom === k.id ? " on" : "") + '" data-ha="kjpick" data-hk="' + esc(g.key) + '" data-hv="' + k.id + '">' + esc(cut(k.name, 14)) + "</button>").join("") + "</div>" : "") +
     '<textarea class="fi" style="min-height:2.6rem;font-weight:800" data-hin="goaltx" data-hk="' + esc(g.key) + '" placeholder="例:授業の日も、復習が0にならない">' + esc(goal.text) + "</textarea></div>" +
     '<div class="ch" style="border-top:1px solid var(--rule)"><b>物差しの重み</b><span>0〜5・「物差しで比べる」で使う</span></div>' +
@@ -8175,12 +8182,12 @@ function partVerdict(s, p, i, n, nx){
     '<div class="lbl">決めたこと</div><textarea class="fi" style="min-height:2.6rem;font-weight:800" data-hin="restext" data-hk="' + esc(g.key) + '" placeholder="例:授業の日は、帰ってすぐ1問だけ見直す">' + esc(r.text || "") + "</textarea>" +
     '<div class="lbl" style="margin-top:.6rem">理由(必ず)</div><div class="chips" style="margin-bottom:.4rem">' + quick.map(q => '<button class="chip" data-ha="vwhy" data-hk="' + esc(g.key) + '" data-hv="' + esc(q) + '">' + esc(q) + "</button>").join("") + "</div>" +
     '<textarea class="fi" style="min-height:3rem" data-hin="vwhy" data-hk="' + esc(g.key) + '" placeholder="なぜこれが、いまの最善の仮説か">' + esc(r.why || "") + "</textarea>" +
-    '<div class="rule">これは「いまわかっている中での最善の仮説」。確かめる日に答え合わせをする。</div></div></div>' +
-    '<div class="card"><div class="ch"><b>確かめる日</b><span>' + (r.date ? md(r.date) : md(addDays(today(), r.every))) + '</span></div><div class="cb"><div class="chips">' +
+    '</div></div>' +
+    '<div class="card" hidden><div class="ch"><b>確かめる日</b><span>' + (r.date ? md(r.date) : md(addDays(today(), r.every))) + '</span></div><div class="cb"><div class="chips">' +
     chipDays.map(([v, l]) => '<button class="chip' + (!r.date && r.every === v ? " on" : "") + '" data-ha="revery" data-hk="' + g.key + '" data-hv="' + v + '">' + l + "</button>").join("") +
     '<button class="chip' + (r.date ? " on" : "") + '" data-ha="rdate" data-hk="' + g.key + '">日付</button></div>' + (r.date || r.pickDate ? '<input type="date" class="fi" style="margin-top:.5rem" data-hin="resdate" data-hk="' + g.key + '" value="' + esc(r.date) + '" min="' + today() + '">' : "") + "</div></div>" +
     '<div class="card"><div class="ch"><b>決め方</b></div><div class="cb"><div class="chips"><button class="chip' + (r.mode === "rule" ? " on" : "") + '" data-ha="rmode" data-hk="' + g.key + '" data-hv="rule">決まりにする</button><button class="chip' + (r.mode === "trial" ? " on" : "") + '" data-ha="rmode" data-hk="' + g.key + '" data-hv="trial">期間を決めて試す</button></div>' +
-    '<div class="line"><div class="lbl">確かめ方</div><input class="fi" data-hin="reshow" data-hk="' + g.key + '" value="' + esc(r.how) + '" placeholder="例:授業の日2回のうち2回できたか"></div></div></div>' +
+    '<div class="line" hidden><div class="lbl">確かめ方</div><input class="fi" data-hin="reshow" data-hk="' + g.key + '" value="' + esc(r.how) + '" placeholder="例:授業の日2回のうち2回できたか"></div></div></div>' +
     '<div class="links"><span></span><button data-ha="rescont" data-hv="' + g.key + '">決めずに継続審議へ</button></div>' +
     "</div>" + foot(s, nx, isLast ? nextLabel(s, nx) : "次の議題へ", (r.why || "").trim() || !((r.text || "").trim() || chosen.length) ? (isLast ? "" : esc(cut(gs[gi + 1].title, 14))) : "理由がまだ", "", !isLast);
 }
@@ -8281,8 +8288,8 @@ function nextPart(s){ const on = onParts(s), cp = curPart(s), i = on.indexOf(cp)
 
 function viewSession(){
   const s = S(), cp = curPart(s), on = onParts(s), idx = on.indexOf(cp) + 1, nx = nextPart(s);
-  const top = '<div class="top"><div class="wrap"><div class="r1"><button class="ttl" data-ha="sheet" data-hs="title" aria-label="会の名前を直す"><b>第' + s.no + "回</b>" + esc(titleOf(s)) + '</button><button class="tm" data-ha="sheet" data-hs="limit" aria-label="会の時間を変える"><small>会の時間</small><span id="hy-tm" class="' + (s.limit && liveElapsed(s) > s.limit * 60000 ? "over" : "") + '">' + hms(liveElapsed(s)) + '</span><small class="lim">' + (s.limit ? "/ " + s.limit + "分" : "時間は決めない") + "</small></button></div>" +
-    stepsBar(s) + zoomBar(s, cp) + (lvOf(cp) > 1 ? '<div class="path">' + ancestors(s, cp).map(q => "<span>" + esc(cut(partTitle(s, q), 14)) + "</span>").join("<i>›</i>") + "<i>›</i><b>" + esc(cut(partTitle(s, cp), 14)) + "</b></div>" : "") + '<div class="r2"><span></span><span class="bt">' + savedLabel() +
+  const top = '<div class="top"><div class="wrap"><div class="r1"><button class="ttl" data-ha="sheet" data-hs="title" aria-label="会の名前を直す"><b>第' + s.no + "回</b>" + esc(titleOf(s)) + '</button><button class="tm" data-ha="sheet" data-hs="limit" aria-label="会の時間を変える"><span id="hy-tm" class="' + (s.limit && liveElapsed(s) > s.limit * 60000 ? "over" : "") + '">' + hms(liveElapsed(s)) + '</span><small class="lim">' + (s.limit ? "/ " + s.limit + "分" : "時間は決めない") + "</small></button></div>" +
+    stepsBar(s) + zoomBar(s, cp) + (lvOf(cp) > 1 ? '<div class="path">' + ancestors(s, cp).map(q => "<span>" + esc(cut(partTitle(s, q), 14)) + "</span>").join("<i>›</i>") + "<i>›</i><b>" + esc(cut(partTitle(s, cp), 14)) + "</b></div>" : "") + '<div class="r2"><span></span><span class="bt">' + (NET.state === "err" ? savedLabel() : "") +
     '<button class="pill" data-ha="pause">❚❚ 休会</button>' + (s.map ? '<button class="pill" data-ha="mapopen">⌖ 地図</button>' : '<button class="pill" data-ha="sheet" data-hs="parts">✎ 構成</button>') + '</span></div></div></div>';
   const mo = cp.t === "blk" && s.map ? s.map.links.filter(l => l.f === cp.b).map(l => s.map.blocks.find(x => x.id === l.t)).filter(Boolean) : null;
   const pc = partColor(s, cp), nc = mo ? (mo.length === 1 ? mo[0].c : "#4A4540") : nx ? partColor(s, nx) : "#4A4540";
@@ -8396,7 +8403,7 @@ function ago2(ms){ const m = Math.round(ms / 60000); if (m < 1) return "すぐ";
 const COMP = { talk: ["発言録", "言", "#6B4C9A", "議員の席と発言録。印(案・反論…)も付く"], yoron: ["世論の丸", "丸", "#22808A", "案の勢力を丸の大きさで"], line: ["数直線", "％", "#2F6FB0", "いくつかに割合で分ける"],
   crit: ["物差し", "尺", "#A9761C", "何で比べるかと重み"], score: ["採点表", "表", "#2F4F8A", "案を物差しで1〜5"], text: ["文の欄", "文", "#4A4540", "名前を付けた書く欄"], choice: ["選ぶ", "選", "#3F7A55", "選択肢から選ぶ"],
   q: ["問い", "問", "#6B4C9A", "問いを立てて、答えを書く"], check: ["チェック", "✓", "#3F7A55", "やったら印を付ける"], ask: ["第三者に頼む", "C", "#22808A", "頼む文をコピーして答えを貼る"],
-  judge: ["理由つきの決め", "決", "#B8432F", "どれにするかと理由"], todo: ["やることにする", "→", "#3F7A55", "決定に残り、確かめる日に検証に出る"], timer: ["時間", "時", "#7A7266", "このブロックの持ち時間"] };
+  judge: ["理由つきの決め", "決", "#B8432F", "どれにするかと理由"], todo: ["やることにする", "→", "#3F7A55", "決定に残る"], timer: ["時間", "時", "#7A7266", "このブロックの持ち時間"] };
 const BCOLS = ["#6B4C9A", "#22808A", "#2F4F8A", "#A9761C", "#B8432F", "#3F7A55", "#4A4540", "#9A3B5A"];
 const maps = () => D.settings.maps || (D.settings.maps = {});
 const btypes = () => D.settings.btypes || (D.settings.btypes = {});
@@ -8462,7 +8469,7 @@ function compHTML(s, p, b, c, prev){
     case "ask": return card("第三者に頼む", "", '<button class="copy" ' + (prev ? "" : 'data-ha="bask" data-hk="' + b.id + ":" + c.id + '"') + '><span>⧉</span><span>頼む文をコピー<small>このブロックの発言と欄をまとめる</small></span></button><div style="margin-top:.5rem">' + ta(v.x, "答えを貼る", 3) + "</div>");
     case "judge": { return '<div class="verdict"><div class="vh"><span>理由つきの決め</span><span>' + (c.why ? "理由は必ず" : "") + '</span></div><div class="vb"><div class="chips" style="margin-bottom:.5rem">' + opts.map(o => '<button class="chip' + (v.pick === o.id ? " on" : "") + '" ' + (prev ? "" : 'data-ha="bjp" data-hk="' + b.id + ":" + c.id + '" data-hv="' + o.id + '"') + ">" + esc(cut(o.x, 16)) + "</button>").join("") +
       "</div>" + (prev ? '<input class="fi" placeholder="別の答えを書く">' : '<input class="fi" data-hin="bjo" data-hk="' + b.id + ":" + c.id + '" value="' + esc(v.own || "") + '" placeholder="別の答えを書く(案から選ばないとき)">') + '<div class="lbl" style="margin-top:.5rem">理由</div>' + (prev ? '<textarea class="fi"></textarea>' : '<textarea class="fi" style="min-height:2.6rem" data-hin="bjw" data-hk="' + b.id + ":" + c.id + '" placeholder="何を見て決めたか">' + esc(v.why || "") + "</textarea>") + "</div></div>"; }
-    case "todo": return card("やることにする", "閉会で決定に残る", (prev ? '<input class="fi" placeholder="やること">' : '<input class="fi" data-hin="btx" data-hk="' + b.id + ":" + c.id + '" value="' + esc(v.x || "") + '" placeholder="やること(空なら決めの答え)">') + '<div class="lbl" style="margin-top:.5rem">確かめる日</div><div class="chips">' + [[7, "1週間後"], [14, "2週間後"], [30, "1か月後"]].map(([dd, l]) => '<button class="chip' + ((v.days || 14) === dd ? " on" : "") + '" ' + (prev ? "" : 'data-ha="bdays" data-hk="' + b.id + ":" + c.id + '" data-hv="' + dd + '"') + ">" + l + "</button>").join("") + "</div>");
+    case "todo": return card("やることにする", "閉会で決定に残る", (prev ? '<input class="fi" placeholder="やること">' : '<input class="fi" data-hin="btx" data-hk="' + b.id + ":" + c.id + '" value="' + esc(v.x || "") + '" placeholder="やること(空なら決めの答え)">'));
     case "timer": { const st0 = v.at || 0, left = st0 ? c.min * 60000 - (now() - st0) : c.min * 60000; return card("時間", c.min + "分", '<b style="font-size:1.4rem;font-variant-numeric:tabular-nums">' + (left <= 0 ? "時間が来た" : ms2(left)) + "</b>"); }
   }
   return "";
@@ -8510,15 +8517,14 @@ function viewMap(){
   const m = mapRef(), me = U.me; if (!m) { U.view = "home"; return viewHome(); }
   const sess = me.src === "sess", s = sess ? S() : null, sel = me.sel && m.blocks.find(b => b.id === me.sel), z = me.zoom || 1;
   const cur = s ? blkOf(s, curPart(s)) : null, trail = s ? s.trail || [] : [];
-  let h = '<div class="sv" style="--pc:#22201C;--nc:#22201C"><div class="top"><div class="wrap"><div class="r1"><button class="ttl" data-ha="mapback"><b>‹</b>' + (sess ? "会に戻る" : "最高評議会") + '</button><button class="tm"><small>' + (sess ? "いまの会の地図" : "組んだ会") + '</small><span style="font-size:.85rem">' + esc(cut(sess ? (s.title || "第" + s.no + "回") : m.name, 14)) + "</span></button></div>" +
-    '<div class="r2"><span></span><span class="bt">' + (sess ? "" : '<button class="pill" data-ha="mapren">名前</button>') + '<button class="pill" data-ha="mapplace">場づくり ' + (m.place ? "あり" : "なし") + "</button>" + (sess ? '<button class="pill" data-ha="mapsave">組んだ会として残す</button>' : '<button class="pill" data-ha="mapdel">消す</button>') + "</span></div></div></div>";
+  let h = '<div class="sv" style="--pc:#22201C;--nc:#22201C"><div class="top"><div class="wrap"><div class="r1"><button class="ttl" data-ha="mapback"><b>‹</b>' + (sess ? "会に戻る" : "最高評議会") + '</button><span class="mtt">' + (sess ? "" : '<button class="mname" data-ha="mapren">' + esc(cut(m.name, 14)) + "</button>") + '<button class="pill" data-ha="sheet" data-hs="mapmenu" aria-label="この地図の設定">⋯</button></span></div>' +
+    "</div></div>";
   h += '<div class="wrap"><div class="bmap" id="hy-bmap" style="height:' + Math.max(460, Math.max(0, ...m.blocks.map(b => b.y)) * z + 120) + 'px"><div class="binner" style="transform:scale(' + z + ')"><svg class="blines" id="hy-blines"><defs><marker id="hy-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7A7266"/></marker></defs></svg>' +
     m.blocks.map(b => '<div class="bk' + (me.sel === b.id ? " sel" : "") + (cur && cur.id === b.id ? " now" : "") + (s && trail.includes(b.id) && !(cur && cur.id === b.id) ? " bpast" : "") + '" data-bid="' + b.id + '" style="--c:' + b.c + ";left:" + b.x + "px;top:" + b.y + 'px"><div class="k">' + (m.start === b.id ? "はじめ" : "") + (cur && cur.id === b.id ? "・いま" : "") + '</div><div class="n">' + esc(b.n) + '</div><div class="bkc">' + b.comps.map(c => "<i>" + COMP[c.t][1] + "</i>").join("") + "</div></div>").join("") +
-    '<div id="hy-blabs"></div></div><div class="zoom"><button data-ha="mapz" data-hv="-1">−</button><button data-ha="mapz" data-hv="1">＋</button></div></div>';
+    '<div id="hy-blabs"></div></div><button class="madd" data-ha="mapadd" aria-label="ブロックを足す">＋</button><div class="zoom"><button data-ha="mapz" data-hv="-1">−</button><button data-ha="mapz" data-hv="1">＋</button></div></div>';
   h += '<div class="bmenu">' + (sel ? '<b style="color:' + sel.c + '">' + esc(cut(sel.n, 12)) + '</b><button data-ha="mapedit">中身を組む</button><button data-ha="maplink" class="' + (me.link ? "on" : "") + '">' + (me.link ? "つなぐ先を押す" : "矢印でつなぐ") + "</button>" + (m.start === sel.id ? "" : '<button data-ha="mapstart">はじめにする</button>') + (s && !(cur && cur.id === sel.id) ? '<button data-ha="mapgo">ここへ行く</button>' : "") + '<button data-ha="mapbdel">外す</button>'
-    : "<span>ブロックを押す。矢印の札を押すと、通るときの言葉を書ける・外せる</span>") + "</div>";
-  h += '<div class="sech">足す</div><div class="ppal"><button data-ha="mapnew" style="--c:#4A4540"><i>＋</i>白紙のブロック</button><button data-ha="sheet" data-hs="btypes" style="--c:#6B4C9A"><i>型</i>ブロックの型から</button></div>';
-  if (!sess) h += '<div style="padding:.6rem 16px 1.2rem"><div class="lbl">会の時間</div><div class="chips">' + [15, 30, 45, 60, 90, 120].map(x => '<button class="chip' + (m.limit === x ? " on" : "") + '" data-ha="maplim" data-hv="' + x + '">' + x + "分</button>").join("") + '<button class="chip' + (!m.limit ? " on" : "") + '" data-ha="maplim" data-hv="0">決めない</button></div><button class="bigbtn" style="--bc:var(--ink);margin-top:.8rem" data-ha="mapopensess" data-hv="' + m.id + '">この地図で開会</button></div>';
+    : "") + "</div>";
+  if (!sess) h += '<div style="padding:.4rem 16px 1.2rem"><button class="bigbtn" style="--bc:var(--ink);margin-top:0" data-ha="mapopensess" data-hv="' + m.id + '">開会<small>' + (m.limit ? m.limit + "分" : "時間は決めない") + "</small></button></div>";
   return h + "</div></div>";
 }
 // 矢印は描いたあとにブロックの大きさから引く
@@ -8551,15 +8557,15 @@ function mapTouch(){ const m = mapRef(); if (!m) return; m.u = now(); if (U.me.s
 function blkRef(){ const m = mapRef(); return m && U.be && m.blocks.find(b => b.id === U.be.bid) || null; }
 function viewBlock(){
   const b = blkRef(); if (!b) { U.view = "map"; return viewMap(); }
-  let h = '<div class="sv" style="--pc:' + b.c + ";--nc:" + b.c + ";--c:" + b.c + '"><div class="top"><div class="wrap"><div class="r1"><button class="ttl" data-ha="blkback"><b>‹</b>地図</button><button class="tm"><small>ブロック</small><span style="font-size:.85rem">中身を組む</span></button></div></div></div><div class="wrap" style="padding-bottom:1.2rem">';
-  h += '<div class="ed-h"><input data-hin="bname" value="' + esc(b.n) + '" aria-label="ブロックの名前"></div><div class="cols">' + BCOLS.map(c => '<button style="background:' + c + '" class="' + (c === b.c ? "on" : "") + '" data-ha="bcol" data-hv="' + c + '" aria-label="色"></button>').join("") + "</div>";
+  let h = '<div class="sv" style="--pc:' + b.c + ";--nc:" + b.c + ";--c:" + b.c + '"><div class="top"><div class="wrap"><div class="r1"><button class="ttl" data-ha="blkback"><b>‹</b>地図</button></div></div></div><div class="wrap" style="padding-bottom:1.2rem">';
+  h += '<div class="ed-h"><button class="cdot" style="background:' + b.c + '" data-ha="bcol" data-hv="' + BCOLS[(BCOLS.indexOf(b.c) + 1) % BCOLS.length] + '" aria-label="色を変える"></button><input data-hin="bname" value="' + esc(b.n) + '" aria-label="ブロックの名前"></div>';
   h += '<div class="seg2"><button class="' + (U.be.see ? "" : "on") + '" data-ha="bsee" data-hv="0">組む</button><button class="' + (U.be.see ? "on" : "") + '" data-ha="bsee" data-hv="1">会での見え方</button></div>';
   if (U.be.see) return h + '<div class="body" style="padding-top:0">' + b.comps.map(c => compHTML(null, null, b, c, true)).join("") + "</div></div></div>";
-  h += '<div class="sech">中の部品(上から順に出る)</div>' + (b.comps.length ? "" : '<p class="note" style="margin:0 16px">まだ何もない。下から足す。</p>');
-  b.comps.forEach((c, i) => { const C = COMP[c.t]; h += '<div class="comp' + (U.be.open === i ? " open" : "") + '" style="--c:' + C[2] + '"><span class="ic">' + C[1] + '</span><span class="tt"><b>' + esc((c.t === "text" || c.t === "q") && c.label ? c.label : C[0]) + "</b><small>" + C[3] + '</small></span><span class="ops"><button data-ha="cset" data-hv="' + i + '" aria-label="設定">⚙</button><button data-ha="cmove" data-hv="' + i + '" data-hd="-1" aria-label="上へ">↑</button><button data-ha="cmove" data-hv="' + i + '" data-hd="1" aria-label="下へ">↓</button><button data-ha="cdel" data-hv="' + i + '" aria-label="外す">×</button></span></div>' + (U.be.open === i ? compSetHTML(c, i) : ""); });
-  h += '<div class="sech">部品を足す</div><div class="ppal">' + Object.entries(COMP).map(([k, C]) => '<button data-ha="cadd" data-hv="' + k + '" style="--c:' + C[2] + '"><i>' + C[1] + "</i>" + C[0] + "</button>").join("") + "</div>";
-  h += '<div class="sech">このブロックを出るとき</div><div class="exitr">' + [["any", "いつでも出られる"], ["judge", "決めと理由が書けたら"], ["timer", "時間が来たら"]].map(([k, l]) => '<button class="chip' + ((b.exit || "any") === k ? " on" : "") + '" data-ha="bexit" data-hv="' + k + '">' + l + "</button>").join("") + "</div>";
-  h += '<div style="padding:0 16px"><button class="bigbtn" style="--bc:' + b.c + '" data-ha="bsavetype">ブロックの型として残す<small>次から「ブロックの型から」で足せる</small></button></div>';
+  h += '<div style="height:.5rem"></div>';
+  b.comps.forEach((c, i) => { const C = COMP[c.t]; h += '<div class="comp' + (U.be.open === i ? " open" : "") + '" style="--c:' + C[2] + '"><button class="tt" data-ha="cset" data-hv="' + i + '"><span class="ic">' + C[1] + '</span><b>' + esc((c.t === "text" || c.t === "q") && c.label ? c.label : C[0]) + '</b></button><span class="ops">' + (U.be.open !== i ? "" : '<button data-ha="cmove" data-hv="' + i + '" data-hd="-1" aria-label="上へ">↑</button><button data-ha="cmove" data-hv="' + i + '" data-hd="1" aria-label="下へ">↓</button><button data-ha="cdel" data-hv="' + i + '" aria-label="外す">×</button>') + '</span></div>' + (U.be.open === i ? compSetHTML(c, i) : ""); });
+  h += U.be.add ? '<div class="ppal" style="margin-top:.5rem">' + Object.entries(COMP).map(([k, C]) => '<button data-ha="cadd" data-hv="' + k + '" style="--c:' + C[2] + '"><i>' + C[1] + "</i>" + C[0] + "</button>").join("") + "</div>" : '<button class="addbtn" style="margin:.5rem 16px 0;width:calc(100% - 32px)" data-ha="caddopen">＋ 部品</button>';
+  h += '<div class="sech">出るとき</div><div class="exitr">' + [["any", "いつでも出られる"], ["judge", "決めと理由が書けたら"], ["timer", "時間が来たら"]].map(([k, l]) => '<button class="chip' + ((b.exit || "any") === k ? " on" : "") + '" data-ha="bexit" data-hv="' + k + '">' + l + "</button>").join("") + "</div>";
+  h += '<div class="links" style="margin:1.4rem 16px 0"><span></span><button data-ha="bsavetype">型として残す</button></div>';
   return h + "</div></div>";
 }
 function compSetHTML(c, i){
@@ -8575,6 +8581,13 @@ function compSetHTML(c, i){
   else if (c.t === "timer") x = '<div class="lbl">持ち時間</div>' + chips("min", [[5, "5分"], [10, "10分"], [20, "20分"], [30, "30分"]], c.min || 10);
   else x = '<p class="note" style="margin:0">設定はない</p>';
   return '<div class="cset" style="--c:' + COMP[c.t][2] + '">' + x + "</div>";
+}
+function viewMapMenu(){
+  const m = mapRef(); if (!m) return ""; const sess = U.me.src === "sess";
+  return sheetWrap('<div style="--pc:#22201C">' + "<h3>" + esc(sess ? "いまの会の地図" : m.name) + "</h3>" +
+    (sess ? "" : '<div class="lbl">会の時間</div><div class="chips">' + [15, 30, 45, 60, 90, 120].map(x => '<button class="chip' + (m.limit === x ? " on" : "") + '" data-ha="maplim" data-hv="' + x + '">' + x + "分</button>").join("") + '<button class="chip' + (!m.limit ? " on" : "") + '" data-ha="maplim" data-hv="0">決めない</button></div>') +
+    '<div class="lbl" style="margin-top:.9rem">場づくり</div><div class="chips"><button class="chip' + (m.place ? " on" : "") + '" data-ha="mapplace">' + (m.place ? "あり" : "なし") + "</button></div>" +
+    '<div class="links" style="margin-top:1.2rem"><span></span>' + (sess ? '<button data-ha="mapsave">組んだ会として残す</button>' : '<button data-ha="mapdel" style="color:#B8432F">この地図を消す</button>') + "</div></div>");
 }
 function viewBtypesSheet(){
   const ts = Object.values(btypes()).filter(t => !t.del).sort((a, b) => (b.u || 0) - (a.u || 0));
@@ -8596,6 +8609,7 @@ function mapAction(a, v, b, s){
     case "mapopen": U.me = { src: "sess", sel: null }; U.view = "map"; render(); return true;
     case "mapopensess": if (S()) { toast("いま開いている会がある"); return true; } mut(() => openMapSession(v)); return true;
     case "mapback": U.view = me.src === "sess" ? "sess" : "home"; U.me = null; render(); return true;
+    case "mapadd": if (Object.values(btypes()).some(t => !t.del)) { U.sheet = "btypes"; render(); return true; } return mapAction("mapnew", v, b, s);
     case "mapz": me.zoom = Math.max(.5, Math.min(1.6, (me.zoom || 1) + (+v) * .2)); render(); return true;
   }
   if (!m) return false;
@@ -8620,7 +8634,8 @@ function mapAction(a, v, b, s){
     case "blkback": U.view = "map"; render(); return true;
     case "bcol": bk.c = v; mapTouch(); render(); return true;
     case "bsee": U.be.see = v === "1"; render(); return true;
-    case "cadd": bk.comps.push(newComp(v)); U.be.open = bk.comps.length - 1; mapTouch(); render(); return true;
+    case "caddopen": U.be.add = true; render(); return true;
+    case "cadd": bk.comps.push(newComp(v)); U.be.open = bk.comps.length - 1; U.be.add = false; mapTouch(); render(); return true;
     case "cset": U.be.open = U.be.open === +v ? -1 : +v; render(); return true;
     case "cmove": { const i = +v, j = i + (+b.dataset.hd); if (j < 0 || j >= bk.comps.length) return true; [bk.comps[i], bk.comps[j]] = [bk.comps[j], bk.comps[i]]; U.be.open = -1; mapTouch(); render(); return true; }
     case "cdel": bk.comps.splice(+v, 1); U.be.open = -1; mapTouch(); render(); return true;
@@ -8704,9 +8719,9 @@ function partDebate(s, p, i, n, nx){
   const issue = '<div class="issue"><div class="m"><small>' + (nested ? "入れ子" + lvOf(pPart) + "段目 ・ " : "") + (isGoal ? "目的の審議 ・ 何をよしとするか" : isDetail ? "細部の審議 ・ 決めた方向の中身を詰める" : "審議 " + circ(dn(s, d)) + " 論点" + (from ? " ・ " + circ(dn(s, from)) + "から分かれた" : "")) + (d.parent ? " ・ 「" + esc(cut(parentTitle(s, d.parent), 14)) + "」から分けた" : "") + "</small>" +
     (titleEdit ? '<input class="fi" style="margin-top:.25rem" id="hy-dtitle" placeholder="論点を書く(何を決めたいか)" enterkeyhint="done">' : '<b data-ha="retitle" role="button" tabindex="0">' + esc(d.title) + "</b>") +
     '</div><span class="tm2c"><span class="tm2' + (s.limit && left < 120000 ? " w" : "") + '" id="hy-dtm">' + (s.limit ? "残り " + ms2(left) : "経過 " + ms2(debUsed(s, d))) + "</span>" + kindSw + "</span></div>";
-  const tray = '<div class="tray"><span>案 ' + ideas.length + "</span>" + (ideas.length ? ideas.map(e => "<i>" + esc(cut(e.x, 18)) + "</i>").join("") : '<i class="ph">「案」を付けた発言がここに集まる</i>') + "</div>";
-  const log = '<div class="log"><div class="ch"><b>発言録</b><span>' + (from ? circ(dn(s, from)) + "の流れから" : d.e.length > 6 ? d.e.length + " 件・上にさかのぼれる" : "議員の発言と審議を混ぜて書ける") + "</span></div>" +
-    '<div class="logbody" id="hy-logbody" data-d="' + d.id + '">' + (d.e.length ? d.e.map(e => entryHTML(e, { hl: e.id === hlId })).join("") : '<div class="empty" style="padding:.6rem .1rem">まず議長として事実を置くか、議員を選んで一言ずつ発言する。</div>') + '<div id="hy-logend"></div></div>' +
+  const tray = !ideas.length ? "" : '<div class="tray"><span>案 ' + ideas.length + "</span>" + (ideas.length ? ideas.map(e => "<i>" + esc(cut(e.x, 18)) + "</i>").join("") : '<i class="ph">「案」を付けた発言がここに集まる</i>') + "</div>";
+  const log = '<div class="log"><div class="ch"><b>発言録</b><button class="mini keep' + (U.dmore ? " on" : "") + '" data-ha="dmore" aria-label="この中に審議を足す">⋯</button><span>' + (from ? circ(dn(s, from)) + "の流れから" : d.e.length > 6 ? d.e.length + " 件・上にさかのぼれる" : "議員の発言と審議を混ぜて書ける") + "</span></div>" +
+    '<div class="logbody" id="hy-logbody" data-d="' + d.id + '">' + (d.e.length ? d.e.map(e => entryHTML(e, { hl: e.id === hlId })).join("") : '<div style="height:2.2rem"></div>') + '<div id="hy-logend"></div></div>' +
     '<button class="lognew" data-ha="logbottom">↓ 新しい発言へ</button></div>';
   const parentCard = nested ? nestPrem(s, d) : isGoal ? parentPrem(s, d) : "";
   const bigSum = isDetail ? gObj.debates.map(x => x.e.filter(e => e.k === "sum").slice(-1)[0]).filter(Boolean).sort((a, b) => b.at - a.at)[0] : null;
@@ -8721,7 +8736,7 @@ function partDebate(s, p, i, n, nx){
   const sub = !hasSum && d.e.length ? "まとめがまだ" + (U.nextArm === p.id ? "・もう一度押すと進む" : "") : (hasSum ? "まとめが書けた" : "");
   // 世論は、スマホでは発言録の上、PC では右の列(入力欄の上)に出す
   const yo = yoCard(s, gObj, rr, isGoal ? "crit" : "opt"), yoM = '<div class="mbonly">' + yo + "</div>", yoP = '<div class="pconly">' + yo + "</div>";
-  const other = '<div class="links" style="margin:.5rem 2px 0"><button data-ha="addchild" data-hv="goal">この中に目的の審議を足す</button><button data-ha="addchild" data-hv="debate">この中に審議を足す</button></div>' +
+  const other = !U.dmore ? "" : '<div class="links" style="margin:.5rem 2px 0"><button data-ha="addchild" data-hv="goal">この中に目的の審議を足す</button><button data-ha="addchild" data-hv="debate">この中に審議を足す</button></div>' +
     (nested && !isGoal ? '<div class="links" style="margin:.2rem 2px 0"><span class="note" style="margin:0">' + (d.sep ? "この審議は、別の決定として残る" : "この審議で決めたことは、親の決定の中身になる") + '</span><button data-ha="sepdec">' + (d.sep ? "親の中身に戻す" : "別の決定にする") + "</button></div>" : "");
   if (isGoal) { const gl = goalOf(rr), gsub = gl.mode === "split" ? (gl.splitDone ? "論点を分けた" : (gl.subs || []).length ? "「分けて進む」を押す" : "小さい論点を書く") : gl.text ? ((gl.reason || "").trim() ? (gl.mode === "tent" ? "仮の目的が決まった" : "目的と重みが決まった") : "理由がまだ") : "目的がはっきりしていれば、一行で次へ";
     return '<div class="body" style="padding-top:.7rem">' + issue + recap + parentCard + yoM + log + other + goalCard(s, gObj, rr) + "</div>" +
@@ -8936,17 +8951,17 @@ function partResolve(s, p, i, n, nx){
   const cnt = mapCount(m2);
   const mapCard = '<div class="card"><div class="ch"><b>勢力図</b><span>決めたことは囲みの中に流れで。考えはまわりに</span></div>' +
     (kids.length ? '<p class="note" style="margin:0;padding:.5rem .8rem 0">中の審議で決めたことは、分かれ道として下書きを置いた。押すと直せる。' + '<button class="lnk" data-ha="mapdraft" data-hk="' + esc(g.key) + '">下書きを置き直す</button></p>' : "") +
-    '<div class="map">' + mapSVG(m2, { act: "edit", key: g.key, title: r.text || g.title, foot: "確かめる日 " + md(r.date || addDays(today(), r.every)) }) + "</div>" + mapLegend() +
+    '<div class="map">' + mapSVG(m2, { act: "edit", key: g.key, title: r.text || g.title }) + "</div>" + mapLegend() +
     '<div class="ftools"><button class="on" data-ha="mnew" data-hk="' + g.key + '" data-hv="do">＋ やること</button><button data-ha="mnew" data-hk="' + g.key + '" data-hv="q">＋ 分かれ道</button><button data-ha="mnew" data-hk="' + g.key + '" data-hv="think">＋ 考え</button><button data-ha="mnew" data-hk="' + g.key + '" data-hv="end">＋ おわり</button></div>' +
     '<p class="note" style="margin:0;padding:0 .8rem .6rem">箱や丸を押すと、直す・つなぐ・消すができる。</p></div>';
   return ptitle(p, i, n, "ここまでのまとめを見ながら、決めたことを勢力図にする。") + '<div class="body">' + tabs + sumCard +
     '<div class="card" style="--pc:var(--p6)"><div class="ch"><b>決めたこと</b><span>ひとことで(空なら流れから作る)</span></div><div class="cb"><div class="dec"><textarea class="ta" style="min-height:2.6rem" data-hin="restext" data-hk="' + g.key + '" placeholder="例:授業の日は、帰ってすぐ1問だけ見直す">' + esc(r.text) + '</textarea><span class="seal">決</span></div></div></div>' +
-    mapCard + (s.parts.some(q => q.t === "verdict" && q.on) ? '<p class="note" style="margin:.2rem 2px .6rem">確かめる日と決め方は「議長の裁定」で決める。</p></div>' + foot(s, nx, isLast ? nextLabel(s, nx) : "次の議題へ", isLast ? "やること " + cnt.nodes + "・考え " + cnt.th + "・つながり " + cnt.links : esc(cut(gs[gi + 1].title, 14)), "", !isLast) :
-    '<div class="card"><div class="ch"><b>確かめる日</b><span>' + (r.date ? md(r.date) : md(addDays(today(), r.every))) + '</span></div><div class="cb"><div class="chips">' +
+    mapCard + (s.parts.some(q => q.t === "verdict" && q.on) ? '</div>' + foot(s, nx, isLast ? nextLabel(s, nx) : "次の議題へ", isLast ? "やること " + cnt.nodes + "・考え " + cnt.th + "・つながり " + cnt.links : esc(cut(gs[gi + 1].title, 14)), "", !isLast) :
+    '<div class="card" hidden><div class="ch"><b>確かめる日</b><span>' + (r.date ? md(r.date) : md(addDays(today(), r.every))) + '</span></div><div class="cb"><div class="chips">' +
     chipDays.map(([v, l]) => '<button class="chip' + (!r.date && r.every === v ? " on" : "") + '" data-ha="revery" data-hk="' + g.key + '" data-hv="' + v + '">' + l + "</button>").join("") +
     '<button class="chip' + (r.date ? " on" : "") + '" data-ha="rdate" data-hk="' + g.key + '">日付</button></div>' + (r.date || r.pickDate ? '<input type="date" class="fi" style="margin-top:.5rem" data-hin="resdate" data-hk="' + g.key + '" value="' + esc(r.date) + '" min="' + today() + '">' : "") + "</div></div>" +
     '<div class="card"><div class="ch"><b>決め方</b></div><div class="cb"><div class="chips"><button class="chip' + (r.mode === "rule" ? " on" : "") + '" data-ha="rmode" data-hk="' + g.key + '" data-hv="rule">決まりにする</button><button class="chip' + (r.mode === "trial" ? " on" : "") + '" data-ha="rmode" data-hk="' + g.key + '" data-hv="trial">期間を決めて試す</button></div>' +
-    (r.showHow || r.how ? '<div class="line"><div class="lbl">確かめ方</div><input class="fi" data-hin="reshow" data-hk="' + g.key + '" value="' + esc(r.how) + '" placeholder="例:授業の日2回のうち2回できたか"></div>' : "") + "</div></div>" +
+    (r.showHow || r.how ? '<div class="line" hidden><div class="lbl">確かめ方</div><input class="fi" data-hin="reshow" data-hk="' + g.key + '" value="' + esc(r.how) + '" placeholder="例:授業の日2回のうち2回できたか"></div>' : "") + "</div></div>" +
     '<div class="links">' + (r.showHow || r.how ? "<span></span>" : '<button data-ha="showhow" data-hk="' + g.key + '">確かめ方を書く</button>') + '<button data-ha="rescont" data-hv="' + g.key + '">決めずに継続審議へ</button></div>' +
     "</div>" + foot(s, nx, isLast ? nextLabel(s, nx) : "次の議題へ", isLast ? "やること " + cnt.nodes + "・考え " + cnt.th + "・つながり " + cnt.links : esc(cut(gs[gi + 1].title, 14)), "", !isLast));
 }
@@ -8973,12 +8988,12 @@ function partClose(s, p, i, n){
   return ptitle(p, i, n, T.close.d) + '<div class="body">' +
     '<div class="card"><div class="ch"><b>この会の名前</b><span>議事録にこの名前で残る</span></div><div class="cb"><input class="fi" data-hin="stitle" value="' + esc(s.title || "") + '" placeholder="' + esc(autoTitle(s) || "何の会だったか") + '">' + (titleOff(s) ? '<div class="warn2">名前と、審議した議題がちがう(「' + esc(cut(autoTitle(s), 20)) + '」を審議した)。<button style="border:0;background:none;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer" data-ha="ttlauto">審議した議題の名前にする</button></div>' : "") + "</div></div>" +
     '<div class="card"><div class="ch"><b>今日の会</b><span>自動でまとまる</span></div><div class="grid4"><div><b>' + c.checks + "</b>検証</div><div><b>" + c.agendas + "</b>議題</div><div><b>" + c.decs + "</b>決定</div><div><b>" + mins + "</b>分</div></div></div>" +
-    decided.map(g => { const r = s.res[g.key]; return '<div class="card" style="--pc:var(--p6)"><div class="ch"><b>決めたこと</b><span>確かめる日 ' + md(r.date || addDays(today(), r.every)) + '</span></div><div class="cb" style="padding-bottom:.2rem"><b class="dtx">' + esc((r.text || "").trim() || mapShort(r.map) || g.title) + "</b>" + (topKeyOf(s, g) === g.key ? subsHTML(kidsTree(s, g).filter(x => resDecided(s.res[x.g.key]) && !(s.res[x.g.key] || {}).cont).map(x => ({ title: x.g.title, text: (s.res[x.g.key].text || "").trim() || mapShort(s.res[x.g.key].map) || x.g.title, lv: x.lv }))) : "") + "</div>" + (mapFilled(r.map) ? '<div class="map">' + mapSVG(r.map, { title: (r.text || "").trim() || g.title }) + "</div>" : "") + "</div>"; }).join("") +
+    decided.map(g => { const r = s.res[g.key]; return '<div class="card" style="--pc:var(--p6)"><div class="ch"><b>決めたこと</b><span></span></div><div class="cb" style="padding-bottom:.2rem"><b class="dtx">' + esc((r.text || "").trim() || mapShort(r.map) || g.title) + "</b>" + (topKeyOf(s, g) === g.key ? subsHTML(kidsTree(s, g).filter(x => resDecided(s.res[x.g.key]) && !(s.res[x.g.key] || {}).cont).map(x => ({ title: x.g.title, text: (s.res[x.g.key].text || "").trim() || mapShort(s.res[x.g.key].map) || x.g.title, lv: x.lv }))) : "") + "</div>" + (mapFilled(r.map) ? '<div class="map">' + mapSVG(r.map, { title: (r.text || "").trim() || g.title }) + "</div>" : "") + "</div>"; }).join("") +
     (contG.length ? '<div class="card"><div class="ch"><b>継続審議にするもの</b></div>' + contG.map(g => '<div class="out"><em>' + esc(g.title) + "</em></div>").join("") + "</div>" : "") +
     '<div class="card"><div class="ch"><b>気になったこと</b><span>' + (kini.length ? kini.length + " 件を振り分ける" : "なし") + "</span></div>" +
     (kini.length ? kini.map(k => '<div class="out"><em>' + esc(k.x) + '</em><span class="s3">' + [["box", "議題箱"], ["later", "あとで"], ["del", "消す"]].map(([v, l]) => '<button class="' + ((k.dest || "box") === v ? "on" : "") + '" data-ha="kdest" data-hk="' + k.id + '" data-hv="' + v + '">' + l + "</button>").join("") + "</span></div>").join("") : '<div class="cb"><div class="empty">会の途中で気になったことは、左下の黄色いボタンから書ける。</div></div>') + "</div>" +
     '<div class="card"><div class="ch"><b>集中できたか</b></div><div class="cb"><div class="dots">' + [1, 2, 3, 4, 5].map(v => '<button class="' + (s.focus === v ? "on" : "") + '" data-ha="focus" data-hv="' + v + '">' + v + "</button>").join("") + "</div></div></div>" +
-    '<div class="card"><div class="ch"><b>次の会</b></div><div class="cb"><div class="fld" style="font-size:.88rem;line-height:1.7">定例 <b>' + md(nextT) + "</b>" + (checks.length ? "<br>確かめる日 " + checks.map(md).join("・") : "") + "</div></div></div>" +
+    '<div class="card"><div class="ch"><b>次の会</b></div><div class="cb"><div class="fld" style="font-size:.88rem;line-height:1.7">定例 <b>' + md(nextT) + "</b>" + "" + "</div></div></div>" +
     '</div><div class="spacer"></div><div class="dock"><div class="wrap"><button class="bigbtn" style="--bc:var(--ink);margin-top:0" data-ha="close">閉会して議事録に残す<small>第' + s.no + "回・" + mins + "分・決定 " + c.decs + " 件</small></button></div></div>";
 }
 
@@ -8987,7 +9002,7 @@ function activeCard(){
   if (!list.length) return "";
   return '<div class="card" style="--pc:var(--p6)"><div class="ch"><b>いま動いている決定</b><span>' + list.length + " 件・押すと勢力図が出る</span></div>" +
     list.map(d => { const left = d.checkAt ? daysBetween(today(), d.checkAt) : null, open = U.openDec && U.openDec[d.id];
-      return '<button class="dl" data-ha="decopen" data-hv="' + d.id + '"><b>' + esc(d.text) + "</b><span>第" + d.no + "回・確かめる日 " + (d.checkAt ? md(d.checkAt) : "—") + (left != null ? (left > 0 ? "・あと" + left + "日" : left === 0 ? "・今日" : "・" + (-left) + "日すぎた") : "") + (d.map ? (open ? " ▴" : " ▾") : "") + "</span></button>" +
+      return '<button class="dl" data-ha="decopen" data-hv="' + d.id + '"><b>' + esc(d.text) + "</b><span>第" + d.no + "回" + (d.map ? (open ? " ▴" : " ▾") : "") + "</span></button>" +
         (open && d.map ? '<div class="map">' + mapSVG(d.map, { title: d.text }) + "</div>" : ""); }).join("") + "</div>";
 }
 /* ───────── 閉会した直後 ───────── */
@@ -8997,10 +9012,10 @@ function viewDone(s){
   const kb = s.kini.filter(k => !k.del && (k.dest || "box") === "box").map(k => k.x), kl = s.kini.filter(k => !k.del && k.dest === "later").map(k => k.x);
   const ps = s.pauses || [];
   return '<div class="top"><div class="wrap"><div class="r1"><b>第' + s.no + '回を閉会しました</b><span class="tm" style="font-size:.9rem"><small>会の時間</small>' + Math.round(s.elapsed / 60000) + "分</span></div></div></div>" +
-    '<div class="wrap"><div class="done-h"><small>閉会</small><h2>' + esc(titleOf(s)) + "</h2><p>" + (decs.length ? "議事録に残しました。決めたことは、確かめる日までホームの「いま動いている決定」に出ます。" : "議事録に残しました。") + "</p></div><div class=\"body\">" +
+    '<div class="wrap"><div class="done-h"><small>閉会</small><h2>' + esc(titleOf(s)) + "</h2><p>" + "議事録に残しました。" + "</p></div><div class=\"body\">" +
     decs.map(d => '<div class="card" style="--pc:var(--p6)"><div class="ch"><b>これから守ること</b><span>' + (d.mode === "trial" ? "期間を決めて試す" : "決まりにする") + '</span></div><div class="cb" style="padding-bottom:.2rem"><b class="dtx">' + esc(d.text) + "</b></div>" +
       (d.map ? '<div class="map">' + mapSVG(d.map, { title: d.text }) + "</div>" : "") +
-      '<div class="kv"><span>確かめる日</span><b>' + md(d.checkAt) + "・" + daysBetween(today(), d.checkAt) + "日後</b></div>" + (d.how ? '<div class="kv"><span>確かめ方</span><b>' + esc(d.how) + "</b></div>" : "") + "</div>").join("") +
+      "</div>").join("") +
     '<div class="card"><div class="ch"><b>そのほか</b></div>' +
     '<div class="kv"><span>継続審議にしたもの</span><b>' + (contG.length ? contG.map(esc).join("・") : "なし") + "</b></div>" +
     '<div class="kv"><span>議題箱に入れたもの</span><b>' + (kb.length ? kb.map(esc).join("・") : "なし") + "</b></div>" +
@@ -9031,7 +9046,7 @@ function viewHome(){
   const nextCard = paused ? "" : '<div class="card" style="--pc:var(--p6)"><div class="ch"><b>次の会</b><span>' + (last ? "前回 第" + last.no + "回・" + md(last.date) + "・" + daysBetween(last.date, today()) + "日前" : "まだ記録がない") + '</span></div><div class="cb nextno">' +
     (U.editNo ? '<span class="nolbl">第</span><input type="number" min="1" inputmode="numeric" class="noin" data-hin="nextno" value="' + nextNo() + '" aria-label="次の会の番号"><span class="nolbl">回</span><button class="mini" data-ha="editno">これでいい</button>'
       : '<b class="no">第' + nextNo() + '回</b><button class="mini" data-ha="editno">番号を直す</button>') + "</div>" +
-    '<div class="cb" style="border-top:1px solid var(--rule)"><div class="lbl">今日の議題<span style="font-weight:400;margin-left:.4rem">押すと、議題選びで最初から選ばれる</span></div>' +
+    '<div class="cb" style="border-top:1px solid var(--rule)"><div class="lbl">今日の議題</div>' +
     (cont.concat(box).length ? '<div class="chips" style="--pc:var(--p3)">' + cont.concat(box).map(a => '<button class="chip' + (picksNow().includes(a.id) ? " on" : "") + '" data-ha="nextpick" data-hv="' + a.id + '">' + (a.st === "cont" ? "継続・" : "") + (a.parent && D.agendas[a.parent] ? esc(cut(D.agendas[a.parent].x, 6)) + "›" : "") + esc(cut(a.x, 18)) + "</button>").join("") + "</div>" : '<p class="note" style="margin:0">議題箱が空。下の議題箱に入れておける。</p>') +
     '<div class="lbl" style="margin-top:.8rem">会の名前</div><input class="fi" id="hy-nexttitle" data-hin="nexttitle" value="' + esc(st.nextTitle || "") + '" placeholder="' + esc(nextAutoTitle() || "空なら、審議した議題が名前になる") + '">' +
     '<p class="note" style="margin:.4rem 0 0">' + (picksNow().length && !(st.nextTitle || "").trim() ? "空のままなら、会の中で選び直しても名前がついてくる。" : "空のままでもよい。そのときは、審議した議題が名前になる。") + "</p></div></div>";
@@ -9064,9 +9079,9 @@ function viewHome(){
       (hs.length > 10 ? '<button class="addbtn" data-ha="histall">' + (U.histAll ? "新しい10回だけにする" : "すべて見る(" + hs.length + "回)") + "</button>" : "") +
       (pauseStat ? '<div class="cb" style="border-top:1px solid var(--rule)"><p class="note" style="margin:0">' + pauseStat + "</p></div>" : "") : "") + "</div>" : "";
   return '<div class="home">' + (EMB.back || "") + '<header class="head"><h1>最高評議会</h1><button data-ha="view" data-hv="set">設定・議員 ⚙</button></header>' +
-    '<div class="stack">' + resume + activeCard() + nextCard + mapsCard() + reasonCard + stateCard + todayCard + boxCard + laterCard + histCard + "</div>" +
+    '<div class="stack">' + resume + activeCard() + nextCard + mapsCard() + reasonCard + todayCard + boxCard + laterCard + histCard + "</div>" +
     '<p class="note" style="margin:.4rem 0 .3rem">最高評議会 ' + APP_VERSION + "・" + (NET.conn ? "同期:" + esc(NET.conn.repo) + (NET.state === "err" ? "(つながらない)" : "") : "同期していない(省の設定でつなぐ)") + "</p>" +
-    "</div>" + (paused ? "" : '<div class="dock"><div class="wrap"><div class="foot"><button class="go" data-ha="open">開 会<small>第' + nextNo() + "回 " + esc(cut((st.nextTitle || "").trim() || nextAutoTitle() || tpSel.n, 18)) + "・" + limTx(tpSel.limit) + "。押すと会の時計が動き出す</small></button></div></div></div>");
+    "</div>" + (paused ? "" : '<div class="dock"><div class="wrap"><div class="foot"><button class="go" data-ha="open">開 会<small>第' + nextNo() + "回 " + esc(cut((st.nextTitle || "").trim() || nextAutoTitle() || tpSel.n, 18)) + "・" + limTx(tpSel.limit) + "</small></button></div></div></div>");
 }
 function pauseSummary(){
   const all = []; closedSessions().concat(S() ? [S()] : []).forEach(s => (s.pauses || []).forEach(p => all.push({ why: p.why, place: s.place })));
@@ -9134,6 +9149,7 @@ function viewSheet(){
   switch (U.sheet) {
     case "parts": return sheetParts(s);
     case "btypes": return viewBtypesSheet();
+    case "mapmenu": return viewMapMenu();
     case "members": return sheetMembers();
     case "pause": return sheetPause(s);
     case "kini": return sheetKini(s);
@@ -9190,7 +9206,7 @@ function sheetTpl(){
 }
 function sheetAddPart(s){
   return sheetWrap('<h3>パーツを足す</h3><p class="d">足したパーツは、いまのパーツのすぐ後ろに入る。</p><div class="card">' +
-    ["place", "verify", "pick", "goal", "debate", "consult", "compare", "verdict", "resolve", "close"].map(t => '<button class="chk" data-ha="addpart" data-hv="' + t + '"><span class="box" style="background:' + T[t].c + ';border-color:' + T[t].c + '"></span><span><b>' + (t === "goal" ? "目的の審議" : T[t].n) + "</b>" + (t === "debate" || t === "goal" ? '<span class="s" style="display:block;font-size:.7rem;color:var(--sub)">いまの論点の続きとして入る</span>' : "") + "</span></button>").join("") + "</div>");
+    ["place", "pick", "goal", "debate", "consult", "compare", "verdict", "resolve", "close"].map(t => '<button class="chk" data-ha="addpart" data-hv="' + t + '"><span class="box" style="background:' + T[t].c + ';border-color:' + T[t].c + '"></span><span><b>' + (t === "goal" ? "目的の審議" : T[t].n) + "</b>" + (t === "debate" || t === "goal" ? '<span class="s" style="display:block;font-size:.7rem;color:var(--sub)">いまの論点の続きとして入る</span>' : "") + "</span></button>").join("") + "</div>");
 }
 function sheetMembers(){
   const facs = D.settings.members.filter(m => !m.del && !m.p);
@@ -9427,6 +9443,7 @@ function onClick(ev){
   if (mapAction(a, v, b, s) || compAction(a, v, b, s)) return;
   switch (a) {
     case "view": U.view = v; saveUI(); render(); return;
+    case "dmore": U.dmore = !U.dmore; render(); return;
     case "len": U.len = v; saveUI(); render(); return;
     case "open": mut(() => openSession(U.len === "auto" ? recNext().tpl : (U.len || "full"))); return;
     case "resume": mut(() => { doResume(S()); U.view = "sess"; }); return;
