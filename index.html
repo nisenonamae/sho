@@ -835,6 +835,7 @@ nav.tabs button[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 3px 0 
 #hy .bk .k:empty{display:none}
 
 #hy [hidden]{display:none!important}
+#hy .bdel{color:#B8432F!important}#hy .bdel.arm{background:#B8432F!important;color:#fff!important;border-color:#B8432F!important;border-radius:8px;padding:.2rem .6rem}
 #hy .work2{margin:.5rem 0;padding:.55rem .7rem;border-left:4px solid #8A5A2B;background:#F6EFE6;border-radius:0 10px 10px 0;font-size:.86rem;line-height:1.7;white-space:pre-wrap}#hy .work2 .nh{display:block;font-size:.7rem;font-weight:800;color:#8A5A2B}
 #hy .ilist{display:flex;flex-direction:column;gap:.35rem}#hy .irow{display:flex;gap:.35rem;align-items:center}#hy .irow .fi{flex:1;margin:0}#hy .irow .x{width:2rem;height:2rem;border:1px solid var(--rule);border-radius:8px;background:var(--paper);font:inherit;cursor:pointer;color:var(--sub)}
 #hy .ptitle p,#hy .ptitle>small,#hy p.note,#hy .ch>span:not(.keep){display:none}
@@ -1897,7 +1898,7 @@ div.rd-tx{cursor:default}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-21 r195";
+const APP_VERSION = "2026-12-21 r196";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -7438,7 +7439,7 @@ SE.init([
 /* ───────── 最高評議会(政府 › 最高評議会 の中身) ───────── */
 (() => {
 "use strict";
-const APP_VERSION = "h5.71";
+const APP_VERSION = "h5.72";
 const DEF_CRITS = [{ id: "c1", name: "目的にきく", w: 3 }, { id: "c2", name: "続けられる", w: 2 }, { id: "c3", name: "負担の軽さ", w: 1 }, { id: "c4", name: "受験に効く", w: 2 }, { id: "c5", name: "長い目で得", w: 2 }];
 const DATA_PATH = "roadmap/apps/hyogikai/data.json";
 const K_DATA = "hyogikai-data", K_CONN = "hyogikai-conn", K_ALIVE = "hyogikai-alive", K_UI = "hyogikai-ui";
@@ -8533,7 +8534,7 @@ function viewMap(){
   h += '<div class="wrap"><div class="bmap" id="hy-bmap" style="height:' + Math.max(460, Math.max(0, ...m.blocks.map(b => b.y)) * z + 120) + 'px"><div class="binner" style="transform:scale(' + z + ')"><svg class="blines" id="hy-blines"><defs><marker id="hy-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7A7266"/></marker></defs></svg>' +
     m.blocks.map(b => '<div class="bk' + (me.sel === b.id ? " sel" : "") + (cur && cur.id === b.id ? " now" : "") + (s && trail.includes(b.id) && !(cur && cur.id === b.id) ? " bpast" : "") + '" data-bid="' + b.id + '" style="--c:' + b.c + ";left:" + b.x + "px;top:" + b.y + 'px"><div class="k">' + (m.start === b.id ? "はじめ" : "") + (cur && cur.id === b.id ? "・いま" : "") + '</div><div class="n">' + esc(b.n) + '</div><div class="bkc">' + b.comps.map(c => "<i>" + COMP[c.t][1] + "</i>").join("") + "</div></div>").join("") +
     '<div id="hy-blabs"></div></div><button class="madd" data-ha="mapadd" aria-label="ブロックを足す">＋</button><div class="zoom"><button data-ha="mapz" data-hv="-1">−</button><button data-ha="mapz" data-hv="1">＋</button></div></div>';
-  h += '<div class="bmenu">' + (sel ? '<b style="color:' + sel.c + '">' + esc(cut(sel.n, 12)) + '</b><button data-ha="mapedit">中身を組む</button><button data-ha="maplink" class="' + (me.link ? "on" : "") + '">' + (me.link ? "つなぐ先を押す" : "矢印でつなぐ") + "</button>" + (m.start === sel.id ? "" : '<button data-ha="mapstart">はじめにする</button>') + (s && !(cur && cur.id === sel.id) ? '<button data-ha="mapgo">ここへ行く</button>' : "") + '<button data-ha="mapbdel">外す</button>'
+  h += '<div class="bmenu">' + (sel ? '<b style="color:' + sel.c + '">' + esc(cut(sel.n, 12)) + '</b><button data-ha="mapedit">中身を組む</button><button data-ha="maplink" class="' + (me.link ? "on" : "") + '">' + (me.link ? "つなぐ先を押す" : "矢印でつなぐ") + "</button>" + (m.start === sel.id ? "" : '<button data-ha="mapstart">はじめにする</button>') + (s && !(cur && cur.id === sel.id) ? '<button data-ha="mapgo">ここへ行く</button>' : "") + '<button data-ha="mapbdel" data-hv="' + sel.id + '" class="bdel' + (U.delArm === sel.id ? " arm" : "") + '">' + (U.delArm === sel.id ? "もう一度押すと消える" : "消す") + "</button>"
     : "") + "</div>";
   if (!sess) h += '<div style="padding:.4rem 16px 1.2rem"><button class="bigbtn" style="--bc:var(--ink);margin-top:0" data-ha="mapopensess" data-hv="' + m.id + '">開会<small>' + (m.limit ? m.limit + "分" : "時間は決めない") + "</small></button></div>";
   return h + "</div></div>";
@@ -8576,7 +8577,7 @@ function viewBlock(){
   b.comps.forEach((c, i) => { const C = COMP[c.t]; h += '<div class="comp' + (U.be.open === i ? " open" : "") + '" style="--c:' + C[2] + '"><button class="tt" data-ha="cset" data-hv="' + i + '"><span class="ic">' + C[1] + '</span><b>' + esc(c.label || C[0]) + '</b></button><span class="ops">' + (U.be.open !== i ? "" : '<button data-ha="cmove" data-hv="' + i + '" data-hd="-1" aria-label="上へ">↑</button><button data-ha="cmove" data-hv="' + i + '" data-hd="1" aria-label="下へ">↓</button><button data-ha="cdel" data-hv="' + i + '" aria-label="外す">×</button>') + '</span></div>' + (U.be.open === i ? compSetHTML(c, i) : ""); });
   h += U.be.add ? '<div class="ppal" style="margin-top:.5rem">' + Object.entries(COMP).map(([k, C]) => '<button data-ha="cadd" data-hv="' + k + '" style="--c:' + C[2] + '"><i>' + C[1] + "</i>" + C[0] + "</button>").join("") + "</div>" : '<button class="addbtn" style="margin:.5rem 16px 0;width:calc(100% - 32px)" data-ha="caddopen">＋ 部品</button>';
   h += '<div class="sech">出るとき</div><div class="exitr">' + [["any", "いつでも出られる"], ["judge", "決めと理由が書けたら"], ["timer", "時間が来たら"]].map(([k, l]) => '<button class="chip' + ((b.exit || "any") === k ? " on" : "") + '" data-ha="bexit" data-hv="' + k + '">' + l + "</button>").join("") + "</div>";
-  h += '<div class="links" style="margin:1.4rem 16px 0"><span></span><button data-ha="bsavetype">型として残す</button></div>';
+  h += '<div class="links" style="margin:1.4rem 16px 0"><button data-ha="mapbdel" data-hv="' + b.id + '" class="bdel' + (U.delArm === b.id ? " arm" : "") + '">' + (U.delArm === b.id ? "もう一度押すと消える" : "このブロックを消す") + '</button><button data-ha="bsavetype">型として残す</button></div>';
   return h + "</div></div>";
 }
 function compSetHTML(c, i){
@@ -8635,7 +8636,11 @@ function mapAction(a, v, b, s){
     case "btdel": { const t = btypes()[v]; if (t && confirm("この型を消しますか(もう足したブロックはそのまま)。")) { t.del = true; touch(D.settings); saveLocal(); queuePush(); render(); } return true; }
     case "maplink": me.link = !me.link; render(); return true;
     case "mapstart": m.start = me.sel; mapTouch(); render(); return true;
-    case "mapbdel": { const id = me.sel; if (!id || !confirm("このブロックを地図から外しますか。")) return true; m.blocks = m.blocks.filter(x => x.id !== id); m.links = m.links.filter(l => l.f !== id && l.t !== id); if (m.start === id) m.start = (m.blocks[0] || {}).id || null; me.sel = null; mapTouch(); render(); return true; }
+    case "mapbdel": { const id = v || me.sel; if (!id) return true;
+      const cp0 = me.src === "sess" && s ? curPart(s) : null; if (cp0 && cp0.t === "blk" && cp0.b === id) { toast("いまいるブロックは消せない。先に別のブロックへ進む"); return true; }
+      if (U.delArm !== id) { U.delArm = id; render(); clearTimeout(U.delT); U.delT = setTimeout(() => { if (U.delArm === id) { U.delArm = null; render(); } }, 3000); return true; }
+      U.delArm = null; m.blocks = m.blocks.filter(x => x.id !== id); m.links = m.links.filter(l => l.f !== id && l.t !== id); if (m.start === id) m.start = (m.blocks[0] || {}).id || null; me.sel = null;
+      if (U.view === "block") { U.view = "map"; U.be = null; } mapTouch(); render(); toast("ブロックを消した"); return true; }
     case "maplab": { const k = m.links[+v]; if (!k) return true; const x = prompt("この矢印を通るのは、どんなとき?(空でもよい。「外す」と書くと矢印を外す)", k.l || ""); if (x == null) return true; if (x.trim() === "外す") m.links.splice(+v, 1); else k.l = x.trim(); mapTouch(); render(); return true; }
     case "mapgo": { const s0 = S(); if (!s0) return true; const p = s0.parts.find(q => q.t === "blk" && q.b === me.sel); if (!p) return true; mut(() => { goPart(s0, p.id); }); U.view = "sess"; U.me = null; render(); return true; }
     case "mapedit": U.be = { bid: me.sel, open: -1, see: false }; U.view = "block"; render(); return true;
