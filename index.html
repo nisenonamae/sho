@@ -835,8 +835,9 @@ nav.tabs button[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 3px 0 
 #hy .bk .k:empty{display:none}
 
 #hy [hidden]{display:none!important}
+#hy .ilist{display:flex;flex-direction:column;gap:.35rem}#hy .irow{display:flex;gap:.35rem;align-items:center}#hy .irow .fi{flex:1;margin:0}#hy .irow .x{width:2rem;height:2rem;border:1px solid var(--rule);border-radius:8px;background:var(--paper);font:inherit;cursor:pointer;color:var(--sub)}
 #hy .ptitle p,#hy .ptitle>small,#hy p.note,#hy .ch>span:not(.keep){display:none}
-#hy .ch .mini.keep{margin-left:auto;min-width:2rem}#hy .ch .mini.keep.on{background:var(--ink);color:#fff}
+#hy .ch .mini.keep{margin:0 0 0 auto;min-width:2rem;width:auto;flex:0 0 auto;align-self:center;display:inline-block;height:auto;line-height:1.2}#hy .ch .mini.keep.on{background:var(--ink);color:#fff}
 #hy .mtt{display:flex;align-items:center;gap:.4rem}#hy .mname{font:inherit;font-weight:800;color:#fff;background:none;border:0;font-size:.9rem;padding:0;cursor:pointer}
 #hy .madd{position:absolute;left:8px;bottom:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:1.5rem;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;z-index:3}
 #hy .bmenu:empty{display:none}
@@ -1895,7 +1896,7 @@ div.rd-tx{cursor:default}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-21 r192";
+const APP_VERSION = "2026-12-21 r193";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -7436,7 +7437,7 @@ SE.init([
 /* ───────── 最高評議会(政府 › 最高評議会 の中身) ───────── */
 (() => {
 "use strict";
-const APP_VERSION = "h5.68";
+const APP_VERSION = "h5.69";
 const DEF_CRITS = [{ id: "c1", name: "目的にきく", w: 3 }, { id: "c2", name: "続けられる", w: 2 }, { id: "c3", name: "負担の軽さ", w: 1 }, { id: "c4", name: "受験に効く", w: 2 }, { id: "c5", name: "長い目で得", w: 2 }];
 const DATA_PATH = "roadmap/apps/hyogikai/data.json";
 const K_DATA = "hyogikai-data", K_CONN = "hyogikai-conn", K_ALIVE = "hyogikai-alive", K_UI = "hyogikai-ui";
@@ -7537,6 +7538,7 @@ function normalize(d){
   if (!d.settings.inds || typeof d.settings.inds !== "object") d.settings.inds = {};
   if (!d.settings.blends || typeof d.settings.blends !== "object") d.settings.blends = {};
   ["maps", "btypes"].forEach(k => { if (!d.settings[k] || typeof d.settings[k] !== "object") d.settings[k] = {}; });
+  Object.values(d.settings.maps).forEach(m => { if (m && !m.del && m.place) { m.place = false; m.needPlace = true; } });
   (d.settings.members || []).forEach(m => { if (m.ind == null && !m.p && /^(中立|無所属)$/.test(m.name || "")) m.ind = true; });
   if (!Array.isArray(d.settings.tpls) || !d.settings.tpls.length) d.settings.tpls = defaultTpls(d.settings.limits);
   // 「分ける会」は、あとから足したテンプレート。まだなければ一度だけ足す
@@ -8310,12 +8312,14 @@ function nextLabel(s, nx){ if (!nx) return "閉会へ"; const on = onParts(s); r
 function partPlace(s, p, i, n, nx){
   const st = D.settings, ps = st.placeStats || {};
   const left = st.prep.filter(x => !x.del && !s.prep[x.id]).length;
+  const ed = !!U.placeEd, edB = '<button class="mini keep' + (ed ? " on" : "") + '" data-ha="placeed" aria-label="直す">✎</button>';
   return ptitle(p, i, n, T.place.d) + '<div class="body">' +
-    '<div class="card"><div class="ch"><b>場所</b><span>数字は最後までいけた回数</span></div><div class="cb"><div class="chips">' +
-    st.places.map(pl => { const x = ps[pl]; return '<button class="chip' + (s.place === pl ? " on" : "") + '" data-ha="place" data-hv="' + esc(pl) + '">' + esc(pl) + (x ? "<small>" + x.fin + "/" + x.use + "</small>" : "") + "</button>"; }).join("") +
+    '<div class="card"><div class="ch"><b>場所</b>' + edB + '</div><div class="cb"><div class="chips">' +
+    st.places.map(pl => { const x = ps[pl]; return ed ? '<button class="chip" data-ha="placedel" data-hv="' + esc(pl) + '">' + esc(pl) + " ×</button>" : '<button class="chip' + (s.place === pl ? " on" : "") + '" data-ha="place" data-hv="' + esc(pl) + '">' + esc(pl) + (x ? "<small>" + x.fin + "/" + x.use + "</small>" : "") + "</button>"; }).join("") +
     '<button class="chip" data-ha="addplace">+ ほか</button></div></div></div>' +
-    '<div class="card"><div class="ch"><b>準備</b><span>そろったら押す</span></div>' +
-    st.prep.filter(x => !x.del).map(x => '<button class="chk" data-ha="prep" data-hv="' + x.id + '"><span class="box' + (s.prep[x.id] ? " on" : "") + '">' + (s.prep[x.id] ? "✓" : "") + "</span><span><b>" + esc(x.x) + "</b>" + (x.s ? '<span class="s">' + esc(x.s) + "</span>" : "") + "</span></button>").join("") +
+    '<div class="card"><div class="ch"><b>準備</b>' + edB + '</div>' +
+    st.prep.filter(x => !x.del).map(x => ed ? '<div class="item"><span class="m"><input class="fi" data-hin="prepx" data-hv="' + x.id + '" value="' + esc(x.x) + '"></span><button class="x" data-ha="prepdel" data-hv="' + x.id + '" aria-label="消す">×</button></div>' : '<button class="chk" data-ha="prep" data-hv="' + x.id + '"><span class="box' + (s.prep[x.id] ? " on" : "") + '">' + (s.prep[x.id] ? "✓" : "") + "</span><span><b>" + esc(x.x) + "</b>" + (x.s ? '<span class="s">' + esc(x.s) + "</span>" : "") + "</span></button>").join("") +
+    '<div class="add"><input id="hy-newprep" placeholder="+ 準備を足す" enterkeyhint="done"><button data-ha="addprep">入れる</button></div>' +
     "</div></div>" + foot(s, nx, nextLabel(s, nx), left ? "準備があと" + left + "つ" : "");
 }
 /* 2 検証 */
@@ -8410,15 +8414,18 @@ const btypes = () => D.settings.btypes || (D.settings.btypes = {});
 function newComp(t){ const c = { id: rid(), t }; if (t === "text") c.label = "メモ"; if (t === "q") c.label = "何が一番困っている?"; if (t === "choice") { c.items = ["する", "しない"]; c.multi = false; } if (t === "check") c.items = ["やった"];
   if (t === "line") c.src = "fac"; if (t === "judge") c.why = true; if (t === "timer") c.min = 10; return c; }
 const newBlock = (o) => Object.assign({ id: rid(), n: "新しいブロック", c: "#4A4540", x: 24, y: 24, comps: [], exit: "any" }, o || {});
-function newMapTpl(){ const b1 = newBlock({ n: "審議", c: "#6B4C9A", comps: [newComp("talk")] }), b2 = newBlock({ n: "議長が決める", c: "#B8432F", x: 24, y: 140, comps: [newComp("judge"), newComp("todo")] });
-  return { id: rid(), name: "新しく組んだ会", place: true, limit: 60, blocks: [b1, b2], links: [{ f: b1.id, t: b2.id, l: "" }], start: b1.id, u: now() }; }
+function placeBlock(o){ const st = D.settings; return newBlock(Object.assign({ n: "場づくり", c: "#3F7A55", comps: [{ id: rid(), t: "choice", label: "場所", items: (st.places || []).slice(), multi: false }, { id: rid(), t: "check", label: "準備", items: (st.prep || []).filter(x => !x.del).map(x => x.x) }] }, o || {})); }
+function newMapTpl(){ const b0 = placeBlock(), b1 = newBlock({ n: "審議", c: "#6B4C9A", y: 140, comps: [newComp("talk")] }), b2 = newBlock({ n: "議長が決める", c: "#B8432F", x: 24, y: 256, comps: [newComp("judge"), newComp("todo")] });
+  return { id: rid(), name: "新しく組んだ会", place: false, limit: 60, blocks: [b0, b1, b2], links: [{ f: b0.id, t: b1.id, l: "" }, { f: b1.id, t: b2.id, l: "" }], start: b0.id, u: now() }; }
+// 前の「場づくり あり」は、はじめのブロックに置きかえる
+function migPlace(m){ if (!m || !m.place) return false; const b0 = placeBlock({ y: 24 }); m.blocks.forEach(b => { b.y += 116; }); m.blocks.unshift(b0); if (m.start) m.links.unshift({ f: b0.id, t: m.start, l: "" }); m.start = b0.id; m.place = false; m.u = now(); return true; }
 // 編集している地図:組んだ会(型)か、いまの会
 function mapRef(){ const me = U.me || {}; if (me.src === "sess") { const s = S(); return s && s.map || null; } return maps()[me.id] || null; }
 const blkOf = (s, p) => s && s.map && p && p.t === "blk" ? s.map.blocks.find(b => b.id === p.b) || null : null;
 const partColor = (s, p) => p.t === "blk" ? ((blkOf(s, p) || {}).c || "#4A4540") : T[p.t].c;
 /* 開会:組んだ会から。場づくり(選べる)→ ブロック(地図の順)→ 閉会 */
 function openMapSession(mid){
-  const m = maps()[mid]; if (!m) return; const st = D.settings;
+  const m = maps()[mid]; if (!m) return; const st = D.settings; if (m.needPlace || m.place) { delete m.needPlace; m.place = true; migPlace(m); touch(st); }
   const s = { id: rid(), no: nextNo(), kind: "map", tpl: null, splitMain: false, title: (st.nextTitle || "").trim() || m.name, limit: m.limit != null ? m.limit : 60, at: now(), date: today(), elapsed: 0, run: true, since: now(), parts: [], cur: null,
     place: null, prep: {}, checks: {}, picks: {}, debates: {}, consult: { seat: null, ans: [], link: "", skip: false, paste: "" }, res: {}, kini: [], focus: 0, pauses: [], recap: null, u: now(),
     map: JSON.parse(JSON.stringify(m)), mapFrom: mid, bd: {}, mopts: [], trail: [] };
@@ -8450,8 +8457,8 @@ function compHTML(s, p, b, c, prev){
       return '<div class="log"><div class="ch"><b>発言録</b><span>' + (d.e.length > 6 ? d.e.length + " 件" : "議員の発言と審議を混ぜて書ける") + '</span></div><div class="logbody" id="hy-logbody" data-d="' + d.id + '">' + (d.e.length ? d.e.map(e => entryHTML(e)).join("") : '<div class="empty" style="padding:.6rem .1rem">まず議長として事実か問いを置く。</div>') + '</div><button class="lognew" data-ha="logbottom">↓ 新しい発言へ</button></div>'; }
     case "q": return card("問い", "", "<b>" + esc(c.label || "問い") + "</b>" + '<div style="margin-top:.4rem">' + ta(v.x, "答え") + "</div>");
     case "text": return card(esc(c.label || "文の欄"), "", ta(v.x, c.ph || "", 3.4));
-    case "check": return card("チェック", "", (c.items || []).map((x, i) => '<button class="chk" ' + (prev ? "" : 'data-ha="bchk" data-hk="' + b.id + ":" + c.id + '" data-hv="' + i + '"') + '><span class="box' + ((v.on || {})[i] ? " on" : "") + '">' + ((v.on || {})[i] ? "✓" : "") + "</span><span><b>" + esc(x) + "</b></span></button>").join(""));
-    case "choice": return card("選ぶ", c.multi ? "いくつでも" : "1つ", '<div class="chips">' + (c.items || []).map((x, i) => '<button class="chip' + ((v.on || {})[i] ? " on" : "") + '" ' + (prev ? "" : 'data-ha="bpick" data-hk="' + b.id + ":" + c.id + '" data-hv="' + i + '"') + ">" + esc(x) + "</button>").join("") + "</div>");
+    case "check": return card(esc(c.label || "チェック"), "", (c.items || []).map((x, i) => '<button class="chk" ' + (prev ? "" : 'data-ha="bchk" data-hk="' + b.id + ":" + c.id + '" data-hv="' + i + '"') + '><span class="box' + ((v.on || {})[i] ? " on" : "") + '">' + ((v.on || {})[i] ? "✓" : "") + "</span><span><b>" + esc(x) + "</b></span></button>").join(""));
+    case "choice": return card(esc(c.label || "選ぶ"), c.multi ? "いくつでも" : "1つ", '<div class="chips">' + (c.items || []).map((x, i) => '<button class="chip' + ((v.on || {})[i] ? " on" : "") + '" ' + (prev ? "" : 'data-ha="bpick" data-hk="' + b.id + ":" + c.id + '" data-hv="' + i + '"') + ">" + esc(x) + "</button>").join("") + "</div>");
     case "yoron": { const w = v.w || {}, has = opts.length && opts.every(o => w[o.id] != null), top = has ? opts.slice().sort((a, b2) => w[b2.id] - w[a.id])[0] : null;
       return card("世論", "押すと大きくなる", opts.length ? '<div class="bubs">' + opts.map((o, i) => { const val = has ? w[o.id] : Math.round(100 / opts.length), sz = 62 + Math.sqrt(val) * 6.5;
         return '<button class="bb' + (top && top.id === o.id ? " lead" : "") + '" style="--c:' + GCOL[i % GCOL.length] + ";width:" + sz + "px;height:" + sz + 'px" ' + (prev ? "" : 'data-ha="byo" data-hk="' + b.id + ":" + c.id + '" data-hv="' + o.id + '"') + "><b>" + val + "%</b><span>" + esc(cut(o.x, 12)) + "</span></button>"; }).join("") + "</div>" +
@@ -8514,6 +8521,7 @@ function mapPrompt(s, b){
 }
 /* ── 地図の画面 ── */
 function viewMap(){
+  const m0 = mapRef(); if (m0 && (m0.needPlace || m0.place) && U.me.src !== "sess") { delete m0.needPlace; m0.place = true; migPlace(m0); touch(D.settings); saveLocal(); queuePush(); }
   const m = mapRef(), me = U.me; if (!m) { U.view = "home"; return viewHome(); }
   const sess = me.src === "sess", s = sess ? S() : null, sel = me.sel && m.blocks.find(b => b.id === me.sel), z = me.zoom || 1;
   const cur = s ? blkOf(s, curPart(s)) : null, trail = s ? s.trail || [] : [];
@@ -8562,7 +8570,7 @@ function viewBlock(){
   h += '<div class="seg2"><button class="' + (U.be.see ? "" : "on") + '" data-ha="bsee" data-hv="0">組む</button><button class="' + (U.be.see ? "on" : "") + '" data-ha="bsee" data-hv="1">会での見え方</button></div>';
   if (U.be.see) return h + '<div class="body" style="padding-top:0">' + b.comps.map(c => compHTML(null, null, b, c, true)).join("") + "</div></div></div>";
   h += '<div style="height:.5rem"></div>';
-  b.comps.forEach((c, i) => { const C = COMP[c.t]; h += '<div class="comp' + (U.be.open === i ? " open" : "") + '" style="--c:' + C[2] + '"><button class="tt" data-ha="cset" data-hv="' + i + '"><span class="ic">' + C[1] + '</span><b>' + esc((c.t === "text" || c.t === "q") && c.label ? c.label : C[0]) + '</b></button><span class="ops">' + (U.be.open !== i ? "" : '<button data-ha="cmove" data-hv="' + i + '" data-hd="-1" aria-label="上へ">↑</button><button data-ha="cmove" data-hv="' + i + '" data-hd="1" aria-label="下へ">↓</button><button data-ha="cdel" data-hv="' + i + '" aria-label="外す">×</button>') + '</span></div>' + (U.be.open === i ? compSetHTML(c, i) : ""); });
+  b.comps.forEach((c, i) => { const C = COMP[c.t]; h += '<div class="comp' + (U.be.open === i ? " open" : "") + '" style="--c:' + C[2] + '"><button class="tt" data-ha="cset" data-hv="' + i + '"><span class="ic">' + C[1] + '</span><b>' + esc(c.label || C[0]) + '</b></button><span class="ops">' + (U.be.open !== i ? "" : '<button data-ha="cmove" data-hv="' + i + '" data-hd="-1" aria-label="上へ">↑</button><button data-ha="cmove" data-hv="' + i + '" data-hd="1" aria-label="下へ">↓</button><button data-ha="cdel" data-hv="' + i + '" aria-label="外す">×</button>') + '</span></div>' + (U.be.open === i ? compSetHTML(c, i) : ""); });
   h += U.be.add ? '<div class="ppal" style="margin-top:.5rem">' + Object.entries(COMP).map(([k, C]) => '<button data-ha="cadd" data-hv="' + k + '" style="--c:' + C[2] + '"><i>' + C[1] + "</i>" + C[0] + "</button>").join("") + "</div>" : '<button class="addbtn" style="margin:.5rem 16px 0;width:calc(100% - 32px)" data-ha="caddopen">＋ 部品</button>';
   h += '<div class="sech">出るとき</div><div class="exitr">' + [["any", "いつでも出られる"], ["judge", "決めと理由が書けたら"], ["timer", "時間が来たら"]].map(([k, l]) => '<button class="chip' + ((b.exit || "any") === k ? " on" : "") + '" data-ha="bexit" data-hv="' + k + '">' + l + "</button>").join("") + "</div>";
   h += '<div class="links" style="margin:1.4rem 16px 0"><span></span><button data-ha="bsavetype">型として残す</button></div>';
@@ -8571,11 +8579,12 @@ function viewBlock(){
 function compSetHTML(c, i){
   const inp = (k, v, ph) => '<input class="fi" data-hin="cset" data-hk="' + i + '" data-hd="' + k + '" value="' + esc(v || "") + '" placeholder="' + esc(ph || "") + '">';
   const chips = (k, arr, cur) => '<div class="chips">' + arr.map(([v, l]) => '<button class="chip' + (String(cur) === String(v) ? " on" : "") + '" data-ha="csetv" data-hk="' + i + '" data-hd="' + k + '" data-hv="' + v + '">' + l + "</button>").join("") + "</div>";
+  const list = ph => '<div class="ilist">' + (c.items || []).map((it, k) => '<div class="irow"><input class="fi" data-hin="cset" data-hk="' + i + '" data-hd="item:' + k + '" value="' + esc(it) + '"><button class="x" data-ha="citemdel" data-hk="' + i + '" data-hv="' + k + '" aria-label="消す">×</button></div>').join("") + '<div class="irow"><input class="fi" id="hy-citem" placeholder="' + esc(ph) + '" enterkeyhint="done" data-hk="' + i + '"><button class="mini" data-ha="citemadd" data-hk="' + i + '">足す</button></div></div>';
   let x = "";
   if (c.t === "text") x = '<div class="lbl">欄の名前</div>' + inp("label", c.label, "例:前回の決定はどうなった") + '<div class="lbl">書く前に出す例</div>' + inp("ph", c.ph, "例:3日しか守れなかった");
   else if (c.t === "q") x = '<div class="lbl">問い</div>' + inp("label", c.label, "例:何が一番困っている?");
-  else if (c.t === "choice") x = '<div class="lbl">選択肢(・で区切る)</div>' + inp("items", (c.items || []).join("・")) + '<div class="lbl">選べる数</div>' + chips("multi", [[false, "1つ"], [true, "いくつでも"]], !!c.multi);
-  else if (c.t === "check") x = '<div class="lbl">項目(・で区切る)</div>' + inp("items", (c.items || []).join("・"), "例:効いた・続いた");
+  else if (c.t === "choice") x = '<div class="lbl">名前</div>' + inp("label", c.label, "例:場所") + '<div class="lbl">選択肢</div>' + list("+ 選択肢") + '<div class="lbl">選べる数</div>' + chips("multi", [[false, "1つ"], [true, "いくつでも"]], !!c.multi);
+  else if (c.t === "check") x = '<div class="lbl">名前</div>' + inp("label", c.label, "例:準備") + '<div class="lbl">項目</div>' + list("+ 項目");
   else if (c.t === "line") x = '<div class="lbl">分けるもの</div>' + chips("src", [["fac", "派閥"], ["opt", "案"], ["own", "自分で書く"]], c.src || "fac") + (c.src === "own" ? '<div class="lbl">分けるもの(・で区切る)</div>' + inp("items", (c.items || []).join("・")) : "");
   else if (c.t === "judge") x = '<div class="lbl">理由</div>' + chips("why", [[true, "必ず書く"], [false, "なくてよい"]], c.why !== false);
   else if (c.t === "timer") x = '<div class="lbl">持ち時間</div>' + chips("min", [[5, "5分"], [10, "10分"], [20, "20分"], [30, "30分"]], c.min || 10);
@@ -8586,7 +8595,6 @@ function viewMapMenu(){
   const m = mapRef(); if (!m) return ""; const sess = U.me.src === "sess";
   return sheetWrap('<div style="--pc:#22201C">' + "<h3>" + esc(sess ? "いまの会の地図" : m.name) + "</h3>" +
     (sess ? "" : '<div class="lbl">会の時間</div><div class="chips">' + [15, 30, 45, 60, 90, 120].map(x => '<button class="chip' + (m.limit === x ? " on" : "") + '" data-ha="maplim" data-hv="' + x + '">' + x + "分</button>").join("") + '<button class="chip' + (!m.limit ? " on" : "") + '" data-ha="maplim" data-hv="0">決めない</button></div>') +
-    '<div class="lbl" style="margin-top:.9rem">場づくり</div><div class="chips"><button class="chip' + (m.place ? " on" : "") + '" data-ha="mapplace">' + (m.place ? "あり" : "なし") + "</button></div>" +
     '<div class="links" style="margin-top:1.2rem"><span></span>' + (sess ? '<button data-ha="mapsave">組んだ会として残す</button>' : '<button data-ha="mapdel" style="color:#B8432F">この地図を消す</button>') + "</div></div>");
 }
 function viewBtypesSheet(){
@@ -8635,6 +8643,8 @@ function mapAction(a, v, b, s){
     case "bcol": bk.c = v; mapTouch(); render(); return true;
     case "bsee": U.be.see = v === "1"; render(); return true;
     case "caddopen": U.be.add = true; render(); return true;
+    case "citemdel": { const c = bk.comps[+b.dataset.hk]; if (c && c.items) c.items.splice(+v, 1); mapTouch(); render(); return true; }
+    case "citemadd": { const c = bk.comps[+b.dataset.hk], el = $("#hy-citem"), x = el && el.value.trim(); if (!c || !x) { el && el.focus(); return true; } (c.items = c.items || []).push(x); mapTouch(); render(); const e2 = $("#hy-citem"); if (e2) e2.focus({ preventScroll: true }); return true; }
     case "cadd": bk.comps.push(newComp(v)); U.be.open = bk.comps.length - 1; U.be.add = false; mapTouch(); render(); return true;
     case "cset": U.be.open = U.be.open === +v ? -1 : +v; render(); return true;
     case "cmove": { const i = +v, j = i + (+b.dataset.hd); if (j < 0 || j >= bk.comps.length) return true; [bk.comps[i], bk.comps[j]] = [bk.comps[j], bk.comps[i]]; U.be.open = -1; mapTouch(); render(); return true; }
@@ -8669,7 +8679,7 @@ function compAction(a, v, b, s){
 function compInput(t){
   const k = t.dataset.hin, s = S(); if (!["bv", "bjo", "bjw", "btx", "bname", "cset"].includes(k)) return false;
   if (k === "bname") { const b = blkRef(); if (b) { b.n = t.value; mapTouch(); } return true; }
-  if (k === "cset") { const b = blkRef(), c = b && b.comps[+t.dataset.hk]; if (!c) return true; const f = t.dataset.hd; c[f] = f === "items" ? t.value.split(/[・、,]/).map(x => x.trim()).filter(Boolean) : t.value; mapTouch(); return true; }
+  if (k === "cset") { const b = blkRef(), c = b && b.comps[+t.dataset.hk]; if (!c) return true; const f = t.dataset.hd; if (/^item:/.test(f)) { const k = +f.slice(5); if (c.items && k < c.items.length) c.items[k] = t.value; mapTouch(); return true; } c[f] = f === "items" ? t.value.split(/[・、,]/).map(x => x.trim()).filter(Boolean) : t.value; mapTouch(); return true; }
   if (!s || !s.map) return true; const [bid, cid] = String(t.dataset.hk || "").split(":"), blk = s.map.blocks.find(x => x.id === bid); if (!blk) return true;
   const bd = bdata(s, blk), val = bd[cid] || (bd[cid] = {}); ({ bv: () => { val.x = t.value; }, bjo: () => { val.own = t.value; }, bjw: () => { val.why = t.value; }, btx: () => { val.x = t.value; } })[k](); touch(s); saveLocal(); queuePush(); return true;
 }
@@ -9530,6 +9540,10 @@ function onClick(ev){
     case "place": mut(() => { s.place = s.place === v ? null : v; }); return;
     case "addplace": { const x = (prompt("場所の名前") || "").trim(); if (!x) return; mut(() => { if (!D.settings.places.includes(x)) D.settings.places.push(x); touch(D.settings); s.place = x; }); return; }
     case "prep": mut(() => { s.prep[v] = !s.prep[v]; }); return;
+    case "placeed": U.placeEd = !U.placeEd; render(); return;
+    case "placedel": mut(() => { D.settings.places = D.settings.places.filter(x => x !== v); if (s && s.place === v) s.place = null; touch(D.settings); }); return;
+    case "prepdel": mut(() => { const x = D.settings.prep.find(z => z.id === v); if (x) x.del = true; touch(D.settings); }); return;
+    case "addprep": { const el = $("#hy-newprep"), x = el && el.value.trim(); if (!x) { el && el.focus(); return; } mut(() => { D.settings.prep.push({ id: rid(), x }); touch(D.settings); }); const e2 = $("#hy-newprep"); if (e2) e2.focus({ preventScroll: true }); return; }
     case "check": mut(() => applyCheck(s, D.decisions[b.dataset.hd], (s.checks[b.dataset.hd] || {}).val === v ? null : v)); return;
     case "keep": mut(() => { const d = D.decisions[v]; d.st = "active"; d.keep = true; d.checkAt = addDays(today(), d.every || 7); touch(d); }); return;
     case "vprev": U.verifyIdx = Math.max(0, U.verifyIdx - 1); render(); return;
@@ -9805,6 +9819,7 @@ function onInput(ev){
   if (t.id === "hy-dtitle") return;
   const k = t.dataset.hin; if (!k) return;
   if (compInput(t)) return;
+  if (k === "prepx") { const x = D.settings.prep.find(z => z.id === t.dataset.hv); if (x && t.value.trim()) { x.x = t.value.trim(); touch(D.settings); saveLocal(); queuePush(); } return; }
   if (k === "mixw") { const p = (U.mix || []).find(x => x.f === t.dataset.hk); if (p) p.w = Math.max(0, +t.value || 0); saveUI(); const a = ROOT.querySelector('.seat.bl[data-hv="mix"]'); if (a && bParts(U.mix).length >= 2) a.style.setProperty("--avbg", bGrad(U.mix)); return; }   // 打っている途中は描き直さない(数字が消えないように)
   const quiet = fn => { fn(); if (s) touch(s); saveLocal(); queuePush(); };
   switch (k) {
@@ -9843,6 +9858,8 @@ function onKey(ev){
   if (t.id === "hy-subnew") { ev.preventDefault(); const b = $("[data-ha=subadd]"); b && b.click(); return; }
   if (t.id === "hy-yonew") { ev.preventDefault(); const b = $("[data-ha=yonew]"); b && b.click(); return; }
   if (t.id === "hy-newreason") { ev.preventDefault(); $("[data-ha=addreason]").click(); return; }
+  if (t.id === "hy-newprep") { ev.preventDefault(); $("[data-ha=addprep]").click(); return; }
+  if (t.id === "hy-citem") { ev.preventDefault(); $("[data-ha=citemadd]").click(); return; }
   if (t.id === "hy-reasonedit") { ev.preventDefault(); $("[data-ha=reasonsave]").click(); return; }
   if (t.classList && t.classList.contains("noin")) { ev.preventDefault(); $("[data-ha=editno]").click(); return; }
   if (t.id === "hy-issuetx") { ev.preventDefault(); $("[data-ha=doissue]").click(); return; }
