@@ -1897,7 +1897,7 @@ div.rd-tx{cursor:default}
 <script>
 (function(){
 "use strict";
-const APP_VERSION = "2026-12-21 r194";
+const APP_VERSION = "2026-12-21 r195";
 const KEY_CONN = "sho-conn", KEY_CACHE = "sho-cache";
 const P = { gov: "roadmap/gov/structure.json", reviews: "roadmap/gov/reviews", stats: "docs/data/stats.json",
             defs: "roadmap/tasks/defs.json", overlay: "roadmap/tasks/overlay.json", log: "roadmap/tasks/log", applog: "roadmap/tasks/applog" };
@@ -7438,7 +7438,7 @@ SE.init([
 /* ───────── 最高評議会(政府 › 最高評議会 の中身) ───────── */
 (() => {
 "use strict";
-const APP_VERSION = "h5.70";
+const APP_VERSION = "h5.71";
 const DEF_CRITS = [{ id: "c1", name: "目的にきく", w: 3 }, { id: "c2", name: "続けられる", w: 2 }, { id: "c3", name: "負担の軽さ", w: 1 }, { id: "c4", name: "受験に効く", w: 2 }, { id: "c5", name: "長い目で得", w: 2 }];
 const DATA_PATH = "roadmap/apps/hyogikai/data.json";
 const K_DATA = "hyogikai-data", K_CONN = "hyogikai-conn", K_ALIVE = "hyogikai-alive", K_UI = "hyogikai-ui";
@@ -9290,11 +9290,11 @@ function sheetIssue(s){
   const cp = curPart(s), d = cp && cp.d && s.debates[cp.d];
   const e = a.entry && d ? d.e.find(x => x.id === a.entry) : null;
   const dest = a.dest || "after";
-  return sheetWrap("<h3>" + (e ? "論点が変わった" : "審議を足す") + '</h3><p class="d">' + (e ? "この発言から、新しい論点で審議を足す。今の審議はそのまま残り、あとで戻れる。" : "新しい論点で審議を足す。今の審議はそのまま残る。") + "</p>" +
+  return sheetWrap("<h3>" + (e ? "論点が変わった" : "審議を足す") + '</h3><p class="d">' + (e ? "この発言から、新しい論点で審議を足す。今の審議はそのまま続く。" : "新しい論点で審議を足す。今の審議はそのまま続く。") + "</p>" +
     (e ? '<div class="card">' + entryHTML(e) + "</div>" : "") +
     '<div class="lbl" style="margin-top:.7rem">新しい論点</div><input class="fi" id="hy-issuetx" placeholder="何を決めたいか" value="' + esc(a.x || "") + '">' +
     '<div class="lbl" style="margin-top:.7rem">どこに足す</div><div class="chips" style="--pc:var(--p4)">' + [["after", d ? "今の審議のすぐ後" : "いまのすぐ後"], ["consult", "相談のあと"], ["box", "議題箱へ"]].map(([v, l]) => '<button class="chip' + (dest === v ? " on" : "") + '" data-ha="idest" data-hv="' + v + '">' + l + "</button>").join("") + "</div>" +
-    '<button class="bigbtn" style="--bc:var(--p4)" data-ha="doissue">' + (dest === "box" ? "議題箱に入れる" : "審議を足して移る") + "</button>");
+    '<button class="bigbtn" style="--bc:var(--p4)" data-ha="doissue">' + (dest === "box" ? "議題箱に入れる" : "審議を足す") + "</button>");
 }
 function sheetEntry(s){
   const a = U.arg || {}, cp = s && curPart(s), d = cp && cp.d && s.debates[cp.d];
@@ -9566,7 +9566,7 @@ function onClick(ev){
       insertAfterCur(s, mkPart(v)); }); return;
     case "addchild": { const cp = curPart(s), i = s.parts.indexOf(cp), end = subEnd(s, i);
       mut(() => { const nd = newDebate(s, { title: "", min: 15, stage: v === "goal" ? "goal" : null }); nd.dyn = true; s.parts.splice(end, 0, mkPart(v === "goal" ? "goal" : "debate", { d: nd.id, lv: lvOf(cp) + 1 })); });
-      toast("この審議の中に" + (v === "goal" ? "目的の審議" : "審議") + "を足した(この審議の次に進む)"); return; }
+      toast("この審議の中に" + (v === "goal" ? "目的の審議" : "審議") + "を足した"); return; }
     case "dkind": { const cp = curPart(s), d = s.debates[cp.d]; if (!d || (v === "goal") === (d.stage === "goal")) return;
       mut(() => { if (v === "goal") { if (!d.dyn) d.gkey = gkeyOfDebate(s, d); d.stage = "goal"; cp.t = "goal"; } else { d.stage = null; cp.t = "debate"; if (d.dyn) d.gkey = null; } }); return; }
     case "pin": mut(() => { const i = s.parts.findIndex(p => p.id === v), p = s.parts[i], q = s.parts[i - 1]; if (!p || !q || lvOf(p) > lvOf(q)) return;
@@ -9757,13 +9757,13 @@ function onClick(ev){
       mut(() => {
         if (dest === "box") { const na = { id: rid(), x, at: now(), st: "box", u: now() }; D.agendas[na.id] = na; toast("議題箱に入れた"); return; }
         const cp = curPart(s), cd = cp && cp.d && s.debates[cp.d];
-        if (cd && cd.stage === "goal" && dest === "after") { const e0 = arg.entry && cd.e.find(y => y.id === arg.entry); const gp = splitBlock(s, gkeyOfDebate(s, cd), x, cp, e0 || null); goPart(s, gp.id); return; }
-        if (cd && cd.stage === "detail" && dest === "after") { const dd = newDebate(s, { title: x, agenda: cd.agenda, from: cd.id, min: 15, stage: "detail", gkey: cd.gkey }); const e0 = arg.entry && cd.e.find(y => y.id === arg.entry); if (e0) dd.e.push(Object.assign({}, e0, { id: rid(), at: now() })); const pp = mkPart("detail", { d: dd.id }); s.parts.splice(s.parts.indexOf(cp) + 1, 0, pp); goPart(s, pp.id); return; }
+        if (cd && cd.stage === "goal" && dest === "after") { const e0 = arg.entry && cd.e.find(y => y.id === arg.entry); splitBlock(s, gkeyOfDebate(s, cd), x, cp, e0 || null); toast("審議を足した"); return; }
+        if (cd && cd.stage === "detail" && dest === "after") { const dd = newDebate(s, { title: x, agenda: cd.agenda, from: cd.id, min: 15, stage: "detail", gkey: cd.gkey }); const e0 = arg.entry && cd.e.find(y => y.id === arg.entry); if (e0) dd.e.push(Object.assign({}, e0, { id: rid(), at: now() })); const pp = mkPart("detail", { d: dd.id }); s.parts.splice(s.parts.indexOf(cp) + 1, 0, pp); toast("審議を足した"); return; }
         const d = newDebate(s, { title: x, agenda: cd ? (cd.agenda || rootOf(s, cd).agenda) : null, from: cd ? cd.id : null, min: 15 });
         if (arg.entry && cd) { const e = cd.e.find(y => y.id === arg.entry); if (e) d.e.push(Object.assign({}, e, { id: rid(), at: now() })); }
         const part = mkPart("debate", { d: d.id });
         if (dest === "consult") { const ci = s.parts.findIndex(p => p.t === "consult"); s.parts.splice(ci < 0 ? s.parts.indexOf(curPart(s)) + 1 : ci + 1, 0, part); toast("相談のあとに審議" + circ(dn(s, d)) + "を足した"); }
-        else { const after = s.parts.indexOf(cp); s.parts.splice(after + 1, 0, part); goPart(s, part.id); }
+        else { const after = s.parts.indexOf(cp); s.parts.splice(after + 1, 0, part); toast("審議" + circ(dn(s, d)) + "を足した"); }
       }); return;
     }
     case "retitle": U.sheet = "retitle"; U.arg = null; render(); return;
