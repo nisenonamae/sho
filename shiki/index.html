@@ -345,7 +345,7 @@ img[data-ph]:not([src]){visibility:hidden}
 <script>
 "use strict";
 /* 史記 — ブロックを積み木のように組んだ記録(ユニット)を毎日積み、観点と年表で眺める */
-const VER = "s2.64";
+const VER = "s2.65";
 const DATA_PATH = "roadmap/apps/shiki/data.json", OLD_PATH = "roadmap/apps/hyogikai/data.json";
 const K_DATA = "shiki-data", K_UI = "shiki-ui";
 const $ = (q, r) => (r || document).querySelector(q);
@@ -1106,11 +1106,16 @@ async function phFlush(){ if (_phBusy || !NET.conn || !NET.conn.token) return; c
       if (b) { const r = await fetch(api(PH_DIR + id + ".jpg"), { method: "PUT", headers: hdr({ "Content-Type": "application/json" }), body: JSON.stringify({ message: "史記の写真", content: await blobB64(b), branch: NET.conn.branch || "main" }) }); ok = r.ok || r.status === 422; }
       if (!ok) break; lsSet(K_PHQ, lsGet(K_PHQ, []).filter(x => x !== id)); } } catch (e) { console.warn(e); }
   _phBusy = false; }
-const phInput = () => { let el = $("#sk-file"); if (!el) { el = document.createElement("input"); el.type = "file"; el.id = "sk-file"; el.accept = "image/*"; el.multiple = true; el.hidden = true; document.body.appendChild(el); } return el; };
-document.addEventListener("change", async ev => { if (ev.target.id !== "sk-file") return; const files = Array.from(ev.target.files || []); ev.target.value = ""; if (!files.length) return; const got = await addPhotos(files); if (!got.length) return;
-  if (U.phTarget === "unit") { const u = curUnit(); if (!u) return; if (U.draft) { u.ph = (u.ph || []).concat(got); render(); } else mut(() => { u.ph = (u.ph || []).concat(got); edited(u); }); }
+/* s2.65 スクショをそのまま貼る:写真(画像)を貼ると写真として入る。開いているユニットがあればそこに、なければ下の入力の写真に。字の貼り付けはふだんどおり */
+async function phTake(files, target){ const got = await addPhotos(files); if (!got.length) return;
+  if (target === "unit") { const u = curUnit(); if (!u) return; if (U.draft) { u.ph = (u.ph || []).concat(got); render(); } else mut(() => { u.ph = (u.ph || []).concat(got); edited(u); }); }
   else { if (!U.qat && curDay() === today()) U.qat = now(); U.qph = (U.qph || []).concat(got); lsSet("shiki-qph", U.qph); render(); }
-  phFlush(); });
+  toast(got.length > 1 ? got.length + "枚の写真を入れた" : "写真を入れた"); phFlush(); }
+document.addEventListener("paste", ev => { const cd = ev.clipboardData; if (!cd) return; let files = Array.from(cd.files || []).filter(f => /^image\//.test(f.type));
+  if (!files.length) files = Array.from(cd.items || []).filter(it => it.kind === "file" && /^image\//.test(it.type)).map(it => it.getAsFile()).filter(Boolean);
+  if (!files.length) return; ev.preventDefault(); phTake(files, curUnit() ? "unit" : "bar"); });
+const phInput = () => { let el = $("#sk-file"); if (!el) { el = document.createElement("input"); el.type = "file"; el.id = "sk-file"; el.accept = "image/*"; el.multiple = true; el.hidden = true; document.body.appendChild(el); } return el; };
+document.addEventListener("change", async ev => { if (ev.target.id !== "sk-file") return; const files = Array.from(ev.target.files || []); ev.target.value = ""; if (!files.length) return; phTake(files, U.phTarget === "unit" ? "unit" : "bar"); });
 
 NET.conn = findConn();
 render();
